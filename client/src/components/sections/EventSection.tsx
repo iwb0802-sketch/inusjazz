@@ -22,7 +22,7 @@ import {
 const AUDIO_TOOL =
   "https://www.inusmusic.com/audio?utm_source=home&utm_medium=freetool&utm_campaign=audio_open";
 const PREWEDDING_VIDEO_TOOL =
-  "https://prewedding-video-renderer-production.up.railway.app/editor";
+  "https://www.inusmusic.com/prewedding-video";
 
 // 혜택 카테고리 (금액이 명시된 항목의 합 27만원 상당 · 총 가지 수는 ALL_ITEMS.length로 자동 계산)
 const BENEFIT_GROUPS = [

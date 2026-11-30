@@ -61,7 +61,7 @@ const EXTRAS: { icon: any; label: string; href: string; isNew?: boolean }[] = [
   { icon: Theater, label: "뮤지컬 웨딩", href: "https://inusmw.kr/" },
   { icon: Smartphone, label: "모바일 청첩장", href: "https://inuscard.com" },
   { icon: AudioWaveform, label: "음원편집", href: "/audio", isNew: true },
-  { icon: Clapperboard, label: "식전영상제작", href: "https://prewedding-video-renderer-production.up.railway.app/editor", isNew: true },
+  { icon: Clapperboard, label: "식전영상제작", href: "https://www.inusmusic.com/prewedding-video", isNew: true },
 ];
 
 export default function PackageSection() {

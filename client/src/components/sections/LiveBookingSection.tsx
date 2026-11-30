@@ -24,7 +24,7 @@ export default function LiveBookingSection() {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-[#5BB5A2] hover:text-[#7fcab9] transition-colors"
         >
-          예약현황 보기
+          예식 일정 보기
           <ExternalLink size={13} />
         </a>
       </div>

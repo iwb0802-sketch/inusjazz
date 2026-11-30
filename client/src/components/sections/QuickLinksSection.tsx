@@ -93,7 +93,7 @@ export default function QuickLinksSection() {
             <ChevronRight size={14} className="text-[#bbb] mx-auto mt-1 group-hover:text-[#5BB5A2] transition-colors" />
           </a>
 
-          {/* 이너스 예약현황 */}
+          {/* 이너스 예식 일정 */}
           <a
             href="https://www.inusmc.co.kr/weekend-performance"
             target="_blank"
@@ -103,7 +103,7 @@ export default function QuickLinksSection() {
             <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#1a1a1a] flex items-center justify-center mx-auto mb-3 group-hover:bg-[#5BB5A2] transition-colors duration-300">
               <CalendarDays size={22} className="text-[#d4b896] group-hover:text-white transition-colors duration-300" strokeWidth={1.5} />
             </div>
-            <p className="text-[#1a1a1a] text-sm sm:text-base font-semibold break-keep">이너스 <span className="font-bold">예약</span>현황</p>
+            <p className="text-[#1a1a1a] text-sm sm:text-base font-semibold break-keep">이너스 <span className="font-bold">예식</span> 일정</p>
             <ChevronRight size={14} className="text-[#bbb] mx-auto mt-1 group-hover:text-[#5BB5A2] transition-colors" />
           </a>
         </div>

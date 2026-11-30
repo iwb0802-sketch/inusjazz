@@ -86,19 +86,19 @@ export default function WeekendPerformance() {
     <div style={{ minHeight: "100vh", background: C.bg, color: C.text, fontFamily: "'Apple SD Gothic Neo','Noto Sans KR',sans-serif", paddingBottom: 84, overflowX: "hidden" }}>
       <header style={{ position: "sticky", top: 0, zIndex: 20, display: "flex", alignItems: "center", minHeight: 60, padding: "10px 16px", background: "rgba(11,20,38,0.94)", borderBottom: `1px solid ${C.cardBorder}`, backdropFilter: "blur(12px)" }}>
         <a href="https://www.inusmusic.com" style={{ flexShrink: 0, padding: "7px 10px", borderRadius: 8, color: C.mint, background: C.mintLight, border: `1px solid ${C.mintBorder}`, textDecoration: "none", fontSize: 12, fontWeight: 700 }}>← 메인</a>
-        <div style={{ flex: 1, textAlign: "center", fontSize: 15, fontWeight: 800 }}>주말 연주 편성</div>
+        <div style={{ flex: 1, textAlign: "center", fontSize: 15, fontWeight: 800 }}>주말 예식 일정</div>
         <div style={{ width: 56 }} />
       </header>
 
       <main style={{ width: "100%", maxWidth: 720, margin: "0 auto", padding: "18px 14px 40px" }}>
         <section style={{ textAlign: "center", padding: "10px 10px 20px" }}>
           <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 3, color: C.mint, marginBottom: 9 }}>INUS MUSIC</div>
-          <h1 style={{ margin: 0, fontSize: 22, lineHeight: 1.4 }}>주말 연주 편성</h1>
+          <h1 style={{ margin: 0, fontSize: 22, lineHeight: 1.4 }}>주말 예식 일정</h1>
           <p style={{ margin: "8px 0 0", fontSize: 13, color: C.textSub, lineHeight: 1.65 }}>주말에 진행되는 예식을<br/>시간과 연주편성별로 확인할 수 있습니다.</p>
         </section>
 
         <section style={{ background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 16, padding: 16, marginBottom: 18 }}>
-          <div style={{ fontSize: 12, color: C.textSub, fontWeight: 700, marginBottom: 9 }}>📅 기준 날짜 선택</div>
+          <div style={{ fontSize: 12, color: C.textSub, fontWeight: 700, marginBottom: 9 }}>기준 날짜 선택</div>
           <div style={{ display: "flex", gap: 8 }}>
             <input type="date" value={date} onChange={e => setDate(e.target.value)} onKeyDown={e => e.key === "Enter" && search()} style={{ minWidth: 0, flex: 1, height: 46, padding: "0 11px", borderRadius: 10, color: C.text, background: "rgba(255,255,255,0.07)", border: `1px solid ${C.cardBorder}`, outline: "none", fontSize: 15, fontFamily: "inherit" }} />
             <button id="performance-search-button" onClick={search} style={{ flexShrink: 0, height: 46, padding: "0 20px", color: "#fff", background: `linear-gradient(135deg,#3D9E8C,${C.mint})`, border: 0, borderRadius: 10, cursor: "pointer", fontSize: 14, fontFamily: "inherit", fontWeight: 800 }}>조회</button>
@@ -141,7 +141,7 @@ function Loading() {
 }
 
 function ErrorView({ message, retry }: { message: string; retry: () => void }) {
-  return <div style={{ padding: "28px 18px", textAlign: "center", borderRadius: 14, border: "1px solid rgba(248,113,113,.35)", background: "rgba(239,68,68,.08)" }}><div style={{ color: "#FCA5A5", fontSize: 13, marginBottom: 13 }}>⚠️ {message}</div><button onClick={retry} style={{ padding: "9px 18px", border: 0, borderRadius: 8, background: C.mint, color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>다시 시도</button></div>;
+  return <div style={{ padding: "28px 18px", textAlign: "center", borderRadius: 14, border: "1px solid rgba(248,113,113,.35)", background: "rgba(239,68,68,.08)" }}><div style={{ color: "#FCA5A5", fontSize: 13, marginBottom: 13 }}>{message}</div><button onClick={retry} style={{ padding: "9px 18px", border: 0, borderRadius: 8, background: C.mint, color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>다시 시도</button></div>;
 }
 
 function DayCard({ day }: { day: DayItem }) {
@@ -150,7 +150,7 @@ function DayCard({ day }: { day: DayItem }) {
   return <article style={{ overflow: "hidden", marginBottom: 12, background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 14 }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 14px", background: isWeekend ? "rgba(255,255,255,.035)" : "rgba(91,181,162,.055)", borderBottom: `1px solid ${C.cardBorder}` }}>
       <div><span style={{ fontSize: 15, fontWeight: 800 }}>{day.weekday === "토" ? "토요일" : "일요일"}</span><span style={{ marginLeft: 6, fontSize: 12, color: dayColor, fontWeight: 800 }}>주요 편성</span></div>
-      <span style={{ padding: "3px 8px", borderRadius: 20, color: C.textSub, background: "rgba(255,255,255,.07)", fontSize: 11, fontWeight: 700 }}>{day.events.length}건</span>
+      
     </div>
     {day.events.length === 0 ? <div style={{ padding: "20px 14px", textAlign: "center", color: C.textMuted, fontSize: 12 }}>등록된 연주 일정이 없습니다.</div> : <div>{day.events.map((event, index) => <EventRow key={`${event.time}-${index}`} event={event} />)}</div>}
   </article>;
@@ -161,7 +161,7 @@ function EventRow({ event }: { event: EventItem }) {
     <div style={{ alignSelf: "start", textAlign: "center", padding: "7px 4px", color: C.mint, background: C.mintLight, border: `1px solid ${C.mintBorder}`, borderRadius: 8, fontSize: 12, fontWeight: 800, lineHeight: 1.35 }}>{event.time}</div>
     <div style={{ minWidth: 0 }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, marginBottom: 7 }}>
-        <span style={{ color: C.text, fontSize: 13, fontWeight: 800 }}>📍 {event.region}</span>
+        <span style={{ color: C.text, fontSize: 13, fontWeight: 800 }}>{event.region}</span>
         <span style={{ color: C.textSub, fontSize: 12 }}>신부 {event.bride_name}</span>
       </div>
       <div style={{ color: C.textSub, fontSize: 12, lineHeight: 1.55, wordBreak: "keep-all" }}><b style={{ color: C.mint, marginRight: 5 }}>연주편성</b>{event.arrangement || "연주편성 확인 중"}</div>

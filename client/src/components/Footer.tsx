@@ -40,7 +40,7 @@ export default function Footer() {
               {[
                 { label: "예약 안내", href: "https://blog.naver.com/inusmusics/223023961320" },
                 { label: "진행 이력", href: "https://blog.naver.com/inusmusics/221231802647" },
-                { label: "주말 예약현황", href: "/weekend-performance" },
+                { label: "주말 예식 일정", href: "/weekend-performance" },
               ].map((link) => (
                 <a
                   key={link.href}

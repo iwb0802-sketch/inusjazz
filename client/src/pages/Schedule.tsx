@@ -6,109 +6,11 @@
 import DateField from "@/components/DateField";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import EXTRA from "@/data/schedule-extra-data.json";
+import { MC_MAP, type McProfile, type Tier } from "@shared/mcRoster";
 
 const API_URL = "/api/schedule";
 const KAKAO_URL = "https://pf.kakao.com/_wxovaM/chat";
-// 활동 사회자 명단
-const ALL_EMCEES = [
-  "고명준","고승범","김민수","김한솔","길상우","김범태","김선혁",
-  "민준호","이우영","장윤태","석재선","이도영","이도건","심비성",
-  "김태우","최윤아","이상운","손진욱"
-];
 
-// 공개 스케줄에 표시하지 않는 사회자
-const HIDDEN_PUBLIC_EMCEES = ["김성환"];
-const isPublicEmcee = (name: string) => ALL_EMCEES.includes(name) && !HIDDEN_PUBLIC_EMCEES.includes(name);
-
-// 운영 DB에 기존 이름(공백준) 또는 현재 공개 이름(고명준)으로 저장된 배정을
-// 하나의 공개 프로필과 예약 가능 여부로 통합한다.
-const DB_EMCEE_NAME_ALIASES: Record<string, string> = {
-  "공백준": "고명준",
-  "고명준": "고명준",
-};
-function resolvePublicEmceeName(name?: string): string {
-  const cleaned = (name || "").trim();
-  return DB_EMCEE_NAME_ALIASES[cleaned] || cleaned;
-}
-function isPublicScheduleItem(item: any): boolean {
-  const publicName = resolvePublicEmceeName(item?.mc_name);
-  return Boolean(item?.assigned && publicName && publicName !== "미지정" && isPublicEmcee(publicName));
-}
-
-type Tier = "SIGNATURE" | "PREMIUM" | "BEST" | "STANDARD";
-interface McProfile {
-  name: string; tier: Tier; tierOrder: number;
-  img: string; url: string; profilePath: string; desc: string; audio: string; styles: string[]; imgPos?: string;
-}
-
-const MC_PROFILES: McProfile[] = [
-  { name:"석재선",  tier:"SIGNATURE", tierOrder:0, img:"/images/mc-profile-3_33ff7a32.jpg",         url:"https://blog.naver.com/inusmusics/223822182933", profilePath:"/profile-jaesun.html", desc:"웨딩 사회 경력 10년+", audio:"/audio/mc-jaesun.mp3", styles:["품격형","아나운서형"] },
-  { name:"이우영",  tier:"SIGNATURE", tierOrder:0, img:"/images/mc-lee-wooyoung-new_fa27e84d.webp", url:"https://blog.naver.com/inusmusics/220767962639", profilePath:"/profile-wooyoung.html", desc:"웨딩 사회 경력 10년+", audio:"/audio/mc-wooyoung.mp3", styles:["아나운서형","유쾌형"], imgPos:"50% 55%" },
-  { name:"장윤태",  tier:"PREMIUM",  tierOrder:1, img:"/images/mc-yuntae2.jpg", url:"https://blog.naver.com/inusmusics/223246261228", profilePath:"/profile-yuntae.html", desc:"웨딩 사회 경력 10년+", audio:"/audio/mc-yuntae.mp3", styles:["품격형","감성형"] },
-  { name:"최윤아",  tier:"SIGNATURE", tierOrder:0, img:"/images/mc-yuna.jpg",                       url:"https://blog.naver.com/inusmusics/224327229799", profilePath:"/profile-yuna.html", desc:"웨딩 사회 경력 10년+", audio:"/audio/mc-yoona.mp3", styles:["감성형","아나운서형"] },
-  { name:"민준호",  tier:"PREMIUM",  tierOrder:1, img:"/images/mc-minjunho.webp", url:"https://blog.naver.com/inusmusics/223597460181", profilePath:"/profile-minjunho.html", desc:"웨딩 사회 경력 10년+", audio:"/audio/mc-minjunho.mp3", styles:["품격형","아나운서형"] },
-  { name:"고명준",  tier:"PREMIUM",  tierOrder:1, img:"https://files.manuscdn.com/user_upload_by_module/session_file/310519663604364385/cbMnodzCSYqHlMtn.webp", url:"https://m.blog.naver.com/inusmusics/224407344980", profilePath:"/profile-myeongjun.html", desc:"웨딩 전문 사회자", audio:"https://files.manuscdn.com/user_upload_by_module/session_file/310519663604364385/ZObjnFnQqOmaHGvg.mp3", styles:["유쾌형","감성형"], imgPos:"50% 15%" },
-  { name:"고승범",  tier:"BEST",     tierOrder:2, img:"/images/mc-profile-4_a9e52880.jpg",         url:"https://blog.naver.com/inusmusics/223235771542", profilePath:"/profile-seungbeom.html", desc:"웨딩 사회 경력 5년+",  audio:"/audio/mc-seungbeom.mp3", styles:["품격형"], imgPos:"50% 5%" },
-  { name:"김민수",  tier:"SIGNATURE", tierOrder:0, img:"/images/mc-profile-1_33531819.jpg",         url:"https://blog.naver.com/inusmusics/223996383838", profilePath:"/profile-minsu.html", desc:"웨딩 사회 경력 8년+",  audio:"/audio/mc-minsu.mp3", styles:["품격형","아나운서형"] },
-  { name:"김선혁",  tier:"BEST",     tierOrder:2, img:"/images/host_sunhyuk_1ed704ab.jpg",         url:"https://blog.naver.com/inusmusics/221025505211", profilePath:"/profile-sunhyuk.html", desc:"웨딩 사회 경력 5년+",  audio:"/audio/mc-sunhyuk.mp3", styles:["아나운서형"] },
-  { name: "김태우",  tier:"BEST",     tierOrder:2, img:"/images/mc-taewoo.webp", url:"https://m.blog.naver.com/inusmusics/224364756942", profilePath:"/profile-kimtaewoo.html", desc:"웨딩 사회 경력 5년+", audio:"/audio/mc-taewoo.mp3", styles:["유쾌형"] },
-  { name:"이상운",  tier:"BEST",     tierOrder:2, img:"https://files.manuscdn.com/user_upload_by_module/session_file/310519663604364385/wgoNWOqnhecIESbf.webp", url:"https://m.blog.naver.com/inusmusics/224413060093", profilePath:"/profile-sangwoon.html", desc:"웨딩 전문 사회자", audio:"https://files.manuscdn.com/user_upload_by_module/session_file/310519663604364385/kgSWJrpcDmugppgm.mp3", styles:["품격형","감성형"], imgPos:"50% 23%" },
-  { name:"길상우",  tier:"BEST",     tierOrder:2, img:"/images/mc-gilsangwoo.jpg",                 url:"https://blog.naver.com/inusmusics/220802942529", profilePath:"/profile-gilsangwoo.html", desc:"웨딩 사회 경력 5년+",  audio:"/audio/mc-gilsangwoo.mp3", styles:["유쾌형"] },
-  { name:"김한솔",  tier:"STANDARD", tierOrder:3, img:"https://files.manuscdn.com/user_upload_by_module/session_file/310519663604364385/lJGBLeMCavGuGJBJ.png", url:"https://blog.naver.com/inusmusics/224393408893", profilePath:"/profile-kimhansol.html", desc:"웨딩 전문 사회자", audio:"https://files.manuscdn.com/user_upload_by_module/session_file/310519663604364385/SwWITRqBhTiSlunE.mp3", styles:["감성형","유쾌형"], imgPos:"50% 15%" },
-  { name:"이도영",  tier:"PREMIUM", tierOrder:1, img:"/images/mc-profile-2_f194877b.jpg",         url:"https://blog.naver.com/inusmusics/223845891681", profilePath:"/profile-idoyoung.html", desc:"웨딩 사회 경력 8년+",  audio:"/audio/mc-idoyoung.mp3", styles:["감성형","아나운서형"] },
-  { name:"김범태",  tier:"STANDARD", tierOrder:3, img:"/images/mc-beomtae.webp", url:"https://blog.naver.com/inusmusics/223192531041", profilePath:"/profile-kimbeomtae.html", desc:"웨딩 전문 사회자", audio:"/audio/mc-beomtae.mp3", styles:["감성형","유쾌형"], imgPos:"50% 20%" },
-  { name:"심비성",  tier:"STANDARD", tierOrder:3, img:"/images/mc-simbisung.webp", url:"https://blog.naver.com/inusmusics/224198308789", profilePath:"/profile-simbiseong.html", desc:"웨딩 전문 사회자", audio:"/audio/mc-simbisung.mp3", styles:["아나운서형"], imgPos:"50% 20%" },
-  { name:"이도건",  tier:"STANDARD", tierOrder:3, img:"/images/mc-idogeon.jpg", url:"https://blog.naver.com/inusmusics/224099418463", profilePath:"/profile-idogeon.html", desc:"웨딩 전문 사회자", audio:"/audio/mc-idogeon.mp3", styles:["아나운서형"] },
-  { name:"손진욱",  tier:"BEST",     tierOrder:2, img:"https://files.manuscdn.com/user_upload_by_module/session_file/310519663604364385/szGhyZuWuLcNjQKb.webp", url:"https://blog.naver.com/inusmusics/224418630247", profilePath:"/profile-sonjinwook.html", desc:"웨딩 사회 경력 5년+", audio:"https://files.manuscdn.com/user_upload_by_module/session_file/310519663604364385/cMMUGxQiWJMRRtWI.mp3", styles:["품격형","아나운서형"], imgPos:"50% 15%" },
-];
-const MC_MAP: Record<string, McProfile> = {};
-MC_PROFILES.forEach(p => { MC_MAP[p.name] = p; });
-
-const SLOT_RANGES: Record<string, [number, number]> = {
-  am: [660, 840], pm1: [840, 960], pm2: [960, 1140],
-};
-const SLOT_LABELS: Record<string, string> = {
-  am: "오전 11~2시", pm1: "오후 2~4시", pm2: "오후 4~7시", other: "기타 시간대",
-};
-
-
-function parseTimeToMin(t: string): number {
-  const m = t.match(/(\d+)\s*시\s*(\d+)?/);
-  if (m) { let h=parseInt(m[1]); const min=m[2]?parseInt(m[2]):0; if(h>=1&&h<=7)h+=12; return h*60+min; }
-  return 9999;
-}
-function getAssignedMap(slots: Record<string, any[]>) {
-  const map: Record<string, number[]> = {};
-  ["am","pm1","pm2","other"].forEach(k => {
-    (slots[k]||[]).forEach((item: any) => {
-      const publicName = resolvePublicEmceeName(item.mc_name);
-      if (isPublicScheduleItem(item)) {
-        if (!map[publicName]) map[publicName] = [];
-        map[publicName].push(parseTimeToMin(item.time));
-      }
-    });
-  });
-  return map;
-}
-function getAvailableMcs(slotKey: string, assignedMap: Record<string, number[]>) {
-  const [rangeStart, rangeEnd] = SLOT_RANGES[slotKey] || [0, 0];
-  return ALL_EMCEES.filter(name => {
-    const times = assignedMap[name] || [];
-    const blockedRanges = times.map(t => [t - 150, t + 150] as [number, number]);
-    for (let t = rangeStart; t <= rangeEnd; t += 30) {
-      if (!blockedRanges.some(([s, e]) => t >= s && t <= e)) return true;
-    }
-    return false;
-  });
-}
-
-function sortByTierAndName(names: string[]) {
-  return [...names].sort((a,b) => {
-    const pa=MC_MAP[a]||{tierOrder:99}; const pb=MC_MAP[b]||{tierOrder:99};
-    if(pa.tierOrder!==pb.tierOrder) return pa.tierOrder-pb.tierOrder;
-    return a.localeCompare(b,"ko");
-  });
-}
 const C = {
   bg:"linear-gradient(135deg,#0a0f1e 0%,#0d1a2e 50%,#0a1628 100%)",
   card:"rgba(255,255,255,0.05)", cardBorder:"rgba(255,255,255,0.08)",
@@ -195,7 +97,7 @@ const REGION_LABEL: Record<RegionKey, string> = { seoul: "서울", gyeonggi: "�
 const isRegionKey = (v: any): v is RegionKey => REGIONS.some(r => r.key === v);
 
 interface Form { date: string; time: string; region: RegionKey; venue: string }
-interface DayResult { date: string; available: Record<string, string[]>; assignedCount: number; hasOther: boolean }
+interface DayResult { date: string; available: Record<string, string[]>; labels: Record<string, string>; assignedCount: number }
 
 const DOW = ["일","월","화","수","목","금","토"];
 const pad2 = (n: number) => String(n).padStart(2, "0");
@@ -203,6 +105,13 @@ const pad2 = (n: number) => String(n).padStart(2, "0");
 const kstNow = () => new Date(Date.now() + 9 * 3600 * 1000);
 const ymdOf = (d: Date) => `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
 const kstToday = () => ymdOf(kstNow());
+// 서버가 조회를 허용하는 마지막 날짜: 오늘부터 18개월 뒤 (api/schedule.ts 와 같은 기준)
+const kstMaxDate = () => {
+  const n = kstNow();
+  const end = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth() + 18, 1));
+  const last = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() + 1, 0)).getUTCDate();
+  return ymdOf(new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth(), Math.min(n.getUTCDate(), last))));
+};
 const upcomingSaturday = () => {
   const n = kstNow();
   return ymdOf(new Date(n.getTime() + ((6 - n.getUTCDay() + 7) % 7) * 86400000));
@@ -246,7 +155,7 @@ function parseInitial(): { form: Form; any: boolean } {
   if (typeof window === "undefined") return { form, any };
   const q = new URLSearchParams(window.location.search);
   const d = q.get("date") || "";
-  if (parseYmd(d) && d >= kstToday()) { form.date = d; any = true; }
+  if (parseYmd(d) && d >= kstToday() && d <= kstMaxDate()) { form.date = d; any = true; }
   const t = q.get("time") || "";
   if (TIME_OPTIONS.includes(t)) { form.time = t; any = true; }
   const r = q.get("region") || "";
@@ -293,15 +202,18 @@ const getPrice = (tier: Tier) => (GRADE_PRICES[tier] || "").toString().trim();
 const normText = (s: string) => s.replace(/\s+/g, "").toLowerCase();
 
 // ───────────────────────── 서버 응답 정제 · 캐시 ─────────────────────────
-// 응답을 받자마자 "가능한 사회자 / 배정 건수 / 기타 시간대 여부"만 남기고 원본(배정 사회자 상세)은 버린다.
+// 서버가 계산해 보낸 "시간대별 가능한 사회자 / 확정 건수"만 읽는다. 배정 상세는 서버 응답에 없다.
+const SLOT_KEYS = ["am", "pm1", "pm2", "other"] as const;
 function sanitize(json: any, d: string): DayResult {
-  const slots: Record<string, any[]> = json?.slots || {};
-  const assignedMap = getAssignedMap(slots);
-  const available: Record<string, string[]> = { other: [] };
-  ["am", "pm1", "pm2"].forEach(k => { available[k] = sortByTierAndName(getAvailableMcs(k, assignedMap)); });
-  const assignedCount = ["am", "pm1", "pm2", "other"].reduce((n, k) => n + (slots[k] || []).filter(isPublicScheduleItem).length, 0);
-  const hasOther = (slots["other"] || []).filter(isPublicScheduleItem).length > 0;
-  return { date: String(json?.date || d), available, assignedCount, hasOther };
+  const available: Record<string, string[]> = {};
+  const labels: Record<string, string> = {};
+  SLOT_KEYS.forEach(k => {
+    const slot = json?.slots?.[k];
+    const list: any[] = Array.isArray(slot?.available) ? slot.available : [];
+    available[k] = list.map(m => String(m?.mc_name || "")).filter(n => n && MC_MAP[n]);
+    labels[k] = String(slot?.label || "");
+  });
+  return { date: String(json?.date || d), available, labels, assignedCount: Number(json?.total_booked) || 0 };
 }
 const DAY_CACHE = new Map<string, { t: number; v: DayResult }>();
 const CACHE_TTL = 5 * 60 * 1000;
@@ -543,12 +455,10 @@ function CompareSheet({ names, ctl, onRemove, onClose, kakaoHref, onKakao }: {
     return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); };
   }, [onClose]);
   const ps = names.map(n => MC_MAP[n]).filter(Boolean) as McProfile[];
-  const cols = { display: "grid", gridTemplateColumns: `repeat(${ps.length}, minmax(150px, 1fr))`, gap: 10 } as React.CSSProperties;
   const hasPrice = ps.some(p => getPrice(p.tier));
   const hasStyles = ps.some(p => p.styles.length > 0);
   const hasVoice = ps.some(p => p.audio);
   const hasVideo = ps.some(p => getVideoUrl(p.name));
-  const rowGap: React.CSSProperties = { marginTop: 12 };
   const mobile = isMobileUA();
   return (
     <div onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 400, background: "rgba(2,6,23,0.72)" }}>
@@ -558,83 +468,69 @@ function CompareSheet({ names, ctl, onRemove, onClose, kakaoHref, onKakao }: {
           <button type="button" onClick={onClose} aria-label="후보 비교 닫기" style={{ ...btnGhost, width: 44, padding: 0, fontSize: 20, lineHeight: 1 }}>×</button>
         </div>
         <div style={{ flex: 1, minHeight: 0, overflow: "auto", padding: "14px 16px 6px" }}>
-          <div style={{ minWidth: ps.length * 160 }}>
-            <div style={cols}>
-              {ps.map(p => (
-                <div key={p.name} style={{ textAlign: "center" }}>
-                  <img src={p.img} alt={`${p.name} 사회자`} loading="lazy" width={72} height={72}
-                    style={{ width: 72, height: 72, borderRadius: "50%", objectFit: "cover", objectPosition: p.imgPos || "50% 15%", background: C.mintLight }} />
-                  <div style={{ fontSize: 15, fontWeight: 800, color: "#fff", marginTop: 6 }}>{p.name}</div>
-                  <button type="button" onClick={() => onRemove(p.name)} aria-label={`${p.name} 사회자 후보 해제`}
-                    style={{ ...btnGhost, minHeight: 44, marginTop: 4, fontSize: 12, color: C.textSub }}>후보 해제</button>
-                </div>
-              ))}
-            </div>
-            <div style={{ ...cols, ...rowGap }}>
-              {ps.map(p => (
-                <div key={p.name} style={{ textAlign: "center" }}>
-                  <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 7px", borderRadius: 4, ...TIER_STYLE[p.tier] }}>{p.tier}</span>
-                </div>
-              ))}
-            </div>
-            {hasStyles && (
-              <div style={{ ...cols, ...rowGap }}>
-                {ps.map(p => (
-                  <div key={p.name} style={{ display: "flex", gap: 4, flexWrap: "wrap", justifyContent: "center", alignContent: "flex-start" }}>
-                    {p.styles.map(s => (
-                      <span key={s} style={{ fontSize: 11, fontWeight: 600, padding: "2px 7px", borderRadius: 4, background: "rgba(91,181,162,0.12)", color: "#a7d9d0", border: `1px solid ${C.mintBorder}` }}>{s}</span>
-                    ))}
-                  </div>
+          <div className="sch-cmp" style={{ "--n": ps.length } as React.CSSProperties}>
+            {ps.map(p => (
+              <div key={`img-${p.name}`} className="sch-cmp-cell">
+                <img src={p.img} alt={`${p.name} 사회자`} loading="lazy" width={72} height={72}
+                  style={{ display: "block", width: 72, height: 72, borderRadius: "50%", objectFit: "cover", objectPosition: p.imgPos || "50% 15%", background: C.mintLight }} />
+              </div>
+            ))}
+            {ps.map(p => (
+              <div key={`nm-${p.name}`} className="sch-cmp-cell" style={{ fontSize: 15, fontWeight: 800, color: "#fff" }}>{p.name}</div>
+            ))}
+            {ps.map(p => (
+              <div key={`tier-${p.name}`} className="sch-cmp-cell">
+                <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 7px", borderRadius: 4, ...TIER_STYLE[p.tier] }}>{p.tier}</span>
+              </div>
+            ))}
+            {hasStyles && ps.map(p => (
+              <div key={`st-${p.name}`} className="sch-cmp-cell" style={{ flexDirection: "row", flexWrap: "wrap", gap: 4, justifyContent: "center", alignContent: "flex-start" }}>
+                {p.styles.map(s => (
+                  <span key={s} style={{ fontSize: 11, fontWeight: 600, padding: "2px 7px", borderRadius: 4, background: "rgba(91,181,162,0.12)", color: "#a7d9d0", border: `1px solid ${C.mintBorder}` }}>{s}</span>
                 ))}
               </div>
-            )}
-            {hasPrice && (
-              <div style={{ ...cols, ...rowGap }}>
-                {ps.map(p => (
-                  <div key={p.name} style={{ textAlign: "center", fontSize: 12, color: C.textSub, lineHeight: 1.5 }}>
-                    {getPrice(p.tier) ? `${getPrice(p.tier)}만 원대부터 · 정확한 비용은 상담 시 안내` : ""}
-                  </div>
-                ))}
+            ))}
+            {hasPrice && ps.map(p => (
+              <div key={`pr-${p.name}`} className="sch-cmp-cell" style={{ fontSize: 12, color: C.textSub, lineHeight: 1.5 }}>
+                {getPrice(p.tier) ? `${getPrice(p.tier)}만 원대부터 · 정확한 비용은 상담 시 안내` : ""}
               </div>
-            )}
-            {hasVoice && (
-              <div style={{ ...cols, ...rowGap }}>
-                {ps.map(p => {
-                  const on = ctl.media?.kind === "voice" && ctl.media.name === p.name;
-                  return (
-                    <div key={p.name} style={{ textAlign: "center" }}>
-                      {p.audio && (
-                        <button type="button" onClick={() => ctl.voice(p.name, "sheet")} aria-pressed={on} aria-label={`${p.name} 사회자 목소리 ${on ? "멈추기" : "듣기"}`}
-                          style={{ ...btnGhost, width: "100%", ...(on ? { background: C.mintLight, borderColor: C.mint, color: C.mint } : {}) }}>
-                          {on ? <PauseIcon /> : <PlayIcon />} 목소리 듣기
-                        </button>
-                      )}
-                    </div>
-                  );
-                })}
+            ))}
+            {hasVoice && ps.map(p => {
+              const on = ctl.media?.kind === "voice" && ctl.media.name === p.name;
+              return (
+                <div key={`vo-${p.name}`} className="sch-cmp-cell">
+                  {p.audio && (
+                    <button type="button" onClick={() => ctl.voice(p.name, "sheet")} aria-pressed={on} aria-label={`${p.name} 사회자 목소리 ${on ? "멈추기" : "듣기"}`}
+                      style={{ ...btnGhost, width: "100%", ...(on ? { background: C.mintLight, borderColor: C.mint, color: C.mint } : {}) }}>
+                      {on ? <PauseIcon /> : <PlayIcon />} 목소리 듣기
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+            {hasVideo && ps.map(p => {
+              const url = getVideoUrl(p.name);
+              const on = ctl.media?.kind === "video" && ctl.media.name === p.name;
+              return (
+                <div key={`vi-${p.name}`} className="sch-cmp-cell">
+                  {url && (
+                    <>
+                      <button type="button" onClick={() => ctl.video(p.name, "sheet")} aria-pressed={on} aria-label={`${p.name} 사회자 진행 영상 ${on ? "닫기" : "보기"}`}
+                        style={{ ...btnGhost, width: "100%", ...(on ? { background: C.mintLight, borderColor: C.mint, color: C.mint } : {}) }}>
+                        {on ? <PauseIcon /> : <PlayIcon />} 진행 영상
+                      </button>
+                      {on && <VideoPanel name={p.name} url={url} onEnd={ctl.end} />}
+                    </>
+                  )}
+                </div>
+              );
+            })}
+            {ps.map(p => (
+              <div key={`rm-${p.name}`} className="sch-cmp-cell">
+                <button type="button" onClick={() => onRemove(p.name)} aria-label={`${p.name} 사회자 후보 해제`}
+                  style={{ ...btnGhost, minHeight: 44, minWidth: 44, padding: "0 10px", border: "none", background: "none", fontSize: 12, color: C.textSub, textDecoration: "underline" }}>후보 해제</button>
               </div>
-            )}
-            {hasVideo && (
-              <div style={{ ...cols, ...rowGap }}>
-                {ps.map(p => {
-                  const url = getVideoUrl(p.name);
-                  const on = ctl.media?.kind === "video" && ctl.media.name === p.name;
-                  return (
-                    <div key={p.name} style={{ textAlign: "center" }}>
-                      {url && (
-                        <>
-                          <button type="button" onClick={() => ctl.video(p.name, "sheet")} aria-pressed={on} aria-label={`${p.name} 사회자 진행 영상 ${on ? "닫기" : "보기"}`}
-                            style={{ ...btnGhost, width: "100%", ...(on ? { background: C.mintLight, borderColor: C.mint, color: C.mint } : {}) }}>
-                            {on ? <PauseIcon /> : <PlayIcon />} 진행 영상
-                          </button>
-                          {on && <VideoPanel name={p.name} url={url} onEnd={ctl.end} />}
-                        </>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
+            ))}
           </div>
         </div>
         <div style={{ flexShrink: 0, padding: "12px 16px calc(14px + env(safe-area-inset-bottom))", borderTop: `1px solid ${C.cardBorder}` }}>
@@ -659,8 +555,11 @@ const PAGE_CSS = `
 @keyframes schFade{from{opacity:0}to{opacity:1}}
 @keyframes schSlide{from{transform:translateY(100%)}to{transform:none}}
 @keyframes schSpin{to{transform:rotate(360deg)}}
-.sch-sheet{position:fixed;left:0;right:0;bottom:0;max-height:88dvh;display:flex;flex-direction:column;background:#0d1626;border:1px solid rgba(255,255,255,.1);border-radius:20px 20px 0 0;color:#e2e8f0;font-family:${SANS};animation:schSlide .28s ease-out}
+.sch-sheet{position:fixed;left:0;right:0;bottom:0;max-height:85dvh;display:flex;flex-direction:column;background:#0d1626;border:1px solid rgba(255,255,255,.1);border-radius:20px 20px 0 0;color:#e2e8f0;font-family:${SANS};animation:schSlide .28s ease-out}
 @media(min-width:768px){.sch-sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(920px,92vw);max-height:84vh;border-radius:16px;animation:schFade .25s ease-out}}
+.sch-cmp{display:grid;grid-template-columns:repeat(var(--n),140px);justify-content:center;gap:12px 10px;width:max-content;margin:0 auto;align-items:start}
+.sch-cmp-cell{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;min-width:0}
+@media(min-width:768px){.sch-cmp{grid-template-columns:repeat(var(--n),200px);gap:14px 16px}}
 .sch-page button:focus-visible,.sch-page a:focus-visible,.sch-page select:focus-visible,.sch-page input:focus-visible,.sch-sheet button:focus-visible,.sch-sheet a:focus-visible{outline:2px solid #5BB5A2;outline-offset:2px}
 .sch-page select:focus,.sch-page input[type=text]:focus{border-color:#5BB5A2 !important}
 body.sch-bar-on .sch-kakao-fab{bottom:calc(var(--sch-bar-h,76px) + 16px) !important}
@@ -843,8 +742,7 @@ export default function Schedule() {
 
   // ── 화면 값 ──
   const avail = result ? result.available[activeTab] || [] : [];
-  const showOther = !!result && (result.hasOther || tabForTime(applied?.time || "") === "other");
-  const tabs = showOther ? ["am", "pm1", "pm2", "other"] : ["am", "pm1", "pm2"];
+  const tabs: string[] = [...SLOT_KEYS];
   const venueHit = applied && applied.venue.trim() ? VENUES.find(v => v.name === applied.venue.trim()) : undefined;
   const busy = status === "loading";
   const onSubmit = (e: React.FormEvent) => { e.preventDefault(); if (!busy) runSearch(form); };
@@ -855,7 +753,7 @@ export default function Schedule() {
 
       {/* 상단 네비 */}
       <div style={{ display: "flex", alignItems: "center", padding: "16px 20px", borderBottom: `1px solid ${C.cardBorder}`, background: "rgba(0,0,0,0.3)", backdropFilter: "blur(10px)", position: "sticky", top: 0, zIndex: 10 }}>
-        <a href="/" style={{ display: "flex", alignItems: "center", gap: 6, color: C.mint, textDecoration: "none", fontSize: 13, fontWeight: 600, padding: "6px 12px", background: C.mintLight, border: `1px solid ${C.mintBorder}`, borderRadius: 8, whiteSpace: "nowrap" }}>
+        <a href="/" style={{ display: "flex", alignItems: "center", gap: 6, color: C.mint, textDecoration: "none", fontSize: 13, fontWeight: 600, padding: "6px 12px", minHeight: 44, boxSizing: "border-box", background: C.mintLight, border: `1px solid ${C.mintBorder}`, borderRadius: 8, whiteSpace: "nowrap" }}>
           ← 메인으로
         </a>
         <div style={{ flex: 1, textAlign: "center", fontSize: 15, fontWeight: 700, color: C.text }}>사회자 스케줄 현황</div>
@@ -866,8 +764,8 @@ export default function Schedule() {
         <div style={{ maxWidth: 640, margin: "0 auto" }}>
           {/* 하위 메뉴 */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 }}>
-            <a href="/schedule" style={{ textDecoration: "none", textAlign: "center", padding: "10px 8px", color: "#fff", background: GRAD, borderRadius: 10, fontSize: 13, fontWeight: 800 }}>사회자 스케줄</a>
-            <a href="/performance-schedule" style={{ textDecoration: "none", textAlign: "center", padding: "10px 8px", color: C.textSub, background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 10, fontSize: 13, fontWeight: 700 }}>주말 주요 편성</a>
+            <a href="/schedule" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 44, textDecoration: "none", textAlign: "center", padding: "10px 8px", color: "#fff", background: GRAD, borderRadius: 10, fontSize: 13, fontWeight: 800 }}>사회자 스케줄</a>
+            <a href="/performance-schedule" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 44, textDecoration: "none", textAlign: "center", padding: "10px 8px", color: C.textSub, background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 10, fontSize: 13, fontWeight: 700 }}>주말 주요 편성</a>
           </div>
         </div>
 
@@ -887,7 +785,7 @@ export default function Schedule() {
             <div>
               <span style={labelStyle}>예식 날짜</span>
               <DateField value={form.date} min={today} ariaLabel="예식 날짜"
-                onChange={v => { if (v && v < today) return; setForm(f => ({ ...f, date: v })); }}
+                onChange={v => { if (v && (v < today || v > kstMaxDate())) return; setForm(f => ({ ...f, date: v })); }}
                 onEnter={() => { if (!busy) runSearch(form); }}
                 textColor={C.text} placeholderColor={C.textSub} iconColor={C.mint}
                 style={{ minHeight: 48, background: "rgba(255,255,255,0.08)", border: `1.5px solid ${C.cardBorder}`, borderRadius: 10, padding: "0 14px", minWidth: 0 }} />
@@ -972,7 +870,7 @@ export default function Schedule() {
                 return (
                   <button key={key} type="button" role="tab" aria-selected={on} onClick={() => changeTab(key)}
                     style={{ flex: "1 0 auto", minWidth: 0, minHeight: 52, background: on ? GRAD : C.card, border: on ? "none" : `1.5px solid ${C.cardBorder}`, borderRadius: 12, color: on ? "#fff" : C.textSub, fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", lineHeight: 1.4, boxShadow: on ? "0 4px 15px rgba(91,181,162,0.25)" : "none", padding: "0 8px" }}>
-                    {SLOT_LABELS[key]}<br />
+                    {result.labels[key]}<br />
                     <span style={{ fontSize: 11, background: "rgba(255,255,255,0.2)", borderRadius: 10, padding: "1px 6px" }}>가능 {cnt}명</span>
                   </button>
                 );

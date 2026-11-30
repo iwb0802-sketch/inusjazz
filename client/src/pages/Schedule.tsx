@@ -1,12 +1,14 @@
 /**
- * 사회자 스케줄 현황 페이지 - /schedule
+ * 웨딩 사회자 일정 조회 페이지 - /schedule
+ * 예식 날짜·시간을 고르면 상담 가능한 사회자를 보여주고 카카오 상담으로 연결한다.
+ * 보조 데이터(비용·예식장·영상·후기)는 client/src/data/schedule-extra-data.json 에서 채운다.
  */
 import DateField from "@/components/DateField";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import EXTRA from "@/data/schedule-extra-data.json";
 
 const API_URL = "/api/schedule";
 const KAKAO_URL = "https://pf.kakao.com/_wxovaM/chat";
-
 // 활동 사회자 명단
 const ALL_EMCEES = [
   "고명준","고승범","김민수","김한솔","길상우","김범태","김선혁",
@@ -69,114 +71,6 @@ const SLOT_LABELS: Record<string, string> = {
   am: "오전 11~2시", pm1: "오후 2~4시", pm2: "오후 4~7시", other: "기타 시간대",
 };
 
-// 웨딩홀 → 지역 매핑 테이블
-const VENUE_REGION_MAP: Record<string, string> = {
-  // 마포/홍대/합정
-  "이룸웨딩": "마포", "이룸웨딩컨벤션": "마포",
-  "라플레이스": "마포", "합정 웨딩시그니처": "합정",
-  "메종드비": "마포",
-  // 강남/서초
-  "브라이드밸리": "강남", "S컨벤션": "강남", "강남s컨벤션": "강남",
-  "아만티호텔": "강남", "프리마베라": "강남", "더모스트": "강남",
-  "마리아쥬스퀘어": "강남", "KU컨벤션": "강남", "분당앤스퀘어": "분당",
-  // 용산/중구/시청
-  "PJ호텔": "용산", "pj호텔": "용산",
-  "스탠포드호텔": "마포", "남산제이그랜하우스": "용산",
-  "시청 오펠리스": "중구", "중구 루이비스": "중구",
-  "프레스센터": "중구", "한국기독교회관": "중구",
-  "웨스틴조선": "중구", "롯데호텔": "중구",
-  // 영등포/여의도
-  "위더스 영등포": "영등포", "위더스영등포": "영등포",
-  "여의도": "여의도", "웨딩여율리": "여의도",
-  "엘컨벤션": "영등포",
-  // 성북/동대문
-  "성균관컨벤션": "성북", "한전아트센터": "성동",
-  "벨라루체": "동대문", "누리시아": "성북",
-  // 동작/사당
-  "사당아르테스": "동작", "아르테스웨딩홀": "동작",
-  // 송파/강동
-  "가든파이브": "송파", "강동노빌리티": "강동",
-  "강동KDW웨딩홀": "강동", "샤이닝스톤": "송파",
-  // 구로/금천
-  "제이오스티엘": "구로", "구로 제이오스티엘": "구로",
-  "공우이엔씨": "구로",
-  // 노원/도봉
-  "에디스웨딩": "노원", "에디스웨딩컨벤션": "노원",
-  // 은평/서대문
-  "벨라비타": "은평",
-  // 종로/광화문
-  "국방컨벤션": "용산", "호암교수회관": "관악",
-  "전경련플라자": "여의도", "국회소통관": "여의도",
-  "국회사랑재": "여의도", "국립외교원": "서초",
-  "서울여성플라자": "동작",
-  // 경기/인천
-  "더베루미에": "부평", "더베르미에": "부평",
-  "안양스칼라티움": "안양", "안양 스칼라티움": "안양",
-  "안산 aw컨벤션": "안산",
-  "의정부 웨딩팰리스": "의정부", "의정부컨벤션": "의정부",
-  "부천 MJ컨벤션": "부천",
-  "광명역사컨벤션": "광명", "광명역사컨벤션웨딩홀": "광명",
-  "코리아디자인센터": "일산",
-  // 기타
-  "L65컨벤션": "마포", "더휴웨딩홀": "강남", "더휴": "강남",
-  "더에스비웨딩": "강남", "더에스비웨딩컨벤션": "강남",
-  "이스턴베니비스": "마포", "팰리시티컨벤션": "강남",
-  "호텔파크하비오": "중랑", "파크하비오": "중랑",
-  "경남호텔": "중구", "레이크호텔": "강남",
-  "호텔베르누이": "강남", "베르누이": "강남", "호텔 베르누이": "강남",
-  "에스티아웨딩홀": "강남", "온즈드롬": "마포",
-  "당산 그랜드컨벤션": "영등포", "JJ웨딩컨벤션": "강남",
-  "JK아트컨벤션": "강남", "상록아트홀": "강남",
-  "더웨딩컨벤션": "강남", "엠플러스웨딩": "강남",
-  "케이터틀": "강남", "jw컨벤션": "강남",
-  "서울가든호텔": "마포", "엔씨소프트": "판교",
-  "우리은행": "중구", "우리은행 본점": "중구", "우리은행본점": "중구",
-  "국회의사당": "여의도", "프레스센터국제회의장": "중구",
-};
-
-// 지역명 키워드 (장소명에 포함되면 자동 감지)
-const REGION_KEYWORDS = [
-  "여의도","홍대","신초","합정","이태원","일산","분당","판교","수원","성남",
-  "인천","부평","부천","안양","안산","광명","의정부","구리","남양주","하남",
-  "동탄","신도림","여원","사당","강남","서초","송파","강동","마포","영등포",
-  "성북","노원","은평","중랑","구로","금천","동작","관악","양천","용산",
-];
-
-// 장소에서 지역 추출 (매핑 테이블 우선 → 구/시 자동 감지 → 괄호 추출 → 지역명 키워드)
-function extractRegion(place: string): string {
-  if (!place) return "";
-  const cleaned = place.replace(/\(취소\)/g, "").trim();
-
-  // 1. 매핑 테이블에서 키워드 매칭
-  for (const [key, region] of Object.entries(VENUE_REGION_MAP)) {
-    if (cleaned.includes(key)) return region;
-  }
-
-  // 2. 괄호 안 내용 추출 (예: 웨딩여율리(여의도) → 여의도)
-  const bracketMatch = cleaned.match(/\(([^)]+)\)/);
-  if (bracketMatch) {
-    const inner = bracketMatch[1].replace(/역$/, "").replace(/홈$/, "").trim();
-    // 구/시/동 등 행정지명이면 바로 사용
-    if (/[구시동군]s*$/.test(inner) && inner.length >= 2) {
-      return inner.replace(/[구시동군]$/, "").trim();
-    }
-    if (inner.length >= 2 && inner.length <= 6) return inner;
-  }
-
-  // 3. 장소명에 구/시 키워드 포함 여부 (예: "강남구", "영등포구")
-  const districtMatch = cleaned.match(/([^s(]+[구시])/);
-  if (districtMatch) {
-    const d = districtMatch[1].replace(/[구시]$/, "").trim();
-    if (d.length >= 2) return d;
-  }
-
-  // 4. 지역명 키워드 직접 포함
-  for (const kw of REGION_KEYWORDS) {
-    if (cleaned.includes(kw)) return kw;
-  }
-
-  return "";
-}
 
 function parseTimeToMin(t: string): number {
   const m = t.match(/(\d+)\s*시\s*(\d+)?/);
@@ -207,45 +101,7 @@ function getAvailableMcs(slotKey: string, assignedMap: Record<string, number[]>)
     return false;
   });
 }
-function minToTimeStr(m: number): string {
-  const h = Math.floor(m / 60);
-  const min = m % 60;
-  const displayH = h > 12 ? h - 12 : h;
-  return min === 0 ? `${displayH}시` : `${displayH}시${String(min).padStart(2,'0')}분`;
-}
-function getAvailableTimeInSlot(mcName: string, slotKey: string, assignedMap: Record<string, number[]>): string {
-  const times = assignedMap[mcName] || [];
-  const range = SLOT_RANGES[slotKey];
-  if (!range) return '';
-  const [rangeStart, rangeEnd] = range;
-  const blockedRanges = times.map(t => [t - 150, t + 150] as [number, number]);
-  const availTimes: number[] = [];
-  for (let t = rangeStart; t <= rangeEnd; t += 30) {
-    if (!blockedRanges.some(([s, e]) => t >= s && t <= e)) availTimes.push(t);
-  }
-  if (availTimes.length === 0) return '';
-  const segments: [number, number][] = [];
-  let segStart = availTimes[0], segEnd = availTimes[0];
-  for (let i = 1; i < availTimes.length; i++) {
-    if (availTimes[i] - availTimes[i-1] <= 30) { segEnd = availTimes[i]; }
-    else { segments.push([segStart, segEnd]); segStart = availTimes[i]; segEnd = availTimes[i]; }
-  }
-  segments.push([segStart, segEnd]);
-  return segments.map(([s, e]) => s === e ? `${minToTimeStr(s)} 가능` : `${minToTimeStr(s)}~${minToTimeStr(e)} 가능`).join(', ');
-}
-function getAvailableSlots(mcName: string, slotKey: string, assignedMap: Record<string, number[]>): string[] {
-  const times = assignedMap[mcName] || [];
-  return Object.entries(SLOT_RANGES)
-    .filter(([k, [rangeStart, rangeEnd]]) => {
-      if (k === slotKey) return false;
-      const blockedRanges = times.map(t => [t - 150, t + 150] as [number, number]);
-      for (let t = rangeStart; t <= rangeEnd; t += 30) {
-        if (!blockedRanges.some(([s, e]) => t >= s && t <= e)) return true;
-      }
-      return false;
-    })
-    .map(([k]) => SLOT_LABELS[k]);
-}
+
 function sortByTierAndName(names: string[]) {
   return [...names].sort((a,b) => {
     const pa=MC_MAP[a]||{tierOrder:99}; const pb=MC_MAP[b]||{tierOrder:99};
@@ -253,11 +109,6 @@ function sortByTierAndName(names: string[]) {
     return a.localeCompare(b,"ko");
   });
 }
-function formatDate(d: string) {
-  const dt=new Date(d+"T00:00:00"); const days=["일","월","화","수","목","금","토"];
-  return `${dt.getFullYear()}년 ${dt.getMonth()+1}월 ${dt.getDate()}일 (${days[dt.getDay()]})`;
-}
-
 const C = {
   bg:"linear-gradient(135deg,#0a0f1e 0%,#0d1a2e 50%,#0a1628 100%)",
   card:"rgba(255,255,255,0.05)", cardBorder:"rgba(255,255,255,0.08)",
@@ -267,33 +118,6 @@ const C = {
   text:"#e2e8f0", textMuted:"#64748b", textSub:"#94a3b8",
 };
 
-// 오디오 재생 버튼
-function AudioBtn({ audioSrc, size = 28 }: { audioSrc: string; size?: number }) {
-  const [playing, setPlaying] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  if (!audioSrc) return null;
-  const toggle = (e: React.MouseEvent) => {
-    e.preventDefault(); e.stopPropagation();
-    if (playing) {
-      audioRef.current?.pause();
-      if (audioRef.current) audioRef.current.currentTime = 0;
-      setPlaying(false);
-    } else {
-      const audio = new Audio(audioSrc);
-      audio.play().catch(() => {});
-      audio.onended = () => setPlaying(false);
-      audioRef.current = audio;
-      setPlaying(true);
-    }
-  };
-  return (
-    <button onClick={toggle}
-      style={{ width:size, height:size, borderRadius:"50%", background: playing ? C.mint : "rgba(0,0,0,0.55)", border:`2px solid ${playing ? C.mint : "rgba(255,255,255,0.7)"}`, color:"#fff", fontSize:size*0.4, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, transition:"all 0.2s", backdropFilter:"blur(4px)", boxShadow:"0 2px 8px rgba(0,0,0,0.4)" }}
-      title={playing ? "정지" : "목소리 듣기"}>
-      {playing ? "⏹" : "▶"}
-    </button>
-  );
-}
 
 // 메인 홈페이지와 동일한 내부 프로필 페이지를 현재 화면 위 모달로 표시한다.
 function McProfileModal({ profile, onClose }: { profile: McProfile; onClose: () => void }) {
@@ -358,411 +182,891 @@ function McProfileModal({ profile, onClose }: { profile: McProfile; onClose: () 
   );
 }
 
-// 가능한 사회자 카드
-function McCard({ name, onOpenProfile }: { name: string; onOpenProfile: (profile: McProfile) => void }) {
+
+// ───────────────────────── 조회 조건 · 날짜/시간 도우미 ─────────────────────────
+type RegionKey = "seoul" | "gyeonggi" | "incheon" | "etc";
+const REGIONS: { key: RegionKey; label: string }[] = [
+  { key: "seoul", label: "서울" },
+  { key: "gyeonggi", label: "경기" },
+  { key: "incheon", label: "인천" },
+  { key: "etc", label: "기타" },
+];
+const REGION_LABEL: Record<RegionKey, string> = { seoul: "서울", gyeonggi: "경기", incheon: "인천", etc: "기타" };
+const isRegionKey = (v: any): v is RegionKey => REGIONS.some(r => r.key === v);
+
+interface Form { date: string; time: string; region: RegionKey; venue: string }
+interface DayResult { date: string; available: Record<string, string[]>; assignedCount: number; hasOther: boolean }
+
+const DOW = ["일","월","화","수","목","금","토"];
+const pad2 = (n: number) => String(n).padStart(2, "0");
+// 한국 시간(KST) 기준 날짜 계산: 기기 시간대와 무관하게 UTC getter 로 읽는다.
+const kstNow = () => new Date(Date.now() + 9 * 3600 * 1000);
+const ymdOf = (d: Date) => `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
+const kstToday = () => ymdOf(kstNow());
+const upcomingSaturday = () => {
+  const n = kstNow();
+  return ymdOf(new Date(n.getTime() + ((6 - n.getUTCDay() + 7) % 7) * 86400000));
+};
+function parseYmd(s: string): [number, number, number] | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  const t = new Date(Date.UTC(y, mo - 1, d));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === mo - 1 && t.getUTCDate() === d ? [y, mo, d] : null;
+}
+function formatKoDate(s: string, spaced = true) {
+  const p = parseYmd(s);
+  if (!p) return "";
+  return `${p[0]}년 ${p[1]}월 ${p[2]}일${spaced ? " " : ""}(${DOW[new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay()]})`;
+}
+
+// 예식 시간: 10:00 ~ 20:00, 30분 단위 21개
+const TIME_OPTIONS = Array.from({ length: 21 }, (_, i) => {
+  const m = 600 + i * 30;
+  return `${pad2(Math.floor(m / 60))}:${pad2(m % 60)}`;
+});
+function timeLabel(t: string) {
+  const [h, m] = t.split(":").map(Number);
+  return `${h < 12 ? "오전" : "오후"} ${h > 12 ? h - 12 : h}:${pad2(m)}`;
+}
+// 시간 → 탭. 기존 SLOT_RANGES(am 11:00~14:00, pm1 14:00~16:00, pm2 16:00~19:00) 구간과 동일하다.
+function tabForTime(t: string) {
+  if (!t) return "am";
+  const [h, m] = t.split(":").map(Number);
+  const min = h * 60 + m;
+  if (min >= 660 && min <= 810) return "am";
+  if (min >= 840 && min <= 930) return "pm1";
+  if (min >= 960 && min <= 1140) return "pm2";
+  return "other";
+}
+
+function parseInitial(): { form: Form; any: boolean } {
+  const form: Form = { date: upcomingSaturday(), time: "", region: "seoul", venue: "" };
+  let any = false;
+  if (typeof window === "undefined") return { form, any };
+  const q = new URLSearchParams(window.location.search);
+  const d = q.get("date") || "";
+  if (parseYmd(d) && d >= kstToday()) { form.date = d; any = true; }
+  const t = q.get("time") || "";
+  if (TIME_OPTIONS.includes(t)) { form.time = t; any = true; }
+  const r = q.get("region") || "";
+  if (isRegionKey(r)) { form.region = r; any = true; }
+  const v = (q.get("venue") || "").trim().slice(0, 60);
+  if (v) {
+    form.venue = v; any = true;
+    if (!isRegionKey(r)) {
+      const hit = VENUES.find(x => x.name === v);
+      if (hit && hit.region) form.region = hit.region;
+    }
+  }
+  return { form, any };
+}
+const formKey = (f: Form) => `${f.date}|${f.time}|${f.region}|${f.venue.trim()}`;
+
+// 카카오 상담 메시지 (8-2 형식)
+function buildKakaoHref(f: Form, shortlist: string[]) {
+  const lines = [
+    "안녕하세요. 사회자 상담 신청합니다.",
+    `예식일: ${formatKoDate(f.date, false)}${f.time ? " " + timeLabel(f.time) : ""}`,
+  ];
+  if (f.venue.trim()) lines.push(`예식장: ${f.venue.trim()}`);
+  lines.push(`지역: ${REGION_LABEL[f.region]}`);
+  if (shortlist.length) lines.push(`관심 사회자: ${shortlist.join(", ")}`);
+  return `${KAKAO_URL}?msg=${encodeURIComponent(lines.join("\n"))}`;
+}
+const isMobileUA = () => typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+// ───────────────────────── 보조 데이터 (schedule-extra-data.json) ─────────────────────────
+interface VenueItem { name: string; region: RegionKey | ""; count: number }
+const GRADE_PRICES = ((EXTRA as any).gradePrices || {}) as Record<string, string>;
+const VENUES: VenueItem[] = (((EXTRA as any).venues || []) as any[])
+  .filter(v => v && typeof v.name === "string" && v.name.trim())
+  .map(v => ({ name: v.name.trim() as string, region: (isRegionKey(v.region) ? v.region : "") as RegionKey | "", count: Number(v.count) || 0 }));
+interface McMedia { videoUrl?: string; reviews?: { text?: string; source?: string }[] }
+const MC_MEDIA = ((EXTRA as any).mcMedia || {}) as Record<string, McMedia>;
+const getVideoUrl = (name: string) => (MC_MEDIA[name]?.videoUrl || "").trim();
+const getReviews = (name: string) =>
+  (MC_MEDIA[name]?.reviews || [])
+    .filter(r => r && (r.text || "").trim() && (r.source || "").trim())
+    .slice(0, 2) as { text: string; source: string }[];
+const getPrice = (tier: Tier) => (GRADE_PRICES[tier] || "").toString().trim();
+const normText = (s: string) => s.replace(/\s+/g, "").toLowerCase();
+
+// ───────────────────────── 서버 응답 정제 · 캐시 ─────────────────────────
+// 응답을 받자마자 "가능한 사회자 / 배정 건수 / 기타 시간대 여부"만 남기고 원본(배정 사회자 상세)은 버린다.
+function sanitize(json: any, d: string): DayResult {
+  const slots: Record<string, any[]> = json?.slots || {};
+  const assignedMap = getAssignedMap(slots);
+  const available: Record<string, string[]> = { other: [] };
+  ["am", "pm1", "pm2"].forEach(k => { available[k] = sortByTierAndName(getAvailableMcs(k, assignedMap)); });
+  const assignedCount = ["am", "pm1", "pm2", "other"].reduce((n, k) => n + (slots[k] || []).filter(isPublicScheduleItem).length, 0);
+  const hasOther = (slots["other"] || []).filter(isPublicScheduleItem).length > 0;
+  return { date: String(json?.date || d), available, assignedCount, hasOther };
+}
+const DAY_CACHE = new Map<string, { t: number; v: DayResult }>();
+const CACHE_TTL = 5 * 60 * 1000;
+const getCached = (d: string) => {
+  const e = DAY_CACHE.get(d);
+  return e && Date.now() - e.t < CACHE_TTL ? e.v : null;
+};
+async function fetchDay(d: string, force: boolean): Promise<DayResult> {
+  if (!force) { const c = getCached(d); if (c) return c; }
+  const res = await fetch(`${API_URL}?date=${encodeURIComponent(d)}`);
+  if (!res.ok) throw new Error("http");
+  const json = await res.json();
+  if (json?.code !== 1) throw new Error("api");
+  const v = sanitize(json, d);
+  DAY_CACHE.set(d, { t: Date.now(), v });
+  return v;
+}
+
+// ───────────────────────── 측정 이벤트 (gtag / dataLayer 형식) ─────────────────────────
+function track(name: string, params: Record<string, string | number | boolean> = {}) {
+  try {
+    const w = window as any;
+    w.dataLayer = w.dataLayer || [];
+    if (typeof w.gtag !== "function") {
+      w.gtag = function () { w.dataLayer.push(arguments); };
+    }
+    w.gtag("event", name, params);
+  } catch { /* 측정 실패는 화면에 영향을 주지 않는다 */ }
+}
+
+// ───────────────────────── 메타 태그 (이 페이지 전용, 떠날 때 원복) ─────────────────────────
+const META_TITLE = "웨딩 사회자 일정 조회 | 날짜별 가능한 사회자 확인 - 이너스뮤직";
+const META_DESC = "예식 날짜와 시간만 선택하면 진행 가능한 이너스뮤직 웨딩 사회자를 바로 확인할 수 있습니다. 목소리 듣기와 프로필 비교 후 카카오톡으로 상담하세요.";
+const META_URL = "https://www.inusmc.co.kr/schedule";
+function useScheduleMeta() {
+  useEffect(() => {
+    const prevTitle = document.title;
+    const targets: Array<[string, string, string]> = [
+      ['meta[name="description"]', "content", META_DESC],
+      ['meta[property="og:title"]', "content", META_TITLE],
+      ['meta[property="og:description"]', "content", META_DESC],
+      ['meta[name="twitter:title"]', "content", META_TITLE],
+      ['meta[name="twitter:description"]', "content", META_DESC],
+      ['meta[property="og:url"]', "content", META_URL],
+      ['link[rel="canonical"]', "href", META_URL],
+    ];
+    const prev = targets.map(([sel, attr]) => document.head.querySelector(sel)?.getAttribute(attr) ?? null);
+    document.title = META_TITLE;
+    targets.forEach(([sel, attr, value]) => document.head.querySelector(sel)?.setAttribute(attr, value));
+    return () => {
+      document.title = prevTitle;
+      targets.forEach(([sel, attr], i) => {
+        if (prev[i] !== null) document.head.querySelector(sel)?.setAttribute(attr, prev[i] as string);
+      });
+    };
+  }, []);
+}
+
+// ───────────────────────── 작은 UI 부품 ─────────────────────────
+const SANS = "'Apple SD Gothic Neo','Noto Sans KR',sans-serif";
+const GRAD = `linear-gradient(135deg,#3d9e8c,${C.mint})`;
+const TIER_STYLE: Record<Tier, React.CSSProperties> = {
+  SIGNATURE: { background: C.signatureLight, color: C.signature, border: `1px solid ${C.signatureBorder}` },
+  PREMIUM:  { background: C.goldLight, color: C.gold, border: `1px solid ${C.goldBorder}` },
+  BEST:     { background: C.mintLight, color: C.mint, border: `1px solid ${C.mintBorder}` },
+  STANDARD: { background: "rgba(148,163,184,0.1)", color: "#94a3b8", border: "1px solid rgba(148,163,184,0.2)" },
+};
+const PlayIcon = () => (<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z" /></svg>);
+const PauseIcon = () => (<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1" /><rect x="13.8" y="4.5" width="4.2" height="15" rx="1" /></svg>);
+const EyeIcon = () => (<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" /><circle cx="12" cy="12" r="2.5" /></svg>);
+
+const btnBase: React.CSSProperties = {
+  display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6, minHeight: 44, minWidth: 44, padding: "0 12px",
+  borderRadius: 10, fontSize: 13, fontWeight: 700, fontFamily: "inherit", cursor: "pointer", textDecoration: "none", boxSizing: "border-box", whiteSpace: "nowrap",
+};
+const btnGhost: React.CSSProperties = { ...btnBase, background: "rgba(255,255,255,0.06)", border: `1px solid ${C.cardBorder}`, color: C.text };
+const btnMint: React.CSSProperties = { ...btnBase, background: GRAD, border: "none", color: "#fff" };
+
+interface MediaState { kind: "voice" | "video"; name: string; where: "card" | "sheet" }
+interface MediaCtl {
+  media: MediaState | null;
+  voice: (name: string, where: "card" | "sheet") => void;
+  video: (name: string, where: "card" | "sheet") => void;
+  end: () => void;
+}
+
+function ytId(url: string): string {
+  const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/);
+  return m ? m[1] : "";
+}
+function VideoPanel({ name, url, onEnd }: { name: string; url: string; onEnd: () => void }) {
+  const id = ytId(url);
+  const box: React.CSSProperties = { width: "100%", aspectRatio: "16 / 9", borderRadius: 10, background: "#000", border: 0, display: "block" };
+  return (
+    <div className="sch-fade" style={{ marginTop: 10 }}>
+      {id ? (
+        <iframe src={`https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`} title={`${name} 사회자 진행 영상`}
+          allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen style={box} />
+      ) : (
+        <video src={url} controls autoPlay playsInline preload="none" onEnded={onEnd} aria-label={`${name} 사회자 진행 영상`} style={box} />
+      )}
+    </div>
+  );
+}
+
+// 예식장 검색 입력 (venues 가 비어 있으면 자동완성 없이 일반 텍스트 입력)
+function VenueField({ value, onChange, onPick }: { value: string; onChange: (v: string) => void; onPick: (v: VenueItem) => void }) {
+  const [open, setOpen] = useState(false);
+  const [hi, setHi] = useState(-1);
+  const q = normText(value);
+  const list = VENUES.length > 0 && q.length >= 2 ? VENUES.filter(v => normText(v.name).includes(q)).slice(0, 8) : [];
+  const show = open && list.length > 0;
+  const pick = (v: VenueItem) => { onPick(v); setOpen(false); setHi(-1); };
+  return (
+    <div style={{ position: "relative" }}>
+      <input
+        type="text" value={value} placeholder="예식장 이름 검색 (선택)" aria-label="예식장" autoComplete="off" maxLength={60}
+        role={VENUES.length ? "combobox" : undefined} aria-expanded={VENUES.length ? show : undefined}
+        aria-controls={VENUES.length ? "sch-venue-list" : undefined} aria-autocomplete={VENUES.length ? "list" : undefined}
+        aria-activedescendant={show && hi >= 0 ? `sch-venue-${hi}` : undefined}
+        onChange={e => { onChange(e.target.value); setOpen(true); setHi(-1); }}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setOpen(false)}
+        onKeyDown={e => {
+          if (!show) return;
+          if (e.key === "ArrowDown") { e.preventDefault(); setHi(h => (h + 1) % list.length); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); setHi(h => (h <= 0 ? list.length - 1 : h - 1)); }
+          else if (e.key === "Enter" && hi >= 0) { e.preventDefault(); pick(list[hi]); }
+          else if (e.key === "Escape") { e.preventDefault(); setOpen(false); }
+        }}
+        style={fieldStyle}
+      />
+      {show && (
+        <ul id="sch-venue-list" role="listbox" aria-label="예식장 검색 결과"
+          style={{ position: "absolute", left: 0, right: 0, top: "calc(100% + 4px)", zIndex: 30, margin: 0, padding: 4, listStyle: "none", background: "#101a2c", border: `1px solid ${C.mintBorder}`, borderRadius: 10, boxShadow: "0 12px 32px rgba(0,0,0,0.45)", maxHeight: 320, overflowY: "auto" }}>
+          {list.map((v, i) => (
+            <li key={v.name} id={`sch-venue-${i}`} role="option" aria-selected={i === hi}
+              onMouseDown={e => { e.preventDefault(); pick(v); }}
+              onMouseEnter={() => setHi(i)}
+              style={{ minHeight: 44, display: "flex", alignItems: "center", padding: "0 12px", borderRadius: 8, fontSize: 14, color: C.text, cursor: "pointer", background: i === hi ? C.mintLight : "transparent" }}>
+              {v.name}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+const fieldStyle: React.CSSProperties = {
+  width: "100%", height: 48, boxSizing: "border-box", padding: "0 14px", background: "rgba(255,255,255,0.08)", border: `1.5px solid ${C.cardBorder}`,
+  borderRadius: 10, color: C.text, fontSize: 16, fontFamily: "inherit", outline: "none", colorScheme: "dark", minWidth: 0,
+};
+const labelStyle: React.CSSProperties = { display: "block", fontSize: 12, fontWeight: 600, color: C.textSub, marginBottom: 5 };
+
+// 사회자 카드
+interface CardProps {
+  name: string; picked: boolean; onToggle: (name: string) => void; ctl: MediaCtl; onProfile: (p: McProfile) => void;
+}
+function McCard({ name, picked, onToggle, ctl, onProfile }: CardProps) {
   const p = MC_MAP[name];
   const [imgErr, setImgErr] = useState(false);
-  const tierStyles: Record<Tier, React.CSSProperties> = {
-    SIGNATURE: { background: C.signatureLight, color: C.signature, border: `1px solid ${C.signatureBorder}` },
-    PREMIUM:  { background: C.goldLight, color: C.gold, border: `1px solid ${C.goldBorder}` },
-    BEST:     { background: C.mintLight, color: C.mint, border: `1px solid ${C.mintBorder}` },
-    STANDARD: { background: "rgba(148,163,184,0.1)", color: "#94a3b8", border: "1px solid rgba(148,163,184,0.2)" },
-  };
-  const tier: Tier = p?.tier || "STANDARD";
+  if (!p) return null;
+  const price = getPrice(p.tier);
+  const videoUrl = getVideoUrl(name);
+  const reviews = getReviews(name);
+  const voicePlaying = ctl.media?.kind === "voice" && ctl.media.name === name;
+  const videoOpen = ctl.media?.kind === "video" && ctl.media.name === name && ctl.media.where === "card";
+  const videoPlaying = ctl.media?.kind === "video" && ctl.media.name === name;
   return (
-    <div style={{ background:C.card, border:`1px solid ${C.cardBorder}`, borderRadius:12, overflow:"hidden", position:"relative" }}>
-      {p?.audio && (
-        <div style={{ position:"absolute", top:6, right:6, zIndex:2 }}>
-          <AudioBtn audioSrc={p.audio} size={26} />
-        </div>
-      )}
-      {p && (
-        <button
-          type="button"
-          onClick={(event) => { event.stopPropagation(); onOpenProfile(p); }}
-          aria-label={`${name} 사회자 프로필 보기`}
-          style={{ position:"absolute", left:7, top:78, zIndex:2, display:"inline-flex", alignItems:"center", gap:3, padding:"4px 7px", borderRadius:20, border:"1px solid rgba(212,184,150,0.58)", background:"rgba(7,14,27,0.82)", color:"#f4e5c9", fontSize:8, fontWeight:700, letterSpacing:"0.15px", cursor:"pointer", boxShadow:"0 2px 8px rgba(0,0,0,0.32)", backdropFilter:"blur(5px)", fontFamily:"inherit" }}
-        >
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-            <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
-            <circle cx="12" cy="12" r="2.5" />
-          </svg>
-          프로필 보기
-        </button>
-      )}
-      <div
-        role="button"
-        tabIndex={p ? 0 : -1}
-        aria-label={`${name} 사회자 프로필 보기`}
-        onClick={() => p && onOpenProfile(p)}
-        onKeyDown={(event) => {
-          if (p && (event.key === "Enter" || event.key === " ")) {
-            event.preventDefault();
-            onOpenProfile(p);
-          }
-        }}
-        style={{ display:"block", cursor:p ? "pointer" : "default" }}
-      >
-        {p?.img && !imgErr ? (
-          <img src={p.img} alt={name} onError={() => setImgErr(true)}
-            style={{ width:"100%", height:110, objectFit:"cover", objectPosition:p.imgPos||"50% 15%", display:"block" }} />
+    <article style={{ background: C.card, border: `1px solid ${picked ? C.mint : C.cardBorder}`, boxShadow: picked ? `0 0 0 1px ${C.mint}` : "none", borderRadius: 14, padding: 14, transition: "border-color .2s" }}>
+      <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+        {p.img && !imgErr ? (
+          <img src={p.img} alt={`${name} 사회자`} loading="lazy" decoding="async" width={64} height={64} onError={() => setImgErr(true)}
+            style={{ width: 64, height: 64, borderRadius: "50%", objectFit: "cover", objectPosition: p.imgPos || "50% 15%", flexShrink: 0, background: C.mintLight }} />
         ) : (
-          <div style={{ width:"100%", height:110, background:`linear-gradient(135deg,${C.mintLight},rgba(91,181,162,0.05))`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:30, fontWeight:700, color:C.mint }}>
-            {name.charAt(0)}
-          </div>
+          <div aria-hidden="true" style={{ width: 64, height: 64, borderRadius: "50%", flexShrink: 0, background: C.mintLight, color: C.mint, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, fontWeight: 700 }}>{name.charAt(0)}</div>
         )}
-        <div style={{ padding:"10px 10px 12px" }}>
-          <div style={{ fontSize:13, fontWeight:700, color:C.text, marginBottom:4 }}>{name}</div>
-          <div style={{ display:"flex", alignItems:"center", gap:4, flexWrap:"wrap" }}>
-            <span style={{ fontSize:9, fontWeight:700, padding:"2px 6px", borderRadius:4, ...tierStyles[tier] }}>{tier}</span>
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            <span style={{ fontSize: 16, fontWeight: 800, color: "#fff" }}>{name}</span>
+            <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 7px", borderRadius: 4, ...TIER_STYLE[p.tier] }}>{p.tier}</span>
           </div>
-          {p?.styles?.length ? (
-            <div style={{ display:"flex", alignItems:"center", gap:3, flexWrap:"wrap", marginTop:5 }}>
-              {p.styles.map((style) => (
-                <span key={style} style={{ fontSize:8, fontWeight:600, padding:"2px 4px", borderRadius:4, background:"rgba(91,181,162,0.12)", color:"#a7d9d0", border:`1px solid ${C.mintBorder}` }}>
-                  {style}
-                </span>
+          {price && <div style={{ fontSize: 12, color: C.textSub, marginTop: 5, lineHeight: 1.5 }}>{price}만 원대부터 · 정확한 비용은 상담 시 안내</div>}
+          {p.styles.length > 0 && (
+            <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginTop: 7 }}>
+              {p.styles.map(s => (
+                <span key={s} style={{ fontSize: 11, fontWeight: 600, padding: "2px 7px", borderRadius: 4, background: "rgba(91,181,162,0.12)", color: "#a7d9d0", border: `1px solid ${C.mintBorder}` }}>{s}</span>
               ))}
-            </div>
-          ) : null}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// 배정완료 사회자 카드
-function AssignedCard({ item, slotKey, assignedMap, onOpenProfile }: { item: any; slotKey: string; assignedMap: Record<string, number[]>; onOpenProfile: (profile: McProfile) => void }) {
-  const p = MC_MAP[item.mc_name];
-  const [imgErr, setImgErr] = useState(false);
-  const sameSlotAvail = getAvailableTimeInSlot(item.mc_name, slotKey, assignedMap);
-  const otherAvail = getAvailableSlots(item.mc_name, slotKey, assignedMap);
-  const tier: Tier = p?.tier || "STANDARD";
-  const tierStyles: Record<Tier, React.CSSProperties> = {
-    SIGNATURE: { background: C.signatureLight, color: C.signature, border: `1px solid ${C.signatureBorder}` },
-    PREMIUM:  { background: C.goldLight, color: C.gold, border: `1px solid ${C.goldBorder}` },
-    BEST:     { background: C.mintLight, color: C.mint, border: `1px solid ${C.mintBorder}` },
-    STANDARD: { background: "rgba(148,163,184,0.1)", color: "#94a3b8", border: "1px solid rgba(148,163,184,0.2)" },
-  };
-  const hasAvail = sameSlotAvail || otherAvail.length > 0;
-  // 지역 정보
-  // API의 place_region 우선 사용, 없으면 클라이언트 extractRegion 폴백
-  const region = item.place_region || (item.place ? extractRegion(item.place) : "");
-
-  return (
-    <div style={{ background:"rgba(239,68,68,0.08)", border:"1px solid rgba(239,68,68,0.4)", borderRadius:14, padding:"14px 16px", marginBottom:10, display:"flex", alignItems:"flex-start", gap:14 }}>
-      <div style={{ flexShrink:0, width:56, display:"flex", flexDirection:"column", alignItems:"center", gap:5 }}>
-        <button
-          type="button"
-          disabled={!p}
-          onClick={() => p && onOpenProfile(p)}
-          aria-label={`${item.mc_name} 사회자 프로필 보기`}
-          style={{ padding:0, border:0, background:"transparent", cursor:p ? "pointer" : "default" }}
-        >
-          {p?.img && !imgErr ? (
-            <img src={p.img} alt={item.mc_name} onError={() => setImgErr(true)}
-              style={{ width:48, height:48, borderRadius:"50%", objectFit:"cover", objectPosition:p.imgPos||"50% 15%", border:`2px solid ${C.mintBorder}` }} />
-          ) : (
-            <div style={{ width:48, height:48, borderRadius:"50%", background:C.mintLight, border:`2px solid ${C.mintBorder}`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:18, fontWeight:700, color:C.mint }}>
-              {item.mc_name.charAt(0)}
             </div>
           )}
-        </button>
-        {p && (
-          <button
-            type="button"
-            onClick={() => onOpenProfile(p)}
-            aria-label={`${item.mc_name} 사회자 프로필 보기`}
-            style={{ width:56, height:19, display:"inline-flex", alignItems:"center", justifyContent:"center", gap:3, padding:0, borderRadius:20, border:"1px solid rgba(212,184,150,0.52)", background:"rgba(15,23,42,0.72)", color:"#ead5b0", fontSize:8, fontWeight:700, letterSpacing:"0.05px", whiteSpace:"nowrap", cursor:"pointer", fontFamily:"inherit", boxShadow:"0 1px 5px rgba(0,0,0,0.22)" }}
-          >
-            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
-              <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
-              <circle cx="12" cy="12" r="2.5" />
-            </svg>
-            프로필 보기
+        </div>
+      </div>
+
+      {reviews.length > 0 && (
+        <div style={{ marginTop: 12, display: "grid", gap: 6 }}>
+          {reviews.map((r, i) => (
+            <div key={i} style={{ fontSize: 12, lineHeight: 1.6, color: C.textSub, wordBreak: "keep-all", paddingLeft: 10, borderLeft: `2px solid ${C.mintBorder}` }}>
+              "{r.text}" — {r.source}
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 12 }}>
+        {p.audio && (
+          <button type="button" onClick={() => ctl.voice(name, "card")} aria-pressed={voicePlaying} aria-label={`${name} 사회자 목소리 ${voicePlaying ? "멈추기" : "듣기"}`}
+            style={{ ...btnGhost, gridColumn: videoUrl ? undefined : "1 / -1", ...(voicePlaying ? { background: C.mintLight, borderColor: C.mint, color: C.mint } : {}) }}>
+            {voicePlaying ? <PauseIcon /> : <PlayIcon />} 목소리 듣기
           </button>
         )}
-      </div>
-      <div style={{ flex:1, minWidth:0 }}>
-        <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:4, flexWrap:"wrap" }}>
-          <button
-            type="button"
-            disabled={!p}
-            onClick={() => p && onOpenProfile(p)}
-            style={{ padding:0, border:0, background:"transparent", color:C.text, fontSize:15, fontWeight:700, cursor:p ? "pointer" : "default", fontFamily:"inherit" }}
-          >
-            {item.mc_name}
+        {videoUrl && (
+          <button type="button" onClick={() => ctl.video(name, "card")} aria-pressed={videoPlaying} aria-label={`${name} 사회자 진행 영상 ${videoPlaying ? "닫기" : "보기"}`}
+            style={{ ...btnGhost, ...(videoPlaying ? { background: C.mintLight, borderColor: C.mint, color: C.mint } : {}) }}>
+            {videoPlaying ? <PauseIcon /> : <PlayIcon />} 진행 영상
           </button>
-          <span style={{ fontSize:9, fontWeight:700, padding:"2px 6px", borderRadius:4, ...tierStyles[tier] }}>{tier}</span>
-          <span style={{ fontSize:10, fontWeight:700, background:"rgba(239,68,68,0.2)", color:"#f87171", padding:"2px 7px", borderRadius:20, border:"1px solid rgba(239,68,68,0.3)" }}>배정완료</span>
-          {p?.audio && <AudioBtn audioSrc={p.audio} size={26} />}
+        )}
+        <button type="button" onClick={() => onProfile(p)} aria-label={`${name} 사회자 프로필 보기`} style={btnGhost}>
+          <EyeIcon /> 프로필 보기
+        </button>
+        <button type="button" onClick={() => onToggle(name)} aria-pressed={picked} aria-label={`${name} 사회자 후보 ${picked ? "해제" : "담기"}`}
+          style={{ ...btnGhost, ...(picked ? { background: C.mintLight, borderColor: C.mint, color: C.mint } : { borderColor: C.mintBorder, color: "#a7d9d0" }) }}>
+          {picked ? "후보 담김 ✓" : "후보 담기"}
+        </button>
+      </div>
+      {videoOpen && <VideoPanel name={name} url={videoUrl} onEnd={ctl.end} />}
+    </article>
+  );
+}
+
+// 후보 비교 시트 (모바일: 하단 시트 / PC: 가운데 모달)
+function CompareSheet({ names, ctl, onRemove, onClose, kakaoHref, onKakao }: {
+  names: string[]; ctl: MediaCtl; onRemove: (n: string) => void; onClose: () => void; kakaoHref: string; onKakao: () => void;
+}) {
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); };
+  }, [onClose]);
+  const ps = names.map(n => MC_MAP[n]).filter(Boolean) as McProfile[];
+  const cols = { display: "grid", gridTemplateColumns: `repeat(${ps.length}, minmax(150px, 1fr))`, gap: 10 } as React.CSSProperties;
+  const hasPrice = ps.some(p => getPrice(p.tier));
+  const hasStyles = ps.some(p => p.styles.length > 0);
+  const hasVoice = ps.some(p => p.audio);
+  const hasVideo = ps.some(p => getVideoUrl(p.name));
+  const rowGap: React.CSSProperties = { marginTop: 12 };
+  const mobile = isMobileUA();
+  return (
+    <div onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 400, background: "rgba(2,6,23,0.72)" }}>
+      <div role="dialog" aria-modal="true" aria-label="후보 비교" className="sch-sheet" onClick={e => e.stopPropagation()}>
+        <div style={{ flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px 12px", borderBottom: `1px solid ${C.cardBorder}` }}>
+          <div style={{ fontSize: 15, fontWeight: 800, color: "#fff" }}>후보 비교</div>
+          <button type="button" onClick={onClose} aria-label="후보 비교 닫기" style={{ ...btnGhost, width: 44, padding: 0, fontSize: 20, lineHeight: 1 }}>×</button>
         </div>
-        <div style={{ fontSize:12, color:C.textSub, marginBottom: hasAvail ? 8 : 0 }}>
-          <span style={{ color:C.mint, fontWeight:600 }}>{item.times ? item.times.join(', ') : item.time}</span>
-          {region && <span style={{ marginLeft:6, color:C.textMuted, fontSize:11 }}>📍 {region}</span>}
-          {p && <span style={{ marginLeft:8, color:C.textMuted }}>{p.desc}</span>}
-        </div>
-        {hasAvail && (
-          <div style={{ background:"rgba(91,181,162,0.1)", border:`1px solid ${C.mintBorder}`, borderRadius:8, padding:"6px 10px" }}>
-            <div style={{ fontSize:10, color:C.mint, fontWeight:700, marginBottom:4 }}>⏰ 추가 가능 시간 <span style={{ fontWeight:400, color:C.textMuted }}>(서울 기준)</span></div>
-            <div style={{ display:"flex", gap:4, flexWrap:"wrap" }}>
-              {sameSlotAvail && (
-                <span style={{ fontSize:11, fontWeight:700, background:C.mint, color:"#fff", padding:"3px 10px", borderRadius:20 }}>
-                  {sameSlotAvail}
-                </span>
-              )}
-              {otherAvail.map(s => (
-                <span key={s} style={{ fontSize:11, fontWeight:700, background:C.mintLight, color:C.mint, padding:"3px 10px", borderRadius:20, border:`1px solid ${C.mintBorder}` }}>
-                  {s} 가능
-                </span>
+        <div style={{ flex: 1, minHeight: 0, overflow: "auto", padding: "14px 16px 6px" }}>
+          <div style={{ minWidth: ps.length * 160 }}>
+            <div style={cols}>
+              {ps.map(p => (
+                <div key={p.name} style={{ textAlign: "center" }}>
+                  <img src={p.img} alt={`${p.name} 사회자`} loading="lazy" width={72} height={72}
+                    style={{ width: 72, height: 72, borderRadius: "50%", objectFit: "cover", objectPosition: p.imgPos || "50% 15%", background: C.mintLight }} />
+                  <div style={{ fontSize: 15, fontWeight: 800, color: "#fff", marginTop: 6 }}>{p.name}</div>
+                  <button type="button" onClick={() => onRemove(p.name)} aria-label={`${p.name} 사회자 후보 해제`}
+                    style={{ ...btnGhost, minHeight: 44, marginTop: 4, fontSize: 12, color: C.textSub }}>후보 해제</button>
+                </div>
               ))}
             </div>
+            <div style={{ ...cols, ...rowGap }}>
+              {ps.map(p => (
+                <div key={p.name} style={{ textAlign: "center" }}>
+                  <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 7px", borderRadius: 4, ...TIER_STYLE[p.tier] }}>{p.tier}</span>
+                </div>
+              ))}
+            </div>
+            {hasStyles && (
+              <div style={{ ...cols, ...rowGap }}>
+                {ps.map(p => (
+                  <div key={p.name} style={{ display: "flex", gap: 4, flexWrap: "wrap", justifyContent: "center", alignContent: "flex-start" }}>
+                    {p.styles.map(s => (
+                      <span key={s} style={{ fontSize: 11, fontWeight: 600, padding: "2px 7px", borderRadius: 4, background: "rgba(91,181,162,0.12)", color: "#a7d9d0", border: `1px solid ${C.mintBorder}` }}>{s}</span>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            )}
+            {hasPrice && (
+              <div style={{ ...cols, ...rowGap }}>
+                {ps.map(p => (
+                  <div key={p.name} style={{ textAlign: "center", fontSize: 12, color: C.textSub, lineHeight: 1.5 }}>
+                    {getPrice(p.tier) ? `${getPrice(p.tier)}만 원대부터 · 정확한 비용은 상담 시 안내` : ""}
+                  </div>
+                ))}
+              </div>
+            )}
+            {hasVoice && (
+              <div style={{ ...cols, ...rowGap }}>
+                {ps.map(p => {
+                  const on = ctl.media?.kind === "voice" && ctl.media.name === p.name;
+                  return (
+                    <div key={p.name} style={{ textAlign: "center" }}>
+                      {p.audio && (
+                        <button type="button" onClick={() => ctl.voice(p.name, "sheet")} aria-pressed={on} aria-label={`${p.name} 사회자 목소리 ${on ? "멈추기" : "듣기"}`}
+                          style={{ ...btnGhost, width: "100%", ...(on ? { background: C.mintLight, borderColor: C.mint, color: C.mint } : {}) }}>
+                          {on ? <PauseIcon /> : <PlayIcon />} 목소리 듣기
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+            {hasVideo && (
+              <div style={{ ...cols, ...rowGap }}>
+                {ps.map(p => {
+                  const url = getVideoUrl(p.name);
+                  const on = ctl.media?.kind === "video" && ctl.media.name === p.name;
+                  return (
+                    <div key={p.name} style={{ textAlign: "center" }}>
+                      {url && (
+                        <>
+                          <button type="button" onClick={() => ctl.video(p.name, "sheet")} aria-pressed={on} aria-label={`${p.name} 사회자 진행 영상 ${on ? "닫기" : "보기"}`}
+                            style={{ ...btnGhost, width: "100%", ...(on ? { background: C.mintLight, borderColor: C.mint, color: C.mint } : {}) }}>
+                            {on ? <PauseIcon /> : <PlayIcon />} 진행 영상
+                          </button>
+                          {on && <VideoPanel name={p.name} url={url} onEnd={ctl.end} />}
+                        </>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
-        )}
+        </div>
+        <div style={{ flexShrink: 0, padding: "12px 16px calc(14px + env(safe-area-inset-bottom))", borderTop: `1px solid ${C.cardBorder}` }}>
+          <a href={kakaoHref} onClick={onKakao} {...(mobile ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+            style={{ ...btnBase, width: "100%", minHeight: 48, background: "#FEE500", color: "#3A1D1D", fontSize: 15 }}>
+            이 후보로 상담 신청
+          </a>
+        </div>
       </div>
     </div>
   );
 }
 
-export default function Schedule() {
-  const today = new Date();
-  const defaultDate = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
-  const queryDate = (() => {
-    if (typeof window === "undefined") return "";
-    const q = new URLSearchParams(window.location.search).get("date") || "";
-    return /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : "";
-  })();
-  const [date, setDate] = useState(queryDate || defaultDate);
-  const [loading, setLoading] = useState(false);
-  const [data, setData] = useState<any>(null);
-  const [error, setError] = useState("");
-  const [activeTab, setActiveTab] = useState("am");
-  const [selectedProfile, setSelectedProfile] = useState<McProfile | null>(null);
+const PAGE_CSS = `
+.sch-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:1024px){.sch-grid{grid-template-columns:1fr 1fr}}
+.sch-br{display:inline}
+.sch-sum-cnt{white-space:nowrap}
+@media(max-width:520px){.sch-sum-dot{display:none}.sch-sum-cnt{display:block}}
+@media(min-width:768px){.sch-br{display:none}}
+.sch-fade{animation:schFade .25s ease-out}
+@keyframes schFade{from{opacity:0}to{opacity:1}}
+@keyframes schSlide{from{transform:translateY(100%)}to{transform:none}}
+@keyframes schSpin{to{transform:rotate(360deg)}}
+.sch-sheet{position:fixed;left:0;right:0;bottom:0;max-height:88dvh;display:flex;flex-direction:column;background:#0d1626;border:1px solid rgba(255,255,255,.1);border-radius:20px 20px 0 0;color:#e2e8f0;font-family:${SANS};animation:schSlide .28s ease-out}
+@media(min-width:768px){.sch-sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(920px,92vw);max-height:84vh;border-radius:16px;animation:schFade .25s ease-out}}
+.sch-page button:focus-visible,.sch-page a:focus-visible,.sch-page select:focus-visible,.sch-page input:focus-visible,.sch-sheet button:focus-visible,.sch-sheet a:focus-visible{outline:2px solid #5BB5A2;outline-offset:2px}
+.sch-page select:focus,.sch-page input[type=text]:focus{border-color:#5BB5A2 !important}
+body.sch-bar-on .sch-kakao-fab{bottom:calc(var(--sch-bar-h,76px) + 16px) !important}
+body.sch-bar-on .ai-fab-btn{bottom:calc(var(--sch-bar-h,76px) + 72px) !important}
+body.sch-bar-on div.z-\\[70\\]:not(.ai-fab-btn){bottom:calc(var(--sch-bar-h,76px) + 128px) !important}
+@media(prefers-reduced-motion:reduce){.sch-fade,.sch-sheet{animation:none !important}}
+`;
 
-  const search = async (override?: string) => {
-    const d = typeof override === "string" ? override : date;
-    if (!d) return;
-    setLoading(true); setError(""); setData(null);
-    try {
-      const res = await fetch(`${API_URL}?date=${d}`);
-      const json = await res.json();
-      if (json.code !== 1) setError(json.message || "조회 실패");
-      else { setData(json); setActiveTab("am"); }
-    } catch { setError("서버 연결에 실패했습니다. 잠시 후 다시 시도해주세요."); }
-    setLoading(false);
+export default function Schedule() {
+  useScheduleMeta();
+  const [initial] = useState(parseInitial);
+  const [form, setForm] = useState<Form>(initial.form);
+  const [applied, setApplied] = useState<Form | null>(null);
+  const [result, setResult] = useState<DayResult | null>(null);
+  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
+  const [activeTab, setActiveTab] = useState("am");
+  const [shortlist, setShortlist] = useState<string[]>([]);
+  const [profile, setProfile] = useState<McProfile | null>(null);
+  const [compareOpen, setCompareOpen] = useState(false);
+  const [toast, setToast] = useState("");
+  const [scrollTick, setScrollTick] = useState(0);
+  const [media, setMedia] = useState<MediaState | null>(null);
+
+  const tok = useRef(0);
+  const lastKey = useRef("");
+  const retryForm = useRef<Form>(initial.form);
+  const autoRan = useRef(false);
+  const summaryRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const toastTimer = useRef<number | undefined>(undefined);
+  const today = kstToday();
+
+  // ── 재생 제어: 한 번에 하나만, 자동 재생 없음 ──
+  const stopMedia = useCallback(() => {
+    const a = audioRef.current;
+    audioRef.current = null;
+    if (a) { a.onended = null; a.onerror = null; a.pause(); }
+    setMedia(null);
+  }, []);
+  const ctl: MediaCtl = {
+    media,
+    end: stopMedia,
+    voice: (name, where) => {
+      const p = MC_MAP[name];
+      if (!p?.audio) return;
+      if (media?.kind === "voice" && media.name === name) { stopMedia(); return; }
+      stopMedia();
+      const a = new Audio(p.audio);
+      audioRef.current = a;
+      const clear = () => { if (audioRef.current === a) { audioRef.current = null; setMedia(null); } };
+      a.onended = clear;
+      a.onerror = clear;
+      setMedia({ kind: "voice", name, where });
+      a.play().catch(clear);
+      track("voice_play", { mc_name: name, grade: p.tier });
+    },
+    video: (name, where) => {
+      const p = MC_MAP[name];
+      if (!p || !getVideoUrl(name)) return;
+      if (media?.kind === "video" && media.name === name) { stopMedia(); return; }
+      stopMedia();
+      setMedia({ kind: "video", name, where });
+      track("video_play", { mc_name: name, grade: p.tier });
+    },
+  };
+  useEffect(() => () => { stopMedia(); window.clearTimeout(toastTimer.current); }, [stopMedia]);
+
+  const showToast = (msg: string) => {
+    setToast(msg);
+    window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(""), 2400);
   };
 
-  // 메인 페이지에서 ?date=YYYY-MM-DD 로 들어오면 자동 조회
+  // ── 조회 ──
+  const runSearch = async (f: Form, force = false) => {
+    if (!parseYmd(f.date)) return;
+    const my = ++tok.current;
+    stopMedia();
+    retryForm.current = f;
+    let res = force ? null : getCached(f.date);
+    if (!res) {
+      setStatus("loading");
+      setResult(null);
+      try {
+        res = await fetchDay(f.date, force);
+      } catch {
+        if (my !== tok.current) return;
+        setResult(null);
+        setStatus("error");
+        return;
+      }
+      if (my !== tok.current) return;
+    }
+    const key = formKey(f);
+    if (key !== lastKey.current) setShortlist([]);
+    lastKey.current = key;
+    const tab = tabForTime(f.time);
+    setApplied(f);
+    setResult(res);
+    setActiveTab(tab);
+    setStatus("idle");
+    setScrollTick(n => n + 1);
+    try {
+      const q = `date=${f.date}${f.time ? `&time=${f.time}` : ""}&region=${f.region}${f.venue.trim() ? `&venue=${encodeURIComponent(f.venue.trim())}` : ""}`;
+      window.history.replaceState(null, "", `${window.location.pathname}?${q}`);
+    } catch { /* 주소 갱신 실패는 무시 */ }
+    track("schedule_search", {
+      date: f.date, time: f.time, region: f.region, venue_selected: f.venue.trim().length > 0, available_count: (res.available[tab] || []).length,
+    });
+  };
+
   useEffect(() => {
-    if (queryDate) search(queryDate);
+    if (autoRan.current) return;
+    autoRan.current = true;
+    if (initial.any) runSearch(initial.form);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // 상담 신청 URL (날짜+시간대 포함)
-  const getConsultUrl = (slotLabel: string) => {
-    const msg = encodeURIComponent(`안녕하세요! ${date ? formatDate(date) : ""} ${slotLabel} 시간대 사회자 상담 신청합니다.`);
-    return `${KAKAO_URL}?msg=${msg}`;
+  useEffect(() => {
+    if (scrollTick > 0) summaryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [scrollTick]);
+
+  useEffect(() => { if (compareOpen && shortlist.length < 2) setCompareOpen(false); }, [compareOpen, shortlist.length]);
+
+  // ── 하단 고정 바 높이 → 카카오/챗봇 플로팅 버튼 위치 ──
+  const barOn = !!(result && applied);
+  useLayoutEffect(() => {
+    if (!barOn) return;
+    const el = barRef.current;
+    const root = document.documentElement;
+    const apply = () => { if (el) root.style.setProperty("--sch-bar-h", `${Math.ceil(el.getBoundingClientRect().height)}px`); };
+    apply();
+    document.body.classList.add("sch-bar-on");
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(apply) : null;
+    if (ro && el) ro.observe(el);
+    return () => {
+      ro?.disconnect();
+      document.body.classList.remove("sch-bar-on");
+      root.style.removeProperty("--sch-bar-h");
+    };
+  }, [barOn]);
+
+  // ── 후보 ──
+  const toggleShort = (name: string) => {
+    if (shortlist.includes(name)) { setShortlist(shortlist.filter(n => n !== name)); return; }
+    if (shortlist.length >= 3) { showToast("후보는 최대 3명까지 담을 수 있습니다."); return; }
+    setShortlist([...shortlist, name]);
+    track("shortlist_add", { mc_name: name, shortlist_count: shortlist.length + 1 });
+  };
+  const openCompare = () => {
+    stopMedia();
+    setCompareOpen(true);
+    track("compare_open", { shortlist_count: shortlist.length });
+  };
+  const closeCompare = useCallback(() => { stopMedia(); setCompareOpen(false); }, [stopMedia]);
+  const openProfile = (p: McProfile) => {
+    setProfile(p);
+    track("profile_view", { mc_name: p.name, grade: p.tier });
+  };
+  const changeTab = (key: string) => {
+    if (key === activeTab) return;
+    stopMedia();
+    setActiveTab(key);
+    track("schedule_tab_change", { slot: key, available_count: (result?.available[key] || []).length });
   };
 
+  // ── 카카오 상담 ──
+  const mobile = isMobileUA();
+  const linkTarget = mobile ? {} : { target: "_blank", rel: "noopener noreferrer" };
+  const kakaoTrack = (entry: "bar" | "compare" | "empty") => {
+    if (!applied) return;
+    track("kakao_consult", {
+      date: applied.date, time: applied.time, region: applied.region, venue_selected: applied.venue.trim().length > 0,
+      shortlist_count: entry === "empty" ? 0 : shortlist.length, entry,
+    });
+  };
+  const barHref = applied ? buildKakaoHref(applied, shortlist) : KAKAO_URL;
+  const emptyHref = applied ? buildKakaoHref(applied, []) : KAKAO_URL;
+
+  // ── 화면 값 ──
+  const avail = result ? result.available[activeTab] || [] : [];
+  const showOther = !!result && (result.hasOther || tabForTime(applied?.time || "") === "other");
+  const tabs = showOther ? ["am", "pm1", "pm2", "other"] : ["am", "pm1", "pm2"];
+  const venueHit = applied && applied.venue.trim() ? VENUES.find(v => v.name === applied.venue.trim()) : undefined;
+  const busy = status === "loading";
+  const onSubmit = (e: React.FormEvent) => { e.preventDefault(); if (!busy) runSearch(form); };
+
   return (
-    <div style={{ fontFamily:"'Apple SD Gothic Neo','Noto Sans KR',sans-serif", background:C.bg, minHeight:"100vh", color:C.text, padding:"0 0 100px", boxSizing:"border-box", overflowX:"hidden" }}>
+    <div className="sch-page" style={{ fontFamily: SANS, background: C.bg, minHeight: "100vh", color: C.text, padding: `0 0 calc(${barOn ? "var(--sch-bar-h,76px) + " : ""}100px)`, boxSizing: "border-box", overflowX: "hidden" }}>
+      <style>{PAGE_CSS}</style>
 
       {/* 상단 네비 */}
-      <div style={{ display:"flex", alignItems:"center", padding:"16px 20px", borderBottom:`1px solid ${C.cardBorder}`, background:"rgba(0,0,0,0.3)", backdropFilter:"blur(10px)", position:"sticky", top:0, zIndex:10 }}>
-        <a href="/" style={{ display:"flex", alignItems:"center", gap:6, color:C.mint, textDecoration:"none", fontSize:13, fontWeight:600, padding:"6px 12px", background:C.mintLight, border:`1px solid ${C.mintBorder}`, borderRadius:8, whiteSpace:"nowrap" }}>
+      <div style={{ display: "flex", alignItems: "center", padding: "16px 20px", borderBottom: `1px solid ${C.cardBorder}`, background: "rgba(0,0,0,0.3)", backdropFilter: "blur(10px)", position: "sticky", top: 0, zIndex: 10 }}>
+        <a href="/" style={{ display: "flex", alignItems: "center", gap: 6, color: C.mint, textDecoration: "none", fontSize: 13, fontWeight: 600, padding: "6px 12px", background: C.mintLight, border: `1px solid ${C.mintBorder}`, borderRadius: 8, whiteSpace: "nowrap" }}>
           ← 메인으로
         </a>
-        <div style={{ flex:1, textAlign:"center", fontSize:15, fontWeight:700, color:C.text }}>사회자 스케줄 현황</div>
-        <div style={{ width:80 }} />
+        <div style={{ flex: 1, textAlign: "center", fontSize: 15, fontWeight: 700, color: C.text }}>사회자 스케줄 현황</div>
+        <div style={{ width: 80 }} />
       </div>
 
-      <div style={{ maxWidth:640, margin:"0 auto", padding:"18px 16px 24px" }}>
-
-        {/* 하위 메뉴 */}
-        <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8, marginBottom:20 }}>
-          <a href="/schedule" style={{ textDecoration:"none", textAlign:"center", padding:"11px 8px", color:"#fff", background:`linear-gradient(135deg,#3d9e8c,${C.mint})`, borderRadius:10, fontSize:13, fontWeight:800 }}>사회자 스케줄</a>
-          <a href="/performance-schedule" style={{ textDecoration:"none", textAlign:"center", padding:"11px 8px", color:C.textSub, background:C.card, border:`1px solid ${C.cardBorder}`, borderRadius:10, fontSize:13, fontWeight:700 }}>주말 주요 편성</a>
-        </div>
-
-        {/* 헤더 */}
-        <div style={{ textAlign:"center", padding:"16px 0 24px" }}>
-          <div style={{ fontSize:11, letterSpacing:3, color:C.mint, fontWeight:700, marginBottom:8 }}>INUS MUSIC</div>
-          <p style={{ fontSize:13, color:C.textSub, lineHeight:1.7 }}>예식 날짜를 선택하면 해당 날짜에<br/>배정된 사회자 현황을 확인할 수 있습니다.</p>
-        </div>
-
-        {/* 날짜 검색 */}
-        <div style={{ background:C.card, borderRadius:16, padding:20, marginBottom:24, border:`1px solid ${C.cardBorder}` }}>
-          <div style={{ fontSize:12, color:C.textSub, marginBottom:10, fontWeight:600, textAlign:"center" }}>예식 날짜 선택</div>
-          <div style={{ display:"flex", gap:10 }}>
-            <DateField value={date} onChange={setDate} onEnter={() => search()}
-              textColor={C.text} placeholderColor={C.textSub} iconColor={C.mint}
-              style={{ flex:1, minHeight:52, background:"rgba(255,255,255,0.08)", border:`1.5px solid ${C.cardBorder}`, borderRadius:10, padding:"0 14px", minWidth:0 }} />
-            <button onClick={() => search()}
-              style={{ height:48, padding:"0 24px", background:`linear-gradient(135deg,#3d9e8c,${C.mint})`, border:"none", borderRadius:10, color:"#fff", fontSize:15, fontWeight:700, cursor:"pointer", fontFamily:"inherit", whiteSpace:"nowrap", boxShadow:`0 4px 15px rgba(91,181,162,0.3)`, flexShrink:0 }}>
-              조회
-            </button>
+      <div style={{ maxWidth: 920, margin: "0 auto", padding: "8px 16px 24px" }}>
+        <div style={{ maxWidth: 640, margin: "0 auto" }}>
+          {/* 하위 메뉴 */}
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 }}>
+            <a href="/schedule" style={{ textDecoration: "none", textAlign: "center", padding: "10px 8px", color: "#fff", background: GRAD, borderRadius: 10, fontSize: 13, fontWeight: 800 }}>사회자 스케줄</a>
+            <a href="/performance-schedule" style={{ textDecoration: "none", textAlign: "center", padding: "10px 8px", color: C.textSub, background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 10, fontSize: 13, fontWeight: 700 }}>주말 주요 편성</a>
           </div>
         </div>
 
-        {/* 로딩 */}
-        {loading && (
-          <div style={{ textAlign:"center", padding:"40px 0", color:C.textSub }}>
-            <div style={{ width:36, height:36, border:`3px solid ${C.mintLight}`, borderTopColor:C.mint, borderRadius:"50%", animation:"spin 0.8s linear infinite", margin:"0 auto 12px" }} />
-            <div>조회 중...</div>
-            <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
-          </div>
-        )}
+        {/* 헤드라인 · 신뢰 문구 */}
+        <div style={{ textAlign: "center", padding: "0 0 8px" }}>
+          <div style={{ fontSize: 11, letterSpacing: 3, color: C.mint, fontWeight: 700, marginBottom: 6 }}>INUS MUSIC</div>
+          <h1 style={{ margin: 0, fontSize: "clamp(19px,5.4vw,30px)", fontWeight: 800, color: "#fff", lineHeight: 1.3, letterSpacing: "-0.5px", wordBreak: "keep-all" }}>
+            우리 예식 날짜에 가능한 사회자,<br className="sch-br" /> 바로 확인하세요
+          </h1>
+          <p style={{ margin: "6px 0 0", fontSize: 12.5, color: C.textSub, lineHeight: 1.5, wordBreak: "keep-all" }}>날짜와 시간만 선택하면 됩니다 · 연락처는 받지 않습니다</p>
+          <p style={{ margin: "8px 0 0", fontSize: 13.5, fontWeight: 500, color: C.mint }}>10년+ · 4만 쌍 · 누적 후기 5,000+</p>
+        </div>
 
-        {/* 에러 */}
-        {error && (
-          <div style={{ textAlign:"center", padding:"24px 20px", background:"rgba(239,68,68,0.08)", border:"1px solid rgba(239,68,68,0.3)", borderRadius:12 }}>
-            <div style={{ color:"#f87171", marginBottom:12 }}>⚠️ {error}</div>
-            <button onClick={() => search()} style={{ padding:"8px 20px", background:`linear-gradient(135deg,#3d9e8c,${C.mint})`, border:"none", borderRadius:8, color:"#fff", fontSize:13, fontWeight:700, cursor:"pointer", fontFamily:"inherit" }}>
-              다시 시도
-            </button>
-          </div>
-        )}
-
-        {/* 초기 안내 */}
-        {!loading && !data && !error && (
-          <div style={{ textAlign:"center", padding:"32px 20px", color:C.textMuted }}>
-            <div style={{ fontSize:44, marginBottom:14 }}>🎤</div>
-            <div style={{ fontSize:14, lineHeight:1.8 }}>날짜를 선택하고 조회 버튼을 누르면<br/>해당 날짜에 배정된 사회자 현황을<br/>시간대별로 확인할 수 있습니다.</div>
-          </div>
-        )}
-
-        {/* 결과 */}
-        {data && (() => {
-          const assignedMap = getAssignedMap(data.slots);
-          const hasOther = (data.slots["other"]||[]).filter(isPublicScheduleItem).length > 0;
-          const tabs = hasOther ? ["am","pm1","pm2","other"] : ["am","pm1","pm2"];
-
-          return (
+        {/* 입력 카드 */}
+        <form onSubmit={onSubmit} style={{ maxWidth: 640, margin: "0 auto 20px", background: C.card, borderRadius: 16, padding: "12px 16px 10px", border: `1px solid ${C.cardBorder}` }}>
+          <div style={{ display: "grid", gap: 7 }}>
             <div>
-              <div style={{ textAlign:"center", fontSize:16, fontWeight:700, color:C.text, marginBottom:16, padding:"12px 16px", background:C.card, borderRadius:12, border:`1px solid ${C.cardBorder}` }}>
-                <span style={{ color:C.mint }}>{formatDate(data.date)}</span> 사회자 현황
-              </div>
-
-              {/* 탭 */}
-              <div style={{ display:"flex", gap:6, marginBottom:12, flexWrap:"nowrap", overflowX:"auto" }}>
-                {tabs.map(key => {
-                  const cnt = (data.slots[key]||[]).filter(isPublicScheduleItem).length;
-                  const isActive = activeTab===key;
+              <span style={labelStyle}>예식 날짜</span>
+              <DateField value={form.date} min={today} ariaLabel="예식 날짜"
+                onChange={v => { if (v && v < today) return; setForm(f => ({ ...f, date: v })); }}
+                onEnter={() => { if (!busy) runSearch(form); }}
+                textColor={C.text} placeholderColor={C.textSub} iconColor={C.mint}
+                style={{ minHeight: 48, background: "rgba(255,255,255,0.08)", border: `1.5px solid ${C.cardBorder}`, borderRadius: 10, padding: "0 14px", minWidth: 0 }} />
+            </div>
+            <div>
+              <label htmlFor="sch-time" style={labelStyle}>예식 시간</label>
+              <select id="sch-time" value={form.time} onChange={e => setForm(f => ({ ...f, time: e.target.value }))}
+                style={{ ...fieldStyle, color: form.time ? C.text : C.textSub, appearance: "auto" }}>
+                <option value="">예식 시간 선택</option>
+                {TIME_OPTIONS.map(t => <option key={t} value={t}>{timeLabel(t)}</option>)}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="sch-venue" style={labelStyle}>예식장</label>
+              <VenueField value={form.venue}
+                onChange={v => setForm(f => ({ ...f, venue: v }))}
+                onPick={v => {
+                  setForm(f => ({ ...f, venue: v.name, region: v.region || f.region }));
+                  track("venue_select", { venue_name: v.name });
+                }} />
+            </div>
+            <div>
+              <span id="sch-region-label" style={labelStyle}>예식 지역</span>
+              <div role="radiogroup" aria-labelledby="sch-region-label" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 6 }}>
+                {REGIONS.map(r => {
+                  const on = form.region === r.key;
                   return (
-                    <button key={key} onClick={() => setActiveTab(key)}
-                      style={{ flex:"1 0 auto", minWidth:0, height:52, background:isActive?`linear-gradient(135deg,#3d9e8c,${C.mint})`:C.card, border:isActive?"none":`1.5px solid ${C.cardBorder}`, borderRadius:12, color:isActive?"#fff":C.textSub, fontSize:11, fontWeight:600, cursor:"pointer", fontFamily:"inherit", lineHeight:1.4, boxShadow:isActive?`0 4px 15px rgba(91,181,162,0.25)`:"none", padding:"0 8px" }}>
-                      {SLOT_LABELS[key]}<br/>
-                      <span style={{ fontSize:10, background:"rgba(255,255,255,0.2)", borderRadius:10, padding:"1px 6px" }}>{cnt}건 배정</span>
+                    <button key={r.key} type="button" role="radio" aria-checked={on} onClick={() => setForm(f => ({ ...f, region: r.key }))}
+                      style={{ ...btnBase, padding: 0, fontSize: 14, background: on ? GRAD : "rgba(255,255,255,0.06)", border: on ? "none" : `1.5px solid ${C.cardBorder}`, color: on ? "#fff" : C.textSub }}>
+                      {r.label}
                     </button>
                   );
                 })}
               </div>
+            </div>
+          </div>
+          <button type="submit" disabled={busy || !form.date}
+            style={{ ...btnBase, width: "100%", minHeight: 46, marginTop: 10, fontSize: 15, background: GRAD, border: "none", color: "#fff", boxShadow: "0 4px 15px rgba(91,181,162,0.3)", opacity: busy || !form.date ? 0.6 : 1, cursor: busy ? "default" : "pointer" }}>
+            {busy ? "확인 중" : "가능한 사회자 확인"}
+          </button>
+          <div style={{ textAlign: "center", fontSize: 11.5, color: "#8492a6", marginTop: 8 }}>이름·연락처 입력 없이 바로 확인할 수 있습니다</div>
+        </form>
 
-              {/* 가능 여부 안내 - 탭 바로 아래 */}
-              <div style={{ background:"rgba(91,181,162,0.08)", border:`1px solid ${C.mintBorder}`, borderRadius:10, padding:"10px 14px", marginBottom:16, fontSize:11, color:"#a7d9d0", lineHeight:1.7 }}>
-                ※ 가능 여부는 서울 기준으로 계산됩니다. 경기·인천 지역은 이동시간에 따라 달라질 수 있으며, 실제 예약은 상담 후 최종 확정됩니다.
+        {/* 로딩 */}
+        {busy && (
+          <div role="status" aria-label="확인 중" style={{ textAlign: "center", padding: "32px 0" }}>
+            <div style={{ width: 36, height: 36, border: `3px solid ${C.mintLight}`, borderTopColor: C.mint, borderRadius: "50%", animation: "schSpin 0.8s linear infinite", margin: "0 auto" }} />
+          </div>
+        )}
+
+        {/* 실패 */}
+        {status === "error" && (
+          <div className="sch-fade" style={{ maxWidth: 640, margin: "0 auto", textAlign: "center", padding: "24px 20px", background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 12 }}>
+            <div style={{ color: C.text, fontSize: 14, marginBottom: 14, lineHeight: 1.6 }}>일정을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</div>
+            <button type="button" onClick={() => runSearch(retryForm.current, true)} style={{ ...btnMint, padding: "0 24px" }}>다시 시도</button>
+          </div>
+        )}
+
+        {/* 조회 전 안내 */}
+        {status === "idle" && !result && (
+          <div style={{ textAlign: "center", padding: "24px 20px", color: C.textMuted }}>
+            <div style={{ fontSize: 40, marginBottom: 12 }}>🎤</div>
+            <div style={{ fontSize: 14, lineHeight: 1.8 }}>예식 날짜와 시간을 선택하면<br />진행 가능한 사회자를 바로 보여드립니다.</div>
+          </div>
+        )}
+
+        {/* 결과 */}
+        {result && applied && (
+          <div className="sch-fade">
+            {/* E-1 요약 + 탭 */}
+            <div ref={summaryRef} style={{ scrollMarginTop: 84, textAlign: "center", marginBottom: 14, padding: "12px 16px", background: C.card, borderRadius: 12, border: `1px solid ${C.cardBorder}` }}>
+              <div aria-live="polite" style={{ fontSize: 16, fontWeight: 700, color: C.text, lineHeight: 1.5 }}>
+                <span style={{ color: C.mint }}>{formatKoDate(applied.date)}{applied.time ? ` ${timeLabel(applied.time)}` : ""}</span><span className="sch-sum-dot"> · </span><span className="sch-sum-cnt">상담 가능한 사회자 {avail.length}명</span>
               </div>
+              {applied.venue.trim() && <div style={{ fontSize: 12, color: C.textSub, marginTop: 4 }}>{applied.venue.trim()}</div>}
+            </div>
 
-              {/* 탭 내용 */}
+            <div role="tablist" aria-label="시간대" style={{ display: "flex", gap: 6, marginBottom: 12, overflowX: "auto" }}>
               {tabs.map(key => {
-                if (activeTab !== key) return null;
-                const assignedItems = (data.slots[key]||[])
-                  .filter(isPublicScheduleItem)
-                  .map((i: any) => ({ ...i, mc_name: resolvePublicEmceeName(i.mc_name) }));
-                // 같은 이름끼리 합치기 (시간 여러 개 표시, 장소도 합치기)
-                const mergedMap: Record<string, any> = {};
-                assignedItems.forEach((i: any) => {
-                  if (!mergedMap[i.mc_name]) {
-                    mergedMap[i.mc_name] = { ...i, times: [i.time], places: i.place ? [i.place] : [] };
-                  } else {
-                    if (!mergedMap[i.mc_name].times.includes(i.time)) mergedMap[i.mc_name].times.push(i.time);
-                    if (i.place && !mergedMap[i.mc_name].places.includes(i.place)) mergedMap[i.mc_name].places.push(i.place);
-                  }
-                });
-                const uniqueNames = sortByTierAndName(Object.keys(mergedMap));
-                const sortedItems = uniqueNames.map(n => mergedMap[n]).filter(Boolean);
-                const availableMcs = key !== "other" ? sortByTierAndName(getAvailableMcs(key, assignedMap)) : [];
-
+                const on = activeTab === key;
+                const cnt = (result.available[key] || []).length;
                 return (
-                  <div key={key}>
-                    <div style={{ marginBottom:24, padding:10, background:"linear-gradient(135deg,rgba(225,29,72,0.32),rgba(136,19,55,0.16))", border:"3px solid #e11d48", borderRadius:16, boxShadow:"0 8px 24px rgba(225,29,72,0.22)" }}>
-                      <div style={{ display:"flex", alignItems:"center", gap:12, marginBottom:12, padding:"14px 16px", background:"#881337", borderRadius:10, boxShadow:"inset 0 1px 0 rgba(255,255,255,0.18)" }}>
-                        <div style={{ width:38, height:38, flexShrink:0, display:"flex", alignItems:"center", justifyContent:"center", borderRadius:"50%", background:"#fff", color:"#be123c", fontSize:18, fontWeight:900, boxShadow:"0 2px 6px rgba(0,0,0,0.25)" }}>🔒</div>
-                        <div style={{ minWidth:0, flex:1 }}>
-                          <div style={{ display:"flex", alignItems:"center", gap:8, flexWrap:"wrap", marginBottom:4 }}>
-                            <span style={{ fontSize:18, fontWeight:900, color:"#fff", letterSpacing:"-0.35px" }}>배정완료 사회자</span>
-                            <span style={{ display:"inline-flex", alignItems:"center", padding:"4px 8px", borderRadius:5, background:"#fff", color:"#881337", fontSize:10, fontWeight:900, letterSpacing:"0.1px" }}>예약 불가</span>
-                          </div>
-                          <div style={{ fontSize:12, fontWeight:700, color:"#ffe4e6", lineHeight:1.45 }}>선택하신 시간대에 이미 예식이 확정된 사회자입니다.</div>
-                        </div>
-                      </div>
-                      {sortedItems.length === 0 ? (
-                        <div style={{ textAlign:"center", padding:"24px 20px", color:C.textMuted, fontSize:13, background:C.card, borderRadius:10, border:`1px solid ${C.cardBorder}` }}>
-                          <div style={{ fontSize:24, marginBottom:8 }}>✅</div>이 시간대에 배정된 사회자가 없습니다.
-                        </div>
-                      ) : sortedItems.map((item: any, i: number) => (
-                        <AssignedCard key={i} item={item} slotKey={key} assignedMap={assignedMap} onOpenProfile={setSelectedProfile} />
-                      ))}
-                    </div>
-
-                    {/* 가능한 사회자 섹션 (other 탭 제외) */}
-                    {key !== "other" && (
-                      <div style={{ marginTop:24, paddingTop:18, borderTop:`1px solid ${C.cardBorder}` }}>
-                        <div style={{ display:"flex", alignItems:"center", gap:11, marginBottom:12, padding:"12px 14px", background:"linear-gradient(135deg,rgba(91,181,162,0.2),rgba(91,181,162,0.06))", border:`1px solid ${C.mintBorder}`, borderLeft:`4px solid ${C.mint}`, borderRadius:12 }}>
-                          <div style={{ width:34, height:34, flexShrink:0, display:"flex", alignItems:"center", justifyContent:"center", borderRadius:"50%", background:C.mintLight, color:"#a7e3d7", fontSize:17 }}>✦</div>
-                          <div style={{ minWidth:0, flex:1 }}>
-                            <div style={{ display:"flex", alignItems:"center", gap:7, flexWrap:"wrap", marginBottom:3 }}>
-                              <span style={{ fontSize:15, fontWeight:800, color:"#fff", letterSpacing:"-0.2px" }}>이 시간대 상담 가능한 사회자</span>
-                              <span style={{ display:"inline-flex", alignItems:"center", padding:"3px 7px", borderRadius:20, background:C.mintLight, color:"#9ee1d4", border:`1px solid ${C.mintBorder}`, fontSize:9, fontWeight:800 }}>서울 기준 상담 가능</span>
-                            </div>
-                            <div style={{ fontSize:11, color:"#cbd5e1", lineHeight:1.45 }}>앞뒤 2시간 30분 이내 다른 예식이 없는 사회자입니다.</div>
-                          </div>
-                        </div>
-
-                        {/* 원했던 사회자가 마감이어도 이탈하지 않도록 — 개인이 아닌 '이너스 검증'을 신뢰하게 만드는 안내 */}
-                        <div style={{ background:C.card, border:`1px solid ${C.mintBorder}`, borderLeft:`3px solid ${C.mint}`, borderRadius:10, padding:"11px 13px", marginBottom:14 }}>
-                          <div style={{ fontSize:12, fontWeight:700, color:C.text, marginBottom:4, lineHeight:1.5, wordBreak:"keep-all" }}>
-                            원하셨던 사회자가 마감이어도 괜찮습니다.
-                          </div>
-                          <div style={{ fontSize:11.5, color:C.textSub, lineHeight:1.7, wordBreak:"keep-all" }}>
-                            아래 사회자 모두 <span style={{ color:C.mint, fontWeight:700 }}>동일한 기준으로 검증</span>된 분들입니다.
-                            {" "}이너스뮤직은 특정 한 명이 아닌, 전체 진행 품질을 책임집니다.
-                          </div>
-                        </div>
-                        {availableMcs.length === 0 ? (
-                          <div style={{ padding:16, textAlign:"center", color:C.textMuted, fontSize:12, background:C.card, borderRadius:10 }}>이 시간대에 가능한 사회자가 없습니다.</div>
-                        ) : (
-                          <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:10 }}>
-                            {availableMcs.map(name => <McCard key={name} name={name} onOpenProfile={setSelectedProfile} />)}
-                          </div>
-                        )}
-                      </div>
-                    )}
-
-                    {/* 상담 신청 CTA */}
-                    <div style={{ marginTop:20, background:`linear-gradient(135deg,rgba(91,181,162,0.12),rgba(91,181,162,0.06))`, border:`1px solid ${C.mintBorder}`, borderRadius:14, padding:"16px 18px", textAlign:"center" }}>
-                      <div style={{ fontSize:13, color:C.textSub, marginBottom:10 }}>
-                        {date && <><span style={{ color:C.mint, fontWeight:700 }}>{formatDate(date)}</span> {SLOT_LABELS[key]} 예약 문의</>}
-                      </div>
-                      <a href={getConsultUrl(SLOT_LABELS[key])} target="_blank" rel="noopener noreferrer"
-                        style={{ display:"inline-flex", alignItems:"center", gap:8, padding:"12px 24px", background:"#FEE500", borderRadius:10, color:"#3A1D1D", fontSize:14, fontWeight:700, textDecoration:"none", boxShadow:"0 4px 12px rgba(254,229,0,0.3)" }}>
-                        💬 이 시간대 상담 신청
-                      </a>
-                      <div style={{ fontSize:10, color:C.textMuted, marginTop:8 }}>카카오톡으로 연결됩니다 · 상담 후 최종 확정</div>
-                    </div>
-                  </div>
+                  <button key={key} type="button" role="tab" aria-selected={on} onClick={() => changeTab(key)}
+                    style={{ flex: "1 0 auto", minWidth: 0, minHeight: 52, background: on ? GRAD : C.card, border: on ? "none" : `1.5px solid ${C.cardBorder}`, borderRadius: 12, color: on ? "#fff" : C.textSub, fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", lineHeight: 1.4, boxShadow: on ? "0 4px 15px rgba(91,181,162,0.25)" : "none", padding: "0 8px" }}>
+                    {SLOT_LABELS[key]}<br />
+                    <span style={{ fontSize: 11, background: "rgba(255,255,255,0.2)", borderRadius: 10, padding: "1px 6px" }}>가능 {cnt}명</span>
+                  </button>
                 );
               })}
             </div>
-          );
-        })()}
+
+            {/* E-2 지역 안내 */}
+            {applied.region !== "seoul" && (
+              <div style={{ background: "rgba(91,181,162,0.08)", border: `1px solid ${C.mintBorder}`, borderRadius: 10, padding: "10px 14px", marginBottom: 12, fontSize: 12, color: "#a7d9d0", lineHeight: 1.7 }}>
+                선택하신 지역은 이동 시간을 반영해 상담 시 최종 확인해 드립니다.
+              </div>
+            )}
+
+            {/* E-3 예식장 경험 */}
+            {venueHit && venueHit.count >= 1 && (
+              <div style={{ textAlign: "center", fontSize: 13, color: C.text, marginBottom: 12, lineHeight: 1.6 }}>
+                이너스뮤직은 {venueHit.name}에서 {venueHit.count}회 예식을 진행했습니다.
+              </div>
+            )}
+
+            {/* E-4 품질 안내 */}
+            <div style={{ display: "flex", alignItems: "flex-start", gap: 0, marginBottom: 14, padding: "12px 14px", background: C.card, border: `1px solid ${C.mintBorder}`, borderLeft: `4px solid ${C.mint}`, borderRadius: 12 }}>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontSize: 15, fontWeight: 800, color: "#fff", marginBottom: 6 }}>이 시간대 상담 가능한 사회자</div>
+                <div style={{ fontSize: 12.5, color: "#cbd5e1", lineHeight: 1.7, wordBreak: "keep-all" }}>
+                  원하셨던 사회자가 마감이어도 괜찮습니다.<br />
+                  아래 사회자 모두 <span style={{ color: C.mint, fontWeight: 700 }}>동일한 기준으로 검증</span>된 분들입니다. 이너스뮤직은 특정 한 명이 아닌, 전체 진행 품질을 책임집니다.
+                </div>
+              </div>
+            </div>
+
+            {/* E-5 카드 리스트 */}
+            {avail.length === 0 ? (
+              <div className="sch-fade" style={{ textAlign: "center", padding: "28px 20px", background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 14 }}>
+                <div style={{ fontSize: 14, color: C.text, marginBottom: 14, lineHeight: 1.6 }}>이 시간대는 상담으로 일정을 조율해 드립니다.</div>
+                <a href={emptyHref} onClick={() => kakaoTrack("empty")} {...linkTarget}
+                  style={{ ...btnBase, minHeight: 48, padding: "0 24px", background: "#FEE500", color: "#3A1D1D", fontSize: 14 }}>
+                  카카오톡으로 상담하기
+                </a>
+              </div>
+            ) : (
+              <div className="sch-grid">
+                {avail.map(name => (
+                  <McCard key={name} name={name} picked={shortlist.includes(name)} onToggle={toggleShort} ctl={ctl} onProfile={openProfile} />
+                ))}
+              </div>
+            )}
+
+            {/* E-6 마감 현황 */}
+            {result.assignedCount > 0 && (
+              <div style={{ textAlign: "center", fontSize: 12, color: "#8492a6", marginTop: 18 }}>
+                이 날 이미 {result.assignedCount}건의 예식 진행이 확정되었습니다.
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
-      {selectedProfile && <McProfileModal profile={selectedProfile} onClose={() => setSelectedProfile(null)} />}
+      {/* 하단 고정 상담 바 (조회 후에만) */}
+      {barOn && (
+        <div ref={barRef} style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 90, background: "rgba(10,15,30,0.97)", backdropFilter: "blur(12px)", borderTop: `1px solid ${C.cardBorder}`, padding: "10px 12px calc(8px + env(safe-area-inset-bottom))" }}>
+          <div style={{ maxWidth: 640, margin: "0 auto", display: "flex", alignItems: "center", gap: 8 }}>
+            {shortlist.length > 0 && <span style={{ fontSize: 12.5, fontWeight: 700, color: C.mint, whiteSpace: "nowrap", flexShrink: 0 }}>후보 {shortlist.length}명 ·</span>}
+            {shortlist.length >= 2 && (
+              <button type="button" onClick={openCompare} style={{ ...btnGhost, padding: "0 10px", flexShrink: 0, borderColor: C.mintBorder, color: "#a7d9d0" }}>비교하기</button>
+            )}
+            <a href={barHref} onClick={() => kakaoTrack("bar")} {...linkTarget}
+              style={{ ...btnBase, flex: 1, minWidth: 0, minHeight: 46, padding: "0 10px", background: "#FEE500", color: "#3A1D1D", fontSize: 14 }}>
+              이 조건으로 상담 신청
+            </a>
+          </div>
+          <div style={{ textAlign: "center", fontSize: 10.5, color: "#8492a6", marginTop: 6 }}>카카오톡으로 연결됩니다 · 상담 시간 오전 10시~오후 7시 (점심 1~2시)</div>
+        </div>
+      )}
 
-      {/* 카카오톡 플로팅 버튼 - 하단 고정 (AI 챗봇 제거, 단일 버튼) */}
-      <a href={KAKAO_URL} target="_blank" rel="noopener noreferrer"
-        style={{ position:"fixed", bottom:24, right:20, display:"flex", alignItems:"center", gap:8, padding:"12px 18px", background:"#FEE500", borderRadius:28, color:"#3A1D1D", fontSize:13, fontWeight:700, textDecoration:"none", boxShadow:"0 4px 16px rgba(0,0,0,0.3)", zIndex:100, whiteSpace:"nowrap" }}>
+      {/* 토스트 */}
+      {toast && (
+        <div role="status" aria-live="polite" className="sch-fade"
+          style={{ position: "fixed", left: "50%", transform: "translateX(-50%)", bottom: "calc(var(--sch-bar-h,0px) + 24px)", zIndex: 450, maxWidth: "calc(100vw - 32px)", padding: "11px 18px", background: "#1e293b", border: `1px solid ${C.mintBorder}`, borderRadius: 10, color: "#fff", fontSize: 13, fontWeight: 600, boxShadow: "0 8px 24px rgba(0,0,0,0.4)", textAlign: "center" }}>
+          {toast}
+        </div>
+      )}
+
+      {compareOpen && shortlist.length >= 2 && applied && (
+        <CompareSheet names={shortlist} ctl={ctl} onClose={closeCompare}
+          onRemove={n => setShortlist(s => s.filter(x => x !== n))}
+          kakaoHref={barHref} onKakao={() => kakaoTrack("compare")} />
+      )}
+
+      {profile && <McProfileModal profile={profile} onClose={() => setProfile(null)} />}
+
+      {/* 카카오톡 플로팅 버튼 */}
+      <a className="sch-kakao-fab" href={KAKAO_URL} target="_blank" rel="noopener noreferrer"
+        style={{ position: "fixed", bottom: 24, right: 20, display: "flex", alignItems: "center", gap: 8, padding: "12px 18px", minHeight: 44, boxSizing: "border-box", background: "#FEE500", borderRadius: 28, color: "#3A1D1D", fontSize: 13, fontWeight: 700, textDecoration: "none", boxShadow: "0 4px 16px rgba(0,0,0,0.3)", zIndex: 100, whiteSpace: "nowrap" }}>
         💬 카카오 상담
       </a>
     </div>

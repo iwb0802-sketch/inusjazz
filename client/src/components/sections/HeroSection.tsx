@@ -26,18 +26,17 @@ export default function HeroSection() {
     <section id="hero" className="relative min-h-[100svh] w-full overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0">
-        {/* Desktop image */}
-        <img
-          src={HERO_BG}
-          alt="웨딩홀"
-          className="hidden sm:block w-full h-full object-cover"
-        />
-        {/* Mobile image */}
-        <img
-          src={HERO_BG_MOBILE}
-          alt="웨딩홀"
-          className="block sm:hidden w-full h-full object-cover"
-        />
+        {/* 화면 크기에 맞는 이미지 한 장만 내려받는다 (sm = 640px) */}
+        <picture className="block w-full h-full">
+          <source media="(min-width: 640px)" srcSet={HERO_BG} />
+          <img
+            src={HERO_BG_MOBILE}
+            alt="웨딩홀"
+            fetchPriority="high"
+            decoding="async"
+            className="block w-full h-full object-cover"
+          />
+        </picture>
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
       </div>
 

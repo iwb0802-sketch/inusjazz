@@ -1,22 +1,27 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/NotFound";
-import Contest from "@/pages/Contest";
 import { Route, Switch, useLocation } from "wouter";
-import AiConsultWidget from "./components/AiConsultWidget";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
-import Schedule from "./pages/Schedule";
-import McMySchedule from "./pages/McMySchedule";
-import SingerMySchedule from "./pages/SingerMySchedule";
-import PerformanceSchedule from "./pages/PerformanceSchedule";
-import WeekendPerformance from "./pages/WeekendPerformance";
-import AiScript from "./pages/AiScript";
-import AudioStudio from "./pages/AudioStudio";
+
+// 홈 외 페이지는 방문할 때만 내려받는다 (초기 JS 축소)
+const NotFound = lazy(() => import("@/pages/NotFound"));
+const Contest = lazy(() => import("@/pages/Contest"));
+const Schedule = lazy(() => import("./pages/Schedule"));
+const McMySchedule = lazy(() => import("./pages/McMySchedule"));
+const SingerMySchedule = lazy(() => import("./pages/SingerMySchedule"));
+const PerformanceSchedule = lazy(() => import("./pages/PerformanceSchedule"));
+const WeekendPerformance = lazy(() => import("./pages/WeekendPerformance"));
+const AiScript = lazy(() => import("./pages/AiScript"));
+const AudioStudio = lazy(() => import("./pages/AudioStudio"));
+// 하단 상담 위젯은 스크롤 후에 나타나므로 첫 화면 이후에 불러온다
+const AiConsultWidget = lazy(() => import("./components/AiConsultWidget"));
 
 function Router() {
   return (
+    <Suspense fallback={null}>
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/contest"} component={Contest} />
@@ -30,6 +35,7 @@ function Router() {
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
     </Switch>
+    </Suspense>
   );
 }
 
@@ -45,7 +51,11 @@ function App() {
         <TooltipProvider>
           <Toaster />
           <Router />
-          {!isAiScript && !isAudioStudio && !isMcMySchedule && !isSingerMySchedule && <AiConsultWidget bottomOffset={88} showAfterScroll />}
+          {!isAiScript && !isAudioStudio && !isMcMySchedule && !isSingerMySchedule && (
+            <Suspense fallback={null}>
+              <AiConsultWidget bottomOffset={88} showAfterScroll />
+            </Suspense>
+          )}
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

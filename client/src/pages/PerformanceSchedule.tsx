@@ -11,7 +11,6 @@ const C = {
 type EventItem = {
   time: string;
   region: string;
-  bride_name: string;
   arrangement: string;
 };
 
@@ -98,7 +97,7 @@ export default function PerformanceSchedule() {
         </section>
 
         <section style={{ background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 16, padding: 16, marginBottom: 18 }}>
-          <div style={{ fontSize: 12, color: C.textSub, fontWeight: 700, marginBottom: 9 }}>📅 기준 날짜 선택</div>
+          <div style={{ fontSize: 12, color: C.textSub, fontWeight: 700, marginBottom: 9 }}>기준 날짜 선택</div>
           <div style={{ display: "flex", gap: 8 }}>
             <input type="date" value={date} onChange={e => setDate(e.target.value)} onKeyDown={e => e.key === "Enter" && search()} style={{ minWidth: 0, flex: 1, height: 46, padding: "0 11px", borderRadius: 10, color: C.text, background: "rgba(255,255,255,0.07)", border: `1px solid ${C.cardBorder}`, outline: "none", fontSize: 15, fontFamily: "inherit" }} />
             <button id="performance-search-button" onClick={search} style={{ flexShrink: 0, height: 46, padding: "0 20px", color: "#fff", background: `linear-gradient(135deg,#3D9E8C,${C.mint})`, border: 0, borderRadius: 10, cursor: "pointer", fontSize: 14, fontFamily: "inherit", fontWeight: 800 }}>조회</button>
@@ -141,7 +140,7 @@ function Loading() {
 }
 
 function ErrorView({ message, retry }: { message: string; retry: () => void }) {
-  return <div style={{ padding: "28px 18px", textAlign: "center", borderRadius: 14, border: "1px solid rgba(248,113,113,.35)", background: "rgba(239,68,68,.08)" }}><div style={{ color: "#FCA5A5", fontSize: 13, marginBottom: 13 }}>⚠️ {message}</div><button onClick={retry} style={{ padding: "9px 18px", border: 0, borderRadius: 8, background: C.mint, color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>다시 시도</button></div>;
+  return <div style={{ padding: "28px 18px", textAlign: "center", borderRadius: 14, border: "1px solid rgba(248,113,113,.35)", background: "rgba(239,68,68,.08)" }}><div style={{ color: "#FCA5A5", fontSize: 13, marginBottom: 13 }}>{message}</div><button onClick={retry} style={{ padding: "9px 18px", border: 0, borderRadius: 8, background: C.mint, color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>다시 시도</button></div>;
 }
 
 function DayCard({ day }: { day: DayItem }) {
@@ -162,7 +161,6 @@ function EventRow({ event }: { event: EventItem }) {
     <div style={{ minWidth: 0 }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, marginBottom: 7 }}>
         <span style={{ color: C.text, fontSize: 13, fontWeight: 800 }}>📍 {event.region}</span>
-        <span style={{ color: C.textSub, fontSize: 12 }}>신부 {event.bride_name}</span>
       </div>
       <div style={{ color: C.textSub, fontSize: 12, lineHeight: 1.55, wordBreak: "keep-all" }}><b style={{ color: C.mint, marginRight: 5 }}>연주편성</b>{event.arrangement || "연주편성 확인 중"}</div>
     </div>

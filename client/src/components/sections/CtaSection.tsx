@@ -17,7 +17,7 @@ export default function CtaSection() {
     <section className="relative py-28 sm:py-36 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0">
-        <img src={CTA_BG} alt="웨딩 스테이지" className="w-full h-full object-cover" />
+        <img src={CTA_BG} alt="웨딩 스테이지" loading="lazy" decoding="async" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-black/65" />
       </div>
 

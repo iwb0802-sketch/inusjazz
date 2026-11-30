@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { X, ChevronDown, ChevronUp } from "lucide-react";
 
-const POPUP_IMG = "/images/popup-inuscard.png";
+const POPUP_IMG = "/images/popup-inuscard.webp";
 const INUSCARD_URL = "https://inuscard.com";
 const STORAGE_KEY = "inuscard_popup_closed_v2";
 
@@ -78,7 +78,7 @@ export default function InusCardPopup() {
         <button
           type="button"
           onClick={handleClose}
-          className="w-7 h-7 flex items-center justify-center rounded-full border border-[#d9b86c]/25 bg-[#0d0a07]/80 text-[#d7ccb4]/60 hover:text-white transition-colors backdrop-blur"
+          className="w-9 h-9 flex items-center justify-center rounded-full border border-[#d9b86c]/25 bg-[#0d0a07]/80 text-[#d7ccb4]/60 hover:text-white transition-colors backdrop-blur"
         >
           <X size={12} />
         </button>
@@ -141,11 +141,11 @@ export default function InusCardPopup() {
           </div>
 
           {/* 하단 */}
-          <div className="flex justify-between px-5 pb-4 text-[11px] text-[#d7ccb4]/45">
-            <button type="button" onClick={handleCloseTodayOff} className="hover:text-[#d7ccb4]/70 transition-colors">
+          <div className="flex justify-between px-5 pb-2 text-[11px] text-[#d7ccb4]/45">
+            <button type="button" onClick={handleCloseTodayOff} className="py-2.5 hover:text-[#d7ccb4]/70 transition-colors">
               오늘 하루 보지 않기
             </button>
-            <button type="button" onClick={handleClose} className="hover:text-[#d7ccb4]/70 transition-colors">
+            <button type="button" onClick={handleClose} className="py-2.5 hover:text-[#d7ccb4]/70 transition-colors">
               닫기
             </button>
           </div>

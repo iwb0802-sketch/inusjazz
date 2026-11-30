@@ -562,9 +562,9 @@ const PAGE_CSS = `
 @media(min-width:768px){.sch-cmp{grid-template-columns:repeat(var(--n),200px);gap:14px 16px}}
 .sch-page button:focus-visible,.sch-page a:focus-visible,.sch-page select:focus-visible,.sch-page input:focus-visible,.sch-sheet button:focus-visible,.sch-sheet a:focus-visible{outline:2px solid #5BB5A2;outline-offset:2px}
 .sch-page select:focus,.sch-page input[type=text]:focus{border-color:#5BB5A2 !important}
-body.sch-bar-on .sch-kakao-fab{bottom:calc(var(--sch-bar-h,76px) + 16px) !important}
-body.sch-bar-on .ai-fab-btn{bottom:calc(var(--sch-bar-h,76px) + 72px) !important}
-body.sch-bar-on div.z-\\[70\\]:not(.ai-fab-btn){bottom:calc(var(--sch-bar-h,76px) + 128px) !important}
+body.sch-bar-on .sch-kakao-fab{display:none !important}
+body.sch-bar-on .ai-fab-btn{bottom:calc(var(--sch-bar-h,76px) + 16px) !important}
+body.sch-bar-on div.z-\\[70\\]:not(.ai-fab-btn){bottom:calc(var(--sch-bar-h,76px) + 72px) !important}
 @media(prefers-reduced-motion:reduce){.sch-fade,.sch-sheet{animation:none !important}}
 `;
 

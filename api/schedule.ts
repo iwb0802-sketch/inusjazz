@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { buildPublicDay } from "./_scheduleCalc.js";
 
-// 응답에는 공개 프로필 정보와 건수만 담는다. 예식장·사회자 배정·시간은 서버 안에서만 쓰고 내보내지 않는다.
+// 응답에는 공개 프로필 정보와 건수, 그리고 사회자별 '앞뒤로 걸친 예식 시각'(예: 11시)만 담는다. 예식장·장소는 서버 안에서만 쓰고 내보내지 않는다.
 const MAX_MONTHS_AHEAD = 18;
 
 function isRealDate(s: string) {
@@ -40,7 +40,9 @@ export default async function handler(req: Request, res: Response) {
     const response = await fetch(apiUrl, { signal: AbortSignal.timeout(10000) });
     const data = await response.json();
     if (data?.code !== 1) return res.status(502).json({ code: 0, message: "upstream error" });
-    return res.json(buildPublicDay(date, data));
+    const rawTime = req.query.time;
+    const time = typeof rawTime === "string" && /^\d{2}:\d{2}$/.test(rawTime) ? rawTime : undefined;
+    return res.json(buildPublicDay(date, data, time));
   } catch {
     return res.status(502).json({ code: 0, message: "upstream error" });
   }

@@ -97,7 +97,7 @@ const REGION_LABEL: Record<RegionKey, string> = { seoul: "서울", gyeonggi: "�
 const isRegionKey = (v: any): v is RegionKey => REGIONS.some(r => r.key === v);
 
 interface Form { date: string; time: string; region: RegionKey; venue: string }
-interface DayResult { date: string; available: Record<string, string[]>; labels: Record<string, string>; assignedCount: number }
+interface DayResult { date: string; available: Record<string, string[]>; nearby: Record<string, Record<string, string[]>>; labels: Record<string, string>; assignedCount: number }
 
 const DOW = ["일","월","화","수","목","금","토"];
 const pad2 = (n: number) => String(n).padStart(2, "0");
@@ -207,28 +207,37 @@ const SLOT_KEYS = ["am", "pm1", "pm2", "other"] as const;
 function sanitize(json: any, d: string): DayResult {
   const available: Record<string, string[]> = {};
   const labels: Record<string, string> = {};
+  const nearby: Record<string, Record<string, string[]>> = {};
   SLOT_KEYS.forEach(k => {
     const slot = json?.slots?.[k];
     const list: any[] = Array.isArray(slot?.available) ? slot.available : [];
     available[k] = list.map(m => String(m?.mc_name || "")).filter(n => n && MC_MAP[n]);
     labels[k] = String(slot?.label || "");
+    nearby[k] = {};
+    list.forEach(m => {
+      const name = String(m?.mc_name || "");
+      const ts = (Array.isArray(m?.nearby) ? m.nearby : []).map((x: any) => String(x)).filter((x: string) => /^\d{1,2}시( \d{1,2}분)?$/.test(x));
+      if (name && MC_MAP[name] && ts.length) nearby[k][name] = ts;
+    });
   });
-  return { date: String(json?.date || d), available, labels, assignedCount: Number(json?.total_booked) || 0 };
+  return { date: String(json?.date || d), available, nearby, labels, assignedCount: Number(json?.total_booked) || 0 };
 }
 const DAY_CACHE = new Map<string, { t: number; v: DayResult }>();
+// 시간을 지정한 조회는 그 시간 기준으로 서버가 한 번 더 걸러 주므로 날짜+시간으로 캐시한다.
+const dayKey = (d: string, time: string) => `${d}|${time}`;
 const CACHE_TTL = 5 * 60 * 1000;
-const getCached = (d: string) => {
-  const e = DAY_CACHE.get(d);
+const getCached = (d: string, time: string) => {
+  const e = DAY_CACHE.get(dayKey(d, time));
   return e && Date.now() - e.t < CACHE_TTL ? e.v : null;
 };
-async function fetchDay(d: string, force: boolean): Promise<DayResult> {
-  if (!force) { const c = getCached(d); if (c) return c; }
-  const res = await fetch(`${API_URL}?date=${encodeURIComponent(d)}`);
+async function fetchDay(d: string, time: string, force: boolean): Promise<DayResult> {
+  if (!force) { const c = getCached(d, time); if (c) return c; }
+  const res = await fetch(`${API_URL}?date=${encodeURIComponent(d)}${time ? `&time=${encodeURIComponent(time)}` : ""}`);
   if (!res.ok) throw new Error("http");
   const json = await res.json();
   if (json?.code !== 1) throw new Error("api");
   const v = sanitize(json, d);
-  DAY_CACHE.set(d, { t: Date.now(), v });
+  DAY_CACHE.set(dayKey(d, time), { t: Date.now(), v });
   return v;
 }
 
@@ -370,9 +379,9 @@ const labelStyle: React.CSSProperties = { display: "block", fontSize: 12, fontWe
 
 // 사회자 카드
 interface CardProps {
-  name: string; picked: boolean; onToggle: (name: string) => void; ctl: MediaCtl; onProfile: (p: McProfile) => void;
+  name: string; picked: boolean; onToggle: (name: string) => void; ctl: MediaCtl; onProfile: (p: McProfile) => void; nearby?: string[];
 }
-function McCard({ name, picked, onToggle, ctl, onProfile }: CardProps) {
+function McCard({ name, picked, onToggle, ctl, onProfile, nearby }: CardProps) {
   const p = MC_MAP[name];
   const [imgErr, setImgErr] = useState(false);
   if (!p) return null;
@@ -397,6 +406,11 @@ function McCard({ name, picked, onToggle, ctl, onProfile }: CardProps) {
             <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 7px", borderRadius: 4, ...TIER_STYLE[p.tier] }}>{p.tier}</span>
           </div>
           {price && <div style={{ fontSize: 12, color: C.textSub, marginTop: 5, lineHeight: 1.5 }}>{price}만 원대부터 · 정확한 비용은 상담 시 안내</div>}
+          {nearby && nearby.length > 0 && (
+            <div style={{ marginTop: 7, fontSize: 11.5, fontWeight: 600, lineHeight: 1.5, padding: "3px 8px", borderRadius: 6, display: "inline-block", background: C.goldLight, color: C.gold, border: `1px solid ${C.goldBorder}` }}>
+              {nearby.join(" · ")} 예약 있음 · 앞뒤 시간 확인
+            </div>
+          )}
           {p.styles.length > 0 && (
             <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginTop: 7 }}>
               {p.styles.map(s => (
@@ -640,12 +654,12 @@ export default function Schedule() {
     const my = ++tok.current;
     stopMedia();
     retryForm.current = f;
-    let res = force ? null : getCached(f.date);
+    let res = force ? null : getCached(f.date, f.time);
     if (!res) {
       setStatus("loading");
       setResult(null);
       try {
-        res = await fetchDay(f.date, force);
+        res = await fetchDay(f.date, f.time, force);
       } catch {
         if (my !== tok.current) return;
         setResult(null);
@@ -877,6 +891,12 @@ export default function Schedule() {
               })}
             </div>
 
+            {applied.time && activeTab === tabForTime(applied.time) && activeTab !== "other" && (
+              <div style={{ textAlign: "center", fontSize: 12, color: C.textSub, marginBottom: 12, lineHeight: 1.6 }}>
+                선택하신 시간 앞뒤 2시간 이내에 예식이 있는 사회자는 제외했습니다.
+              </div>
+            )}
+
             {/* E-2 지역 안내 */}
             {applied.region !== "seoul" && (
               <div style={{ background: "rgba(91,181,162,0.08)", border: `1px solid ${C.mintBorder}`, borderRadius: 10, padding: "10px 14px", marginBottom: 12, fontSize: 12, color: "#a7d9d0", lineHeight: 1.7 }}>
@@ -914,7 +934,7 @@ export default function Schedule() {
             ) : (
               <div className="sch-grid">
                 {avail.map(name => (
-                  <McCard key={name} name={name} picked={shortlist.includes(name)} onToggle={toggleShort} ctl={ctl} onProfile={openProfile} />
+                  <McCard key={name} name={name} picked={shortlist.includes(name)} onToggle={toggleShort} ctl={ctl} onProfile={openProfile} nearby={result.nearby[activeTab]?.[name]} />
                 ))}
               </div>
             )}

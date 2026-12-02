@@ -57,6 +57,33 @@ function getAvailableMcs(slotKey: string, assignedMap: Record<string, number[]>)
     return false;
   });
 }
+// 시간을 지정해 조회하면, 그 시간의 앞뒤 2시간(±120분) 이내에 예식이 있는 사회자는 그 시간대 탭에서 뺀다.
+const TIME_EXCLUDE_MIN = 120;
+// 클라이언트 tabForTime 과 같은 구간
+function slotForClock(min: number): string {
+  if (min >= 660 && min <= 810) return "am";
+  if (min >= 840 && min <= 930) return "pm1";
+  if (min >= 960 && min <= 1140) return "pm2";
+  return "other";
+}
+function parseClock(t?: string): number | null {
+  const m = /^(\d{2}):(\d{2})$/.exec(t || "");
+  if (!m) return null;
+  const h = +m[1], mi = +m[2];
+  return h <= 23 && mi <= 59 ? h * 60 + mi : null;
+}
+function excludeNearTime(names: string[], clock: number, assignedMap: Record<string, number[]>) {
+  return names.filter(n => !(assignedMap[n] || []).some(t => t < 9000 && Math.abs(t - clock) <= TIME_EXCLUDE_MIN));
+}
+// 이 시간대 안에서 자리가 나더라도, 앞뒤로 걸치는 예식 시각 (예: "11시"). 장소·예식장은 담지 않는다.
+function fmtClock(min: number): string {
+  const h = Math.floor(min / 60), m = min % 60, hh = h > 12 ? h - 12 : h;
+  return m ? `${hh}시 ${m}분` : `${hh}시`;
+}
+function nearbyTimes(slotKey: string, times: number[]): string[] {
+  const [s, e] = SLOT_RANGES[slotKey] || [0, 0];
+  return Array.from(new Set(times.filter(t => t < 9000 && t >= s - 150 && t <= e + 150))).sort((a, b) => a - b).map(fmtClock);
+}
 // 등급순(SIGNATURE → PREMIUM → BEST → STANDARD), 같은 등급은 이름순
 function sortByTierAndName(names: string[]) {
   return [...names].sort((a, b) => {
@@ -70,15 +97,25 @@ function toPublicMc(name: string) {
   return { mc_name: p.name, grade: p.tier, tags: [...p.styles], photo: p.img, voice: p.audio, profile_url: p.profilePath };
 }
 
-export function buildPublicDay(date: string, upstream: any) {
+export function buildPublicDay(date: string, upstream: any, time?: string) {
   const slots: Record<string, any[]> = upstream?.slots || {};
   const assignedMap = getAssignedMap(slots);
   const totalBooked = ["am", "pm1", "pm2", "other"].reduce(
     (n, k) => n + (Array.isArray(slots[k]) ? slots[k] : []).filter(isPublicScheduleItem).length, 0);
-  const out: Record<string, { label: string; available: ReturnType<typeof toPublicMc>[] }> = {};
+  const clock = parseClock(time);
+  const timeSlot = clock === null ? "" : slotForClock(clock);
+  const out: Record<string, { label: string; available: (ReturnType<typeof toPublicMc> & { nearby?: string[] })[] }> = {};
   (["am", "pm1", "pm2", "other"] as const).forEach(k => {
-    const names = k === "other" ? [] : sortByTierAndName(getAvailableMcs(k, assignedMap));
-    out[k] = { label: SLOT_LABELS[k], available: names.filter(n => MC_MAP[n]).map(toPublicMc) };
+    let names = k === "other" ? [] : getAvailableMcs(k, assignedMap);
+    if (clock !== null && k === timeSlot) names = excludeNearTime(names, clock, assignedMap);
+    names = sortByTierAndName(names);
+    out[k] = {
+      label: SLOT_LABELS[k],
+      available: names.filter(n => MC_MAP[n]).map(n => {
+        const nearby = nearbyTimes(k, assignedMap[n] || []);
+        return nearby.length ? { ...toPublicMc(n), nearby } : toPublicMc(n);
+      }),
+    };
   });
   return { code: 1, date, total_booked: totalBooked, slots: out };
 }

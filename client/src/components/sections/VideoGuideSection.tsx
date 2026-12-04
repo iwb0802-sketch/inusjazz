@@ -29,7 +29,7 @@ const TIERS = [
     criteria: "결혼식 사회자 경력 8년+",
     link: "https://blog.naver.com/PostList.naver?blogId=inusmusics&from=postList&categoryNo=59",
     members: [
-      { name: "이도영", image: "/images/mc-profile-2_f194877b.jpg" },
+      { name: "이도영", image: "/images/mc-profile-2-v2.jpg" },
       { name: "장윤태", image: "/images/mc-yuntae2.jpg" },
       { name: "고명준", image: "/images/mc-myeongjun.jpg" },
       { name: "민준호", image: "/images/mc-minjunho.jpg" },

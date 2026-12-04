@@ -8,7 +8,7 @@ const PROOFS = [
   { value: PROOF_TOTAL.toLocaleString(), unit: "건", label: "누적 후기", sub: "6개 채널", href: "#review" },
   { value: "18", unit: "인", label: "사회자 전원", sub: "목소리·영상 공개", href: "#mc" },
   { value: "100", unit: "%", label: "계약금 환불", sub: "예식 전주까지", href: "#promise" },
-  { value: "14", unit: "만원~", label: "정가 기준", sub: "경기·인천\n출장비 1~4만 원", href: "#pricing" },
+  { value: "4만", unit: "쌍+", label: "누적 진행 예식", sub: "2015년부터", href: "#intro" },
 ];
 
 const HERO_BG = "/images/hero-v2-option2.webp";
@@ -115,7 +115,7 @@ export default function HeroSection() {
             ))}
           </div>
           <p className="mt-2 text-[10px] sm:text-xs text-white/40" style={{ fontFamily: "'Noto Sans KR', sans-serif" }}>
-            후기 {PROOF_AS_OF} 기준 6개 채널 합산 · 요금은 정가 기준
+            후기 {PROOF_AS_OF} 기준 6개 채널 합산
           </p>
         </div>
 

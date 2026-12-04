@@ -48,6 +48,12 @@ export default function PricingSection() {
           >
             사회자 <span className="text-[#a8814f]">가격 안내</span>
           </h2>
+          <p
+            className="mt-3 text-[#6b6358] text-[13px] sm:text-[15px] break-keep"
+            style={{ fontFamily: "'Noto Sans KR', sans-serif" }}
+          >
+            구성과 금액을 투명하게 안내드립니다.
+          </p>
         </div>
 
         {/* Pricing Cards */}

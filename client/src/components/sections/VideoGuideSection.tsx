@@ -4,7 +4,7 @@
  * Design: Premium dark + gold accent
  */
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { Crown, Star, Mic, Play, X, Instagram, Youtube } from "lucide-react";
+import { Crown, Star, Mic, Play, X, Instagram, Youtube, ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const TIERS = [
@@ -179,6 +179,11 @@ function TierRosterModal({ tier, onClose }: { tier: Tier; onClose: () => void })
   );
 }
 
+const MORE_VIDEO_LINKS = [
+  { sub: "INSTAGRAM", label: "인스타그램 영상", href: "https://www.instagram.com/inusmusic/", icon: Instagram },
+  { sub: "YOUTUBE", label: "유튜브 영상", href: "https://www.youtube.com/playlist?list=PL1QdKg932DWIfvrxgoPMGyZLfU8IuCA5N", icon: Youtube },
+];
+
 export default function VideoGuideSection() {
   const anim = useScrollAnimation();
   const [activeTier, setActiveTier] = useState<Tier | null>(null);
@@ -281,29 +286,51 @@ export default function VideoGuideSection() {
         </p>
 
         {/* 더 많은 영상 - 인스타/유튜브 */}
-        <div className="mt-10 pt-8 border-t border-white/10 text-center">
+        <div className="mt-10 pt-9 sm:pt-10 relative text-center">
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#d4b896]/30 to-transparent" />
           <p className="text-white/60 text-[13px] sm:text-sm break-keep">
             더 다양한 예식 영상은 <span className="text-[#d4b896]">인스타그램·유튜브</span>에서 볼 수 있어요
           </p>
-          <div className="mt-4 flex flex-col min-[380px]:flex-row items-stretch justify-center gap-3 max-w-md mx-auto">
-            <a
-              href="https://www.instagram.com/inusmusic/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 border border-white/25 text-white/90 text-sm rounded-sm hover:bg-white/10 transition-colors whitespace-nowrap"
-            >
-              <Instagram size={17} />
-              인스타그램 영상
-            </a>
-            <a
-              href="https://www.youtube.com/channel/UC1zF6ZTCwMxzK9fEqI9ESLA"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 border border-white/25 text-white/90 text-sm rounded-sm hover:bg-white/10 transition-colors whitespace-nowrap"
-            >
-              <Youtube size={18} />
-              유튜브 영상
-            </a>
+          <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4 max-w-md sm:max-w-xl mx-auto">
+            {MORE_VIDEO_LINKS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.sub}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${item.label} - 새 창에서 열기`}
+                  className="group relative overflow-hidden flex items-center gap-3.5 rounded-lg px-4 py-3 sm:py-3.5 text-left border border-[#d4b896]/35 bg-gradient-to-b from-[#1a1713] to-[#121212] shadow-[0_0_22px_rgba(201,169,97,0.07)] transition-all duration-300 hover:border-[#c9a961]/70 hover:shadow-[0_6px_26px_rgba(201,169,97,0.16)] motion-safe:hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#c9a961]/80"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.07] to-transparent skew-x-[-18deg] transition-transform duration-[900ms] ease-out group-hover:translate-x-[320%] motion-reduce:hidden"
+                  />
+                  <div className="relative w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 bg-[#0a0a0a] border border-[#c9a961]/50 transition-colors duration-300 group-hover:border-[#c9a961] group-hover:bg-[#c9a961]/10">
+                    <Icon size={16} className="text-[#d4b896] group-hover:text-[#e6cfa4] transition-colors duration-300" />
+                  </div>
+                  <div className="relative min-w-0 flex-1">
+                    <p
+                      className="text-[9px] tracking-[0.24em] uppercase text-[#d4b896]/60"
+                      style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    >
+                      {item.sub}
+                    </p>
+                    <p
+                      className="text-white text-[15px] font-bold whitespace-nowrap"
+                      style={{ fontFamily: "'Noto Serif KR', serif" }}
+                    >
+                      {item.label}
+                    </p>
+                  </div>
+                  <ArrowUpRight
+                    size={16}
+                    className="relative flex-shrink-0 text-[#d4b896]/60 transition-all duration-300 group-hover:text-[#c9a961] motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                  />
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>

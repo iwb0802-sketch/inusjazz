@@ -54,7 +54,7 @@ export default function IntroSection() {
             className="text-[#d4b896] text-[11px] sm:text-xs tracking-[0.3em] uppercase"
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
           >
-            Why INUSMUSIC
+            Why INUS MUSIC
           </span>
           <h3
             className="mt-3 text-white text-lg sm:text-2xl leading-snug break-keep"

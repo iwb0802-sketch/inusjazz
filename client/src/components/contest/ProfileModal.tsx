@@ -36,7 +36,7 @@ export default function ProfileModal({ url, onClose }: ProfileModalProps) {
           className="text-sm tracking-widest"
           style={{ fontFamily: "'Cormorant Garamond', serif", color: "#d6b16b" }}
         >
-          INUSMUSIC PROFILE
+          INUS MUSIC PROFILE
         </span>
         <button
           onClick={onClose}

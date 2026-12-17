@@ -4,39 +4,31 @@ import { Music, Mic, Theater, MicVocal, Smartphone, AudioWaveform, Clapperboard,
 const KAKAO_LINK = "https://pf.kakao.com/_wxovaM/chat";
 const PACKAGE_LINK = "https://www.inusmusic.com/package";
 
-// 완성형 웨딩 패키지 등급 (GRAND → PRESTIGE → CLASSIC → ESSENTIAL)
+// 완성형 웨딩 패키지 (허브 /package 상품명 기준 · 등급 라벨 없음)
 // 주의: "SIGNATURE"는 사회자 최상위 등급명(McSection)으로 별도 사용 중이므로 패키지 쪽엔 쓰지 않음
-const PACKAGE_TIERS = [
+const PACKAGE_TIERS: { key: string; icon: any; name?: string; rows: { n: string; p: string }[]; color: string; featured: boolean }[] = [
   {
     key: "GRAND",
     icon: Crown,
-    label: "GRAND",
-    badge: "가장 완성도 높은 선택",
-    name: "프리미엄 콜렉트",
-    rows: [{ n: "뮤지컬 4인(5곡) + 피아노 독주 + 주례없는 사회", p: "950,000원" }],
+    name: "프리미엄 풀캐스트",
+    rows: [{ n: "뮤지컬 4인(5곡) + 피아노 독주 + 주례 없는 사회", p: "950,000원" }],
     color: "#cba55f",
     featured: true,
   },
   {
     key: "PRESTIGE",
     icon: Sparkles,
-    label: "PRESTIGE",
-    badge: "고급형",
-    name: "프레스티지",
-    rows: [{ n: "뮤지컬 4인(3곡) + 주례없는 사회", p: "680,000원" }],
+    rows: [{ n: "뮤지컬 4인 실속형(3곡) + 주례 없는 사회", p: "680,000원" }],
     color: "#a8814f",
     featured: false,
   },
   {
     key: "CLASSIC",
     icon: Music4,
-    label: "CLASSIC",
-    badge: "스탠다드형",
-    name: "클래식",
     rows: [
-      { n: "뮤지컬 2인(3곡) + 주례없는 사회", p: "450,000원" },
-      { n: "피아노 3중주 + 축가 + 주례없는 사회", p: "480,000원" },
-      { n: "재즈 3중주 + 축가 + 주례없는 사회", p: "520,000원" },
+      { n: "뮤지컬 2인 실속형(3곡) + 주례 없는 사회", p: "450,000원" },
+      { n: "피아노 3중주 + 축가 + 주례 없는 사회", p: "480,000원" },
+      { n: "재즈 3중주 + 축가 + 주례 없는 사회", p: "520,000원" },
     ],
     color: "#c09a7e",
     featured: false,
@@ -44,10 +36,7 @@ const PACKAGE_TIERS = [
   {
     key: "ESSENTIAL",
     icon: Gem,
-    label: "ESSENTIAL",
-    badge: "실속형",
-    name: "에센셜",
-    rows: [{ n: "축가 + 주례없는 사회", p: "260,000원" }],
+    rows: [{ n: "축가 + 주례 없는 사회", p: "260,000원" }],
     color: "#999",
     featured: false,
   },
@@ -91,11 +80,11 @@ export default function PackageSection() {
           <p className="mt-4 text-[#666] text-xs sm:text-base max-w-xl mx-auto leading-relaxed px-4 sm:px-0">
             사회 · 축가 · 연주 · 뮤지컬웨딩을{" "}
             <br className="sm:hidden" />
-            각각 따로 준비하지 마세요.
+            한 팀이 함께 준비합니다.
             <br />
-            하나로 설계될 때{" "}
+            각 식순이 자연스럽게 이어지도록{" "}
             <br className="sm:hidden" />
-            예식의 흐름과 완성도가 달라집니다.
+            예식 전체의 흐름을 세심하게 설계합니다.
           </p>
         </div>
 
@@ -136,29 +125,15 @@ export default function PackageSection() {
                       >
                         <tier.icon size={16} style={{ color: tier.featured ? "#e0c188" : tier.color }} />
                       </div>
-                      <span
-                        className="text-[10px] sm:text-[11px] font-bold tracking-[0.16em]"
-                        style={{ color: tier.featured ? "#e0c188" : tier.color }}
-                      >
-                        {tier.label}
-                      </span>
-                      <span
-                        className="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-full"
-                        style={
-                          tier.featured
-                            ? { background: "rgba(203,165,95,0.18)", color: "#e0c188" }
-                            : { background: "#f5f2ee", color: "#999" }
-                        }
-                      >
-                        {tier.badge}
-                      </span>
                     </div>
-                    <h4
-                      className={`${tier.featured ? "text-white" : "text-[#1a1a1a]"} text-[17px] sm:text-[19px] font-bold break-keep`}
-                      style={{ fontFamily: "'Noto Serif KR', serif" }}
-                    >
-                      {tier.name}
-                    </h4>
+                    {tier.name && (
+                      <h4
+                        className={`${tier.featured ? "text-white" : "text-[#1a1a1a]"} text-[17px] sm:text-[19px] font-bold break-keep`}
+                        style={{ fontFamily: "'Noto Serif KR', serif" }}
+                      >
+                        {tier.name}
+                      </h4>
+                    )}
                   </div>
 
                   <div className={`mt-3.5 rounded-lg overflow-hidden ${tier.featured ? "sm:mt-0 sm:flex-1" : ""}`} style={{ border: tier.featured ? "1px solid rgba(203,165,95,0.35)" : "1px solid rgba(212,184,150,0.35)" }}>

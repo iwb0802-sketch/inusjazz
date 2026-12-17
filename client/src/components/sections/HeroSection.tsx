@@ -151,7 +151,7 @@ export default function HeroSection() {
               className="flex items-center justify-center gap-1.5 text-center px-3 sm:px-8 py-3 sm:py-0 border border-white/30 text-white/90 text-[13px] sm:text-base tracking-wide hover:bg-white/10 transition-all duration-300 rounded-sm"
             >
               <MessageCircle size={16} className="shrink-0" />
-              카톡 상담
+              카카오톡 상담
             </a>
           </div>
         </div>

@@ -78,7 +78,7 @@ export default function WhyUsSection() {
             {/* Bottom message */}
             <div className="mt-14 text-center bg-[#0d0d0d] rounded-sm p-8 sm:p-10">
               <p className="text-[#5BB5A2] text-sm tracking-wider mb-3" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                INUSMUSIC PROMISE
+                INUS MUSIC PROMISE
               </p>
               <p className="text-white text-sm sm:text-base leading-[1.9]">
                 친한 지인의 예식이라 생각하는 마음으로,

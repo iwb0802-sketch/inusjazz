@@ -61,7 +61,7 @@ export const PRICE_TIERS: PriceTier[] = [
   T("signature", "시그니처 등급", 250000, true),
   T("premium", "프리미엄 등급", 220000, true),
   T("best", "베스트 등급", 180000, true),
-  T("standard", "일반 등급", 160000, true),
+  T("standard", "스탠다드 등급", 160000, true),
   T("random", "랜덤 배정", 140000, false),
 ];
 
@@ -85,5 +85,4 @@ export const TRAVEL_AREAS: TravelArea[] = [
   { id: "anyang", label: "안양·성남·야탑", fee: 20000 },
   { id: "bundang", label: "분당·부천", fee: 30000 },
   { id: "suwon", label: "의정부·수원·인천·용인", fee: 40000 },
-  { id: "other", label: "그 외 지역", fee: null },
 ];

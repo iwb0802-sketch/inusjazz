@@ -257,7 +257,7 @@ export default function QuoteCalculator() {
             className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-sm bg-[#5BB5A2] px-5 text-[14.5px] font-bold text-white transition-colors hover:bg-[#4da393]"
           >
             <Copy size={16} />
-            견적 복사하고 카톡 상담
+            견적 복사하고 카카오톡 상담
           </button>
           <a
             href="/schedule"

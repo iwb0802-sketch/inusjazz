@@ -37,7 +37,7 @@ export default function DifferenceSection() {
             className="text-[#d4b896] text-xs sm:text-sm tracking-[0.3em] uppercase"
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
           >
-            INUSMUSIC DIFFERENCE
+            INUS MUSIC DIFFERENCE
           </span>
           <h2
             className="mt-4 text-[#1a1a1a] text-2xl sm:text-3xl md:text-4xl"

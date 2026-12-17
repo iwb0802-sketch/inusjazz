@@ -33,7 +33,7 @@ const MCS = [
     image: "/images/mc-profile-4_a9e52880.jpg",
     cardImage: "/images/mc-seungbeom-headroom.jpg",
     reviewKeywords: ["세심한준비와멘트진행", "친절하고깔끔한진행", "몰입도높은진행", "정돈된목소리톤", "자연스럽고매끄러운진행", "센스있는분위기리드"],
-    tags: ["웨딩 사회 경력 5년+", "누적 진행 500건+"],
+    tags: ["웨딩 사회 경력 5년+", "누적 진행 500회 이상"],
     highlight: "자연스럽고 세련된 진행 스타일이 특징입니다.",
     profileUrl: "https://blog.naver.com/inusmusics/223235771542",
     styles: ["품격형"],
@@ -64,7 +64,7 @@ const MCS = [
     image: "/images/mc-profile-3_33ff7a32.jpg",
     cardImage: "/images/mc-jaesun-headroom.jpg",
     reviewKeywords: ["깔끔한진행", "자연스러운강약조절", "집중도높은목소리톤", "세심한멘트진행", "자연스러운분위기리드", "몰입도높은진행"],
-    tags: ["웨딩 사회 경력 10년+", "누적 진행 1000회 이상"],
+    tags: ["웨딩 사회 경력 10년+", "누적 진행 1,000회 이상"],
     highlight: "차분하면서도 격식 있는 진행으로 품격 있는 예식을 만들어드립니다.",
     profileUrl: "https://blog.naver.com/inusmusics/223822182933",
     styles: ["품격형", "아나운서형"],
@@ -79,7 +79,7 @@ const MCS = [
     desc: "10년+ 경력",
     image: "/images/mc-lee-wooyoung-new_fa27e84d.webp",
     reviewKeywords: ["유쾌한분위기리드", "깔끔한진행톤", "원하는분위기맞춤진행", "밝고편안한예식분위기", "돌발상황대응력", "안정감있는진행"],
-    tags: ["웨딩 사회 경력 10년+", "누적 진행 1000회 이상"],
+    tags: ["웨딩 사회 경력 10년+", "누적 진행 1,000회 이상"],
     highlight: "편안한 아나운서 톤에 위트를 더해 완성도 높은 예식을 만드는 사회자입니다.",
     profileUrl: "https://blog.naver.com/inusmusics/220767962639",
     styles: ["아나운서형", "유쾌형"],
@@ -109,7 +109,7 @@ const MCS = [
     desc: "10년+ 경력",
     image: "/images/mc-yuntae2.jpg",
     reviewKeywords: ["프로페셔널한진행", "자연스럽고매끄러운진행", "센스있는분위기리드", "세심한멘트진행", "안정감있는진행톤", "몰입도높은진행"],
-    tags: ["웨딩 사회 경력 10년+", "누적 진행 1000회 이상"],
+    tags: ["웨딩 사회 경력 10년+", "누적 진행 1,000회 이상"],
     highlight: "젠틀하고 품격 있는 진행으로 예식에 깊은 감동을 더합니다.",
     profileUrl: "https://blog.naver.com/inusmusics/223246261228",
     styles: ["품격형", "감성형"],
@@ -140,7 +140,7 @@ const MCS = [
     image: "/images/mc-yuna.jpg",
     cardImage: "/images/mc-yuna-headroom.jpg",
     reviewKeywords: ["정확한전달력", "깔끔한진행톤", "호텔웨딩분위기맞춤", "센스있는진행", "안정적인진행", "부드러운목소리"],
-    tags: ["웨딩 사회 경력10년+", "누적진행 700건+"],
+    tags: ["웨딩 사회 경력 10년+", "누적 진행 700회 이상"],
     highlight: "세련된 진행과 따뜻한 톤으로 순간의 가치를 빛내는 사회자입니다.",
     profileUrl: "https://blog.naver.com/inusmusics/224327229799",
     styles: ["감성형", "아나운서형"],
@@ -156,7 +156,7 @@ const MCS = [
     image: "/images/mc-myeongjun.jpg",
     cardImage: "/images/mc-myeongjun-headroom.jpg",
     reviewKeywords: ["밝고편안한예식분위기", "유쾌한분위기리드", "자연스러운분위기리드", "유연한상황대처", "몰입도높은진행", "감동적인멘트진행"],
-    tags: ["웨딩사회 경력 10년+", "누적 진행 1000건+"],
+    tags: ["웨딩 사회 경력 10년+", "누적 진행 1,000회 이상"],
     highlight: "밝은 에너지와 다정한 진행으로 예식의 분위기를 따뜻하게 이끄는 사회자입니다.",
     profileUrl: "https://blog.naver.com/inusmusics/224407344980",
     styles: ["유쾌형", "감성형"],
@@ -264,7 +264,7 @@ function IframeModal({ url, onClose }: { url: string; onClose: () => void }) {
           className="text-sm tracking-widest"
           style={{ fontFamily: "'Cormorant Garamond', serif", color: "#d6b16b" }}
         >
-          INUSMUSIC PROFILE
+          INUS MUSIC PROFILE
         </span>
         <button
           onClick={onClose}
@@ -623,7 +623,7 @@ export default function McSection() {
                   <span className="relative z-10 text-white/80 text-xs sm:text-sm leading-snug break-keep text-left">
                     사회자의 영상·음성을 확인하기 전,
                     <br className="sm:hidden" />
-                    {" "}<span className="vov-word">VOTE ON VOICE</span>에 먼저 참여해보세요.
+                    {" "}<span className="vov-word">VOTE ON VOICE</span>에 먼저 참여해 보세요.
                   </span>
                   <ArrowRight
                     size={14}
@@ -638,7 +638,7 @@ export default function McSection() {
               className="text-[#d4b896] text-xs sm:text-sm tracking-[0.3em] uppercase"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
-              INUSMUSIC MCs
+              INUS MUSIC MCs
             </span>
             <h2
               className="mt-4 text-white text-2xl sm:text-3xl md:text-4xl"

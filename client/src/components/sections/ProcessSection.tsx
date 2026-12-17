@@ -12,8 +12,6 @@ import {
   Sparkles,
   ShieldCheck,
   FileEdit,
-  RefreshCw,
-  Crown,
 } from "lucide-react";
 import ScriptPreviewModal from "./ScriptPreviewModal";
 
@@ -33,20 +31,6 @@ const TRUST_POINTS = [
     label: "맞춤 대본",
     title: "두 분의 이야기로 만든 대본",
     desc: "10년+ 경력 대표가 두 분의 스토리를 담아 직접 제작하고, 마음에 드실 때까지 무제한 수정해드립니다.",
-  },
-  {
-    num: "03",
-    icon: RefreshCw,
-    label: "이중 점검 시스템",
-    title: "예식주, 두 번 다시 확인합니다",
-    desc: "화요일 본사 최종 체크, 수요일엔 사회자가 신랑신부님께 다시 연락드려 이미 전달받은 대본을 한 번 더 점검합니다.",
-  },
-  {
-    num: "04",
-    icon: Crown,
-    label: "대표 상시 대기",
-    title: "돌발 변수까지 책임집니다",
-    desc: "예비 사회자가 대기하고, 대표도 서브 인원으로 대기하며 현장을 직접 확인합니다. 돌발 변수는 그 자리에서 바로 잡습니다.",
   },
 ];
 

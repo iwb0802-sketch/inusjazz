@@ -27,7 +27,7 @@ export default function CtaSection() {
             className="text-[#d4b896] text-xs sm:text-sm tracking-[0.3em] uppercase"
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
           >
-            START YOUR PERFECT WEDDING
+            FIND YOUR WEDDING MC
           </span>
           <h2
             className="mt-6 text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-snug break-keep"

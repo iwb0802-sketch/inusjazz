@@ -13,7 +13,7 @@ const HIDDEN_GEMS = [
     name: "민준호",
     tier: "PREMIUM",
     badge: "홈쇼핑 쇼호스트 출신",
-    career: "경력 10년+ · 진행 1000회 이상",
+    career: "경력 10년+ · 진행 1,000회 이상",
     highlight: "부드러운 딕션과 안정적인 진행력으로 완성도 높은 예식을 만듭니다.",
     fit: "격식 있는 호텔·하우스 예식",
     styles: ["품격형", "아나운서형"],
@@ -135,7 +135,7 @@ function IframeModal({ url, onClose }: { url: string; onClose: () => void }) {
         style={{ borderBottom: "1px solid rgba(214,177,107,0.2)", background: "rgba(11,11,11,0.98)" }}
       >
         <span className="text-sm tracking-widest" style={{ fontFamily: "'Cormorant Garamond', serif", color: "#d6b16b" }}>
-          INUSMUSIC PROFILE
+          INUS MUSIC PROFILE
         </span>
         <button
           onClick={onClose}

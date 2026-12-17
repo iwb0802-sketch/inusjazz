@@ -44,11 +44,11 @@ export const PROOF_IMAGES: ProofImage[] = [
   {
     src: "/images/proof/proof-smartstore.jpg",
     alt: "네이버 스마트스토어 리뷰 782건",
-    label: "출처 · 스마트스토어",
+    label: "출처 · 네이버 스마트스토어",
     source: "네이버 스마트스토어",
     count: 782,
     url: "https://smartstore.naver.com/inus_store/products/5466083565",
-    linkLabel: "스마트스토어에서 확인",
+    linkLabel: "네이버 스마트스토어에서 확인",
   },
   {
     src: "/images/proof/proof-singer-blog.jpg",
@@ -94,8 +94,8 @@ export const PROOF_TOTAL_ROUNDED_LABEL = PROOF_TOTAL_ROUNDED.toLocaleString();
 /** "5,000+" 형태 */
 export const PROOF_TOTAL_DISPLAY = `${PROOF_TOTAL_ROUNDED_LABEL}+`;
 
-/** "5,000건+" 형태 */
-export const PROOF_TOTAL_DISPLAY_KO = `${PROOF_TOTAL_ROUNDED_LABEL}건+`;
+/** "5,000+" 형태 (한글 배지용, 동일) */
+export const PROOF_TOTAL_DISPLAY_KO = `${PROOF_TOTAL_ROUNDED_LABEL}+`;
 
 /** 정확한 합계를 "5,324건" 형태로 */
 export const PROOF_TOTAL_EXACT_LABEL = `${PROOF_TOTAL.toLocaleString()}건`;

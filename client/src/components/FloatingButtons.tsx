@@ -57,7 +57,7 @@ export default function FloatingButtons() {
           style={{ fontFamily: "'Noto Serif KR', serif" }}
         >
           <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
-          <span className="whitespace-nowrap">카톡 상담</span>
+          <span className="whitespace-nowrap">카카오톡 상담</span>
         </a>
       </div>
     </div>

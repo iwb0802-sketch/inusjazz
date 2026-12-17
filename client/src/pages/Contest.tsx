@@ -427,9 +427,9 @@ export default function Contest() {
     const prevTitle = document.title;
     const title = "VOV | 웨딩 사회자 목소리 콘테스트 | 이너스뮤직";
     const description =
-      "이너스뮤직 사회자들의 목소리를 직접 듣고, 내 결혼식에 어울리는 사회자를 선택해보세요. VOTE ON VOICE 월간 콘테스트.";
+      "이너스뮤직 사회자들의 목소리를 직접 듣고, 내 결혼식에 어울리는 사회자를 선택해 보세요. VOTE ON VOICE 월간 콘테스트.";
     const ogTitle = "VOV | 내 결혼식에 어울리는 사회자 목소리 찾기";
-    const ogDescription = "이너스뮤직 사회자들의 목소리를 비교하고 마음에 드는 사회자에게 투표해보세요.";
+    const ogDescription = "이너스뮤직 사회자들의 목소리를 비교하고 마음에 드는 사회자에게 투표해 보세요.";
     const url = "https://www.inusmc.co.kr/contest";
 
     document.title = title;

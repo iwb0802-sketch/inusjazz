@@ -37,7 +37,7 @@ export default function QuickLinksSection() {
             <ChevronRight size={14} className="text-[#bbb] mx-auto mt-1 group-hover:text-[#5BB5A2] transition-colors" />
           </a>
 
-          {/* 카톡 상담하기 */}
+          {/* 카카오톡 상담 */}
           <a
             href="https://pf.kakao.com/_wxovaM/chat"
             target="_blank"
@@ -47,7 +47,7 @@ export default function QuickLinksSection() {
             <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#1a1a1a] flex items-center justify-center mx-auto mb-3 group-hover:bg-[#5BB5A2] transition-colors duration-300">
               <MessageCircle size={22} className="text-[#d4b896] group-hover:text-white transition-colors duration-300" strokeWidth={1.5} />
             </div>
-            <p className="text-[#1a1a1a] text-sm sm:text-base font-semibold break-keep">카톡 <span className="font-bold">상담</span>하기</p>
+            <p className="text-[#1a1a1a] text-sm sm:text-base font-semibold break-keep"><span className="font-bold">카카오톡 상담</span></p>
             <ChevronRight size={14} className="text-[#bbb] mx-auto mt-1 group-hover:text-[#5BB5A2] transition-colors" />
           </a>
 

@@ -227,7 +227,7 @@ export default function Navbar() {
             rel="noopener noreferrer"
             className="block mt-4 text-center py-3 bg-[#5BB5A2] text-white rounded-sm text-sm tracking-wider"
           >
-            카카오톡 상담하기
+            카카오톡 상담
           </a>
         </div>
       </div>

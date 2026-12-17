@@ -3,10 +3,8 @@
  * Design: Light background, two-column pricing cards + service icons grid
  * 지정 배정 vs 랜덤 배정 (포함 서비스 항목은 EventSection으로 통합)
  */
-import { useState } from "react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import {
-  ChevronDown,
   Diamond,
   Check,
   Shuffle,
@@ -17,14 +15,10 @@ import {
 import { PRICE_TIERS, TRAVEL_AREAS, won } from "@/data/pricing";
 import { PROMISES } from "@/data/assurance";
 
-const DESIGNATED_EVENT = PRICE_TIERS.filter((t) => t.designated).map((t) => t.event);
-const EVENT_MAX = Math.max(...DESIGNATED_EVENT).toLocaleString("ko-KR");
-const EVENT_MIN = Math.min(...DESIGNATED_EVENT).toLocaleString("ko-KR");
 const RANDOM_TIER = PRICE_TIERS.find((t) => !t.designated)!;
 
 
 export default function PricingSection() {
-  const [showDiscount, setShowDiscount] = useState(false);
   const anim1 = useScrollAnimation();
   const anim2 = useScrollAnimation();
   const anim3 = useScrollAnimation();
@@ -76,64 +70,17 @@ export default function PricingSection() {
               <div className="p-6 sm:p-8">
                 {/* Price Range */}
                 <div className="text-center mb-6">
-                  <p className="text-[#8a8a8a] text-[12px] sm:text-[13px] font-semibold tracking-[0.1em] mb-1.5">정가</p>
                   <p className="text-[#1a1a1a] text-2xl sm:text-3xl font-bold tracking-tight break-keep">
-                    <span className="whitespace-nowrap">250,000<span className="text-base font-normal text-[#666]">원</span></span>
-                    <span className="text-[#ccc] font-normal mx-1.5">~</span>
                     <span className="whitespace-nowrap">160,000<span className="text-base font-normal text-[#666]">원</span></span>
+                    <span className="text-[#ccc] font-normal mx-1.5">~</span>
+                    <span className="whitespace-nowrap">250,000<span className="text-base font-normal text-[#666]">원</span></span>
                   </p>
-
-                  <button
-                    type="button"
-                    onClick={() => setShowDiscount((v) => !v)}
-                    className={`inline-flex w-full items-center justify-center gap-1.5 mt-4 rounded-full tracking-wide transition-all duration-300 active:scale-[0.98] ${
-                      showDiscount
-                        ? "px-4 py-2 text-[12px] font-semibold text-[#9a9a9a] hover:text-[#555]"
-                        : "px-5 py-3.5 text-[13.5px] sm:text-[15px] font-bold text-white hover:brightness-110"
-                    }`}
-                    style={
-                      showDiscount
-                        ? { background: "transparent" }
-                        : { background: "#1a1a1a", boxShadow: "0 4px 16px rgba(26,26,26,0.22)" }
-                    }
-                  >
-                    {showDiscount ? "혜택가 닫기" : (
-                      <>
-                        <span className="text-[#f0d9a8]">혜택 적용가</span> 보기
-                      </>
-                    )}
-                    <ChevronDown
-                      size={16}
-                      className={`transition-transform duration-300 ${showDiscount ? "rotate-180" : ""}`}
-                    />
-                  </button>
-
-                  <div
-                    className="overflow-hidden transition-all duration-500 ease-out"
-                    style={{ maxHeight: showDiscount ? 200 : 0, opacity: showDiscount ? 1 : 0 }}
-                  >
-                    <div
-                      className="mt-4 rounded-lg py-4 px-3"
-                      style={{ background: "#fbf7f2", border: "1px solid rgba(192,154,126,0.45)" }}
-                    >
-                      <p className="text-[13px] sm:text-sm font-bold tracking-wide mb-1.5 break-keep" style={{ color: "#a87b57" }}>이벤트 참여 시</p>
-                      <p className="text-[#1a1a1a] text-2xl sm:text-3xl font-bold tracking-tight break-keep">
-                        <span className="whitespace-nowrap">{EVENT_MAX}<span className="text-base font-normal text-[#666]">원</span></span>
-                        <span className="text-[#c9b49c] font-normal mx-1.5">~</span>
-                        <span className="whitespace-nowrap">{EVENT_MIN}<span className="text-base font-normal text-[#666]">원</span></span>
-                      </p>
-                      <p className="text-[#777] text-[11.5px] sm:text-xs font-medium mt-2.5 break-keep leading-relaxed">
-                        상담 후기 · SNS · 지인 · VOV 혜택을 <span className="font-bold text-[#a87b57]">모두 적용</span>한 가격
-                        <span className="block mt-0.5 text-[10.5px] text-[#999]">시그니처 등급은 VOV 제외 · SNS 혜택은 금액대별</span>
-                      </p>
-                    </div>
-                  </div>
                 </div>
 
                 {/* Tier List */}
                 <div className="flex items-center justify-between px-1 mb-1.5">
                   <span className="text-[#999] text-[11.5px] font-semibold tracking-wide">등급</span>
-                  <span className="text-[#999] text-[11.5px] font-semibold tracking-wide">{showDiscount ? "정가 / 이벤트 참여가" : "정가"}</span>
+                  <span className="text-[#999] text-[11.5px] font-semibold tracking-wide">금액</span>
                 </div>
                 <div className="space-y-3 mb-8">
                   {PRICE_TIERS.filter((t) => t.designated).map((t) => (
@@ -148,9 +95,6 @@ export default function PricingSection() {
                       </div>
                       <span className="flex items-baseline gap-1.5">
                         <span className="text-[#1a1a1a] text-base font-bold">{won(t.list)}</span>
-                        {showDiscount && (
-                          <span className="text-[#a87b57] text-[13px] font-bold">/ {won(t.event)}</span>
-                        )}
                       </span>
                     </div>
                   ))}
@@ -190,53 +134,9 @@ export default function PricingSection() {
               <div className="p-6 sm:p-8">
                 {/* Price */}
                 <div className="text-center mb-6">
-                  <p className="text-[#999] text-[11px] sm:text-xs tracking-[0.14em] mb-1.5">정가</p>
                   <p className="text-[#1a1a1a] text-3xl sm:text-4xl font-bold tracking-tight whitespace-nowrap">
                     {RANDOM_TIER.list.toLocaleString("ko-KR")}<span className="text-base font-normal text-[#666]">원</span>
                   </p>
-
-                  <button
-                    type="button"
-                    onClick={() => setShowDiscount((v) => !v)}
-                    className={`inline-flex w-full items-center justify-center gap-1.5 mt-4 rounded-full tracking-wide transition-all duration-300 active:scale-[0.98] ${
-                      showDiscount
-                        ? "px-4 py-2 text-[12px] font-semibold text-[#9a9a9a] hover:text-[#555]"
-                        : "px-5 py-3.5 text-[13.5px] sm:text-[15px] font-bold text-white hover:brightness-110"
-                    }`}
-                    style={
-                      showDiscount
-                        ? { background: "transparent" }
-                        : { background: "#1a1a1a", boxShadow: "0 4px 16px rgba(26,26,26,0.22)" }
-                    }
-                  >
-                    {showDiscount ? "혜택가 닫기" : (
-                      <>
-                        <span className="text-[#f0d9a8]">혜택 적용가</span> 보기
-                      </>
-                    )}
-                    <ChevronDown
-                      size={16}
-                      className={`transition-transform duration-300 ${showDiscount ? "rotate-180" : ""}`}
-                    />
-                  </button>
-
-                  <div
-                    className="overflow-hidden transition-all duration-500 ease-out"
-                    style={{ maxHeight: showDiscount ? 200 : 0, opacity: showDiscount ? 1 : 0 }}
-                  >
-                    <div
-                      className="mt-4 rounded-lg py-4 px-3"
-                      style={{ background: "rgba(212,184,150,0.07)", border: "1px dashed rgba(212,184,150,0.45)" }}
-                    >
-                      <p className="text-[#a08a6f] text-[11px] sm:text-xs tracking-[0.12em] mb-1 break-keep">이벤트 참여 시</p>
-                      <p className="text-[#1a1a1a] text-3xl sm:text-4xl font-bold tracking-tight whitespace-nowrap">
-                        {RANDOM_TIER.event.toLocaleString("ko-KR")}<span className="text-base font-normal text-[#666]">원</span>
-                      </p>
-                      <p className="text-[#999] text-[10.5px] sm:text-[11px] mt-2 break-keep leading-relaxed">
-                        상담 후기 · SNS · 지인 · VOV 혜택을 모두 적용한 가격
-                      </p>
-                    </div>
-                  </div>
                 </div>
 
                 {/* Features */}
@@ -263,6 +163,10 @@ export default function PricingSection() {
               </div>
             </div>
           </div>
+
+          <p className="mt-6 sm:mt-7 text-center text-[#888] text-[12px] sm:text-[13px] break-keep leading-relaxed">
+            후기 작성·지인 코드 등 추가 혜택은 아래 '우리 예식 예상 금액 계산'에서 확인하실 수 있습니다.
+          </p>
 
           {/* 가격 근거 — '이 가격에 담긴 약속' (계약금 환불 · 대체 사회자 · 2배 환불 · 예비 사회자/대표 대기) */}
           <div
@@ -359,7 +263,7 @@ export default function PricingSection() {
               ))}
             </ul>
             <p className="mt-3 text-center text-[#888] text-[11.5px] sm:text-xs break-keep leading-relaxed">
-              그 외 지역은 예식 장소를 알려주시면 확인 후 안내드리겠습니다.
+              서울·경기·인천 외 지역은 진행하지 않습니다.
             </p>
           </div>
         </div>

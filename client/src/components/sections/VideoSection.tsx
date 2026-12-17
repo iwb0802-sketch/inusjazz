@@ -139,7 +139,7 @@ export default function VideoSection() {
             리얼 <span className="text-[#5BB5A2]">웨딩 영상</span> 모음
           </h2>
           <p className="mt-4 text-white/50 text-sm sm:text-base max-w-xl mx-auto">
-            실제 본식에서 촬영된 영상으로 진행 스타일과 분위기를 직접 확인해보세요
+            실제 본식에서 촬영된 영상으로 진행 스타일과 분위기를 직접 확인해 보세요
           </p>
         </div>
 

@@ -1,7 +1,7 @@
 /**
  * QnaSection - 자주 묻는 질문
  * Q1: 등급의 기준은 무엇인가요?
- * Q2: 당일날 펑크날까봐 걱정돼요...
+ * Q2: 예식 당일 펑크가 걱정돼요.
  * Design: Light background, accordion-style Q&A cards
  */
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
@@ -94,9 +94,9 @@ const QNA_DATA: QnaItem[] = [
       <div className="space-y-6">
         <p className="text-[#555] text-sm sm:text-base leading-relaxed break-keep">
           <strong className="text-[#1a1a1a]">
-            본사의 노하우와 사회자의 개성을 모두 담아
+            대본 품질을 고르게 유지하면서
             <br className="sm:hidden" />{" "}
-            최상의 퀄리티를 완성하기 위해서입니다.
+            사회자의 진행 스타일을 더하기 위해서입니다.
           </strong>
         </p>
 
@@ -151,9 +151,9 @@ const QNA_DATA: QnaItem[] = [
             <div>
               <p className="text-white text-sm">그 결과,</p>
               <p className="text-white font-semibold break-keep">
-                누가 진행하든
+                어느 사회자가 진행해도
                 <br className="sm:hidden" />{" "}
-                <span className="text-[#e0c188]">이너스뮤직만의 최상의 퀄리티</span>로 완성됩니다
+                <span className="text-[#e0c188]">대본의 완성도가 고르게 유지됩니다.</span>
               </p>
             </div>
           </div>
@@ -164,71 +164,19 @@ const QNA_DATA: QnaItem[] = [
   {
     question: "등급의 기준은 무엇인가요?",
     content: (
-      <div className="space-y-6">
-        <p className="text-[#555] text-sm sm:text-base leading-relaxed">
-          등급은 <strong className="text-[#1a1a1a]">'실력'이 아닌 '경험'</strong>을 기준으로 구분됩니다.
-        </p>
-
-        <div className="space-y-3">
-          <div className="flex items-start gap-4 bg-[#f8f6f3] rounded-sm p-4">
-            <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#d4b896]/15 flex items-center justify-center">
-              <Star size={18} className="text-[#d4b896]" />
-            </div>
-            <p className="text-[#555] text-sm leading-relaxed pt-2">
-              모든 사회자는 일정 기준 이상의 실력을 갖춘 전문 사회자로 구성되어 있으며
-            </p>
-          </div>
-          <div className="flex items-start gap-4 bg-[#f8f6f3] rounded-sm p-4">
-            <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#d4b896]/15 flex items-center justify-center">
-              <ClipboardCheck size={18} className="text-[#d4b896]" />
-            </div>
-            <p className="text-[#555] text-sm leading-relaxed pt-2">
-              등급은 예식 진행 경험과 현장 대응 능력에 따라 차별화되어 분류됩니다
-            </p>
-          </div>
-        </div>
-
-        <div className="border-t border-[#e8e4df] pt-5">
-          <p className="text-[#999] text-xs tracking-wider uppercase mb-4" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-            예를 들어
-          </p>
-          <div className="space-y-3">
-            <div className="flex items-start gap-4 bg-[#f8f6f3] rounded-sm p-4">
-              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#a8814f]/10 flex items-center justify-center">
-                <Calendar size={18} className="text-[#a8814f]" />
-              </div>
-              <p className="text-[#555] text-sm leading-relaxed pt-2">
-                최소 3년 이상의 사회 경험을 보유하고 있으며
-              </p>
-            </div>
-            <div className="flex items-start gap-4 bg-[#f8f6f3] rounded-sm p-4">
-              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#a8814f]/10 flex items-center justify-center">
-                <Users size={18} className="text-[#a8814f]" />
-              </div>
-              <p className="text-[#555] text-sm leading-relaxed pt-2">
-                많게는 10년 이상의 경력을 가진 사회자까지 구성되어 있습니다
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-[#f0ece7] rounded-sm p-5 space-y-3">
-          <p className="text-[#555] text-sm leading-relaxed">
-            즉, 모든 사회자는 기본 실력을 갖춘 상태에서 <strong className="text-[#1a1a1a]">경험에 따라 등급이 나뉘는 구조</strong>입니다
-          </p>
-          <p className="text-[#555] text-sm leading-relaxed">
-            등급이 높을수록 <strong className="text-[#1a1a1a]">더욱 안정적이고 노련한 진행</strong>이 가능합니다
-          </p>
-        </div>
+      <div className="space-y-3">
+        <P>등급은 진행 실력이 아니라 <B>웨딩 사회 경력</B>을 기준으로 나눕니다.</P>
+        <P>모든 사회자는 최소 3년 이상의 경력을 갖춘 전문 사회자이며, 많게는 10년 이상 진행한 사회자까지 함께합니다.</P>
+        <P>시그니처 등급은 경력과 함께 대중적 인지도를 갖춘 사회자에게 부여합니다.</P>
       </div>
     ),
   },
   {
-    question: "당일날 펑크날까봐 걱정돼요...",
+    question: "예식 당일 펑크가 걱정돼요.",
     content: (
       <div className="space-y-6">
         <p className="text-[#555] text-sm sm:text-base leading-relaxed">
-          <strong className="text-[#1a1a1a]">걱정하지 않으셔도 됩니다.</strong>
+          <strong className="text-[#1a1a1a]">예식 당일까지 세 단계로 확인합니다.</strong>
         </p>
 
         <div className="space-y-3">

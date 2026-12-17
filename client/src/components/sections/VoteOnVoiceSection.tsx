@@ -68,7 +68,7 @@ export default function VoteOnVoiceSection() {
           <br />
           마음에 드는 사회자에게 하트를 투표하고,
           <br className="sm:hidden" />
-          {" "}이달의 챔피언을 직접 만들어보세요.
+          {" "}이달의 챔피언을 직접 만들어 보세요.
         </p>
 
         <p className="text-sm sm:text-base leading-relaxed mb-10 max-w-xl mx-auto font-medium break-keep" style={{ color: MINT }}>

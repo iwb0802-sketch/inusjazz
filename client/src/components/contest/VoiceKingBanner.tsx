@@ -147,7 +147,7 @@ export default function VoiceKingBanner({ monthHearts, monthLabel, lastMonthCham
           {updatedAt ? `${formatUpdatedAt(updatedAt)} 기준 업데이트` : "실시간 업데이트"} · {deadlineLabel()}
         </p>
         {ranking.length === 0 ? (
-          <p className="text-sm text-white/50">아직 하트가 없어요. 지금 투표에 참여해보세요!</p>
+          <p className="text-sm text-white/50">아직 하트가 없어요. 지금 투표에 참여해 보세요!</p>
         ) : (
           <div className="space-y-1.5">
             {ranking.map(([name, hearts], i) => {

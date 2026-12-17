@@ -9,7 +9,7 @@ export default function Footer() {
               className="text-xl tracking-[0.2em] text-white"
               style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 600 }}
             >
-              INUSMUSIC
+              INUS MUSIC
             </span>
             <p className="mt-3 text-white/40 text-xs leading-relaxed">
               이너스뮤직 | 웨딩 전문 브랜드
@@ -67,7 +67,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="inline-block mt-3 text-[#5BB5A2] hover:text-[#4da393] transition-colors"
               >
-                카카오톡 상담하기 →
+                카카오톡 상담 →
               </a>
               <div className="mt-4 flex items-center gap-4 text-xs">
                 {[
@@ -102,7 +102,7 @@ export default function Footer() {
         {/* Bottom */}
         <div className="mt-8 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-white/30 text-xs">
-            © 2025 INUSMUSIC. All rights reserved.
+            © 2015-2026 INUS MUSIC. All rights reserved.
           </p>
           <p className="text-white/20 text-xs">
             Premium Wedding Host Brand

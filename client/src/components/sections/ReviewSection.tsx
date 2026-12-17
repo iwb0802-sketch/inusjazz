@@ -141,7 +141,7 @@ export default function ReviewSection() {
             className="text-white text-2xl sm:text-3xl md:text-4xl"
             style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
           >
-            고객님들의 <span style={{ color: GOLD }}>생생한 후기</span>
+            실제 <span style={{ color: GOLD }}>고객 후기</span>
           </h2>
 
           {/* 합계 */}

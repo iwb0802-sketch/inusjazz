@@ -118,17 +118,17 @@ function TierRosterModal({ tier, onClose }: { tier: Tier; onClose: () => void })
               <Icon size={18} className={tier.signature ? "text-[#c9a961]" : "text-[#d4b896]"} />
             </div>
             <p
-              className="text-[10px] tracking-[0.28em] uppercase mb-1"
-              style={{ fontFamily: "'Cormorant Garamond', serif", color: tier.signature ? "rgba(201,169,97,0.75)" : "rgba(214,177,107,0.6)" }}
+              className="lbl lbl-mb uppercase mb-1"
+              style={{ color: tier.signature ? "rgba(201,169,97,0.75)" : "rgba(214,177,107,0.6)" }}
             >
               {tier.sub}
             </p>
-            <h3 className="text-white text-xl font-bold" style={{ fontFamily: "'Noto Serif KR', serif" }}>
+            <h3 className="t3 text-white">
               {tier.name} 등급 사회자
             </h3>
-            <p className="text-white/40 text-xs mt-1.5">아래 {tier.members.length}명이 {tier.name} 등급으로 진행합니다</p>
+            <p className="t7 text-white/65 mt-1.5">아래 {tier.members.length}명이 {tier.name} 등급으로 진행합니다</p>
             <p
-              className="text-[11px] mt-2 inline-block px-2.5 py-1 rounded-full"
+              className="t8 mt-2 inline-block px-2.5 py-1 rounded-full"
               style={{
                 color: tier.signature ? "rgba(201,169,97,0.85)" : "rgba(214,177,107,0.75)",
                 background: tier.signature ? "rgba(201,169,97,0.08)" : "rgba(214,177,107,0.06)",
@@ -149,7 +149,7 @@ function TierRosterModal({ tier, onClose }: { tier: Tier; onClose: () => void })
                 >
                   <img src={m.image} alt={`${m.name} 사회자`} className="w-full h-full object-cover object-top" loading="lazy" />
                 </div>
-                <span className="text-white/85 text-[12px] sm:text-[13px] font-medium whitespace-nowrap">{m.name}</span>
+                <span className="t7 text-white/85 whitespace-nowrap">{m.name}</span>
               </div>
             ))}
           </div>
@@ -160,11 +160,9 @@ function TierRosterModal({ tier, onClose }: { tier: Tier; onClose: () => void })
               href={tier.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 w-full py-3.5 rounded-lg text-sm font-semibold transition-all duration-300 hover:opacity-90"
+              className="b1 flex items-center justify-center gap-2 w-full py-3.5 rounded-lg transition-all duration-300 hover:opacity-90"
               style={{
-                background: tier.signature ? "#c9a961" : "#d4b896",
-                color: "#0b0b0b",
-                fontFamily: "'Noto Sans KR', sans-serif",
+                background: tier.signature ? "#c9a961" : "#d4b896", color: "#0b0b0b",
               }}
             >
               <Play size={14} className="fill-[#0b0b0b]" />
@@ -202,22 +200,20 @@ export default function VideoGuideSection() {
         {/* Header */}
         <div className="text-center mb-7 sm:mb-9">
           <span
-            className="text-[#d4b896] text-[11px] sm:text-xs tracking-[0.28em] uppercase font-semibold"
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="lbl text-[#d4b896] uppercase"
           >
             REAL WEDDING FILM
           </span>
 
           <h2
-            className="mt-2.5 text-white text-[19px] min-[375px]:text-[21px] sm:text-[26px] leading-snug break-keep"
-            style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+            className="t3 mt-2.5 text-white min-[375px]:text-[21px] break-keep"
           >
             <span className="whitespace-nowrap">
               연출 없는 <span className="text-[#5BB5A2]">실제 본식 영상</span>
             </span>{" "}
             <span className="whitespace-nowrap">등급별로 보기</span>
           </h2>
-          <p className="mt-2 text-white/40 text-[11.5px] sm:text-xs">등급을 누르면 해당 사회자 명단부터 확인할 수 있어요</p>
+          <p className="t7 mt-2 text-white/65">등급을 누르면 해당 사회자 명단부터 확인할 수 있어요</p>
         </div>
 
         {/* Tier Rows */}
@@ -248,20 +244,18 @@ export default function VideoGuideSection() {
 
                 <div className="min-w-0 flex-1 sm:flex-none text-left sm:text-center">
                   <p
-                    className={`text-[9px] tracking-[0.24em] uppercase ${tier.signature ? "text-[#c9a961]/70" : "text-[#d4b896]/55"}`}
-                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    className={`lbl uppercase ${tier.signature ? "text-[#c9a961]/70" : "text-[#d4b896]/55"}`}
                   >
                     {tier.sub}
                   </p>
                   <h3
-                    className="text-white text-[15px] sm:text-lg font-bold"
-                    style={{ fontFamily: "'Noto Serif KR', serif" }}
+                    className="t3 en text-white"
                   >
                     {tier.name}
                   </h3>
                 </div>
 
-                <div className="flex items-center gap-1.5 text-[#5BB5A2] text-xs font-medium flex-shrink-0 sm:mt-1">
+                <div className="t8 flex items-center gap-1.5 text-[#5BB5A2] flex-shrink-0 sm:mt-1">
                   <Play size={11} className="fill-[#5BB5A2]" />
                   <span className="whitespace-nowrap">명단·영상 보기</span>
                 </div>
@@ -270,7 +264,7 @@ export default function VideoGuideSection() {
           })}
         </div>
 
-        <p className="mt-6 text-center text-white/70 text-[13px] sm:text-[15px] font-medium leading-relaxed break-keep">
+        <p className="t6 mt-6 text-center text-white/85 break-keep">
           <span className="whitespace-nowrap">등급은 진행 실력이 아닌,</span>{" "}
           <span className="text-[#d4b896] whitespace-nowrap">경력 연차를 기준</span>으로{" "}
           <span className="whitespace-nowrap">나눴습니다.</span>
@@ -278,7 +272,7 @@ export default function VideoGuideSection() {
           <span className="whitespace-nowrap">오래 진행할수록, 더 다양한 예식을</span>{" "}
           <span className="whitespace-nowrap">겪어본 경험이 쌓이니까요.</span>
           <br />
-          <span className="mt-2 inline-block text-white/50 text-[11.5px] sm:text-[13px] font-normal">
+          <span className="t7 mt-2 inline-block text-white/65">
             <span className="whitespace-nowrap">단, 시그니처 등급은 경력과 함께</span>{" "}
             <span className="text-[#5BB5A2] whitespace-nowrap">대중적 인지도</span>까지{" "}
             <span className="whitespace-nowrap">갖춘 사회자만 해당됩니다.</span>
@@ -288,7 +282,7 @@ export default function VideoGuideSection() {
         {/* 더 많은 영상 - 인스타/유튜브 */}
         <div className="mt-10 pt-9 sm:pt-10 relative text-center">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#d4b896]/30 to-transparent" />
-          <p className="text-white/60 text-[13px] sm:text-sm break-keep">
+          <p className="t7 text-white/65 break-keep">
             더 다양한 예식 영상은 <span className="text-[#d4b896]">인스타그램·유튜브</span>에서 볼 수 있어요
           </p>
           <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4 max-w-md sm:max-w-xl mx-auto">
@@ -312,14 +306,12 @@ export default function VideoGuideSection() {
                   </div>
                   <div className="relative min-w-0 flex-1">
                     <p
-                      className="text-[9px] tracking-[0.24em] uppercase text-[#d4b896]/60"
-                      style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                      className="lbl uppercase text-[#d4b896]/60"
                     >
                       {item.sub}
                     </p>
                     <p
-                      className="text-white text-[15px] font-bold whitespace-nowrap"
-                      style={{ fontFamily: "'Noto Serif KR', serif" }}
+                      className="t7 text-white whitespace-nowrap"
                     >
                       {item.label}
                     </p>

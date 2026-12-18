@@ -48,8 +48,7 @@ export default function HeroSection() {
           }`}
         >
           <p
-            className="text-[#d4b896] text-sm sm:text-base tracking-[0.3em] mb-4 sm:mb-6"
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="lbl uppercase text-[#d4b896] mb-4 sm:mb-6"
           >
             PREMIUM WEDDING HOST
           </p>
@@ -61,14 +60,12 @@ export default function HeroSection() {
           }`}
         >
           <span
-            className="block text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight"
-            style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+            className="t1 block text-white"
           >
             사회자 18인 중,
           </span>
           <span
-            className="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl mt-2 leading-tight"
-            style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 900 }}
+            className="t1 block mt-2"
           >
             <span className="text-white">당신의 예식에 맞는 </span>
             <span className="text-[#5BB5A2] whitespace-nowrap">한 사람.</span>
@@ -76,10 +73,10 @@ export default function HeroSection() {
         </h1>
 
         <p
-          className={`mt-5 sm:mt-8 text-white/85 text-sm sm:text-base max-w-lg leading-relaxed transition-all duration-1000 delay-700 ${
+          className={`t6 mt-5 sm:mt-8 text-white/85 max-w-lg transition-all duration-1000 delay-700 ${
             loaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
-          style={{ fontFamily: "'Noto Sans KR', sans-serif", textShadow: "0 1px 12px rgba(0,0,0,0.85), 0 0 3px rgba(0,0,0,0.6)" }}
+          style={{ textShadow: "0 1px 12px rgba(0,0,0,0.85), 0 0 3px rgba(0,0,0,0.6)" }}
         >
           하우스웨딩·호텔·웨딩홀·스몰웨딩,
           <br />
@@ -105,16 +102,16 @@ export default function HeroSection() {
                 className="group flex flex-col items-center justify-start py-3 sm:py-4 px-0.5 hover:bg-white/5 transition-colors"
                 style={i > 0 ? { borderLeft: "1px solid rgba(212,184,150,0.2)" } : undefined}
               >
-                <span className="flex items-baseline whitespace-nowrap" style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, color: "#d4b896", lineHeight: 1 }}>
-                  <span className="text-[1.45rem] sm:text-[2.1rem]">{p.value}</span>
-                  <span className="text-[0.8rem] sm:text-base ml-0.5" style={{ fontFamily: "'Noto Sans KR', sans-serif", fontWeight: 500 }}>{p.unit}</span>
+                <span className="flex items-baseline whitespace-nowrap" style={{ fontFamily: "var(--font-display-en)", color: "#d4b896", lineHeight: 1 }}>
+                  <span className="t2 en">{p.value}</span>
+                  <span className="t6 ml-0.5">{p.unit}</span>
                 </span>
-                <span className="mt-1.5 text-[11px] sm:text-[13px] text-white/85 whitespace-nowrap" style={{ fontFamily: "'Noto Sans KR', sans-serif" }}>{p.label}</span>
-                <span className="mt-0.5 text-[9.5px] sm:text-[11px] text-white/45 break-keep text-center leading-snug whitespace-pre-line sm:whitespace-normal" style={{ fontFamily: "'Noto Sans KR', sans-serif" }}>{p.sub}</span>
+                <span className="t7 mt-1.5 text-white/85 whitespace-nowrap">{p.label}</span>
+                <span className="t7 mt-0.5 text-white/65 break-keep text-center whitespace-pre-line sm:whitespace-normal">{p.sub}</span>
               </a>
             ))}
           </div>
-          <p className="mt-2 text-[10px] sm:text-xs text-white/40" style={{ fontFamily: "'Noto Sans KR', sans-serif" }}>
+          <p className="t7 mt-2 text-white/65">
             후기 {PROOF_AS_OF} 기준 6개 채널 합산
           </p>
         </div>
@@ -130,8 +127,8 @@ export default function HeroSection() {
               const el = document.getElementById('mc');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="group w-full sm:w-auto flex items-center justify-center gap-2 px-8 sm:px-10 py-3.5 sm:py-5 bg-[#5BB5A2] text-white text-base sm:text-lg font-bold tracking-wider hover:bg-[#4da393] transition-all duration-300 rounded-sm"
-            style={{ boxShadow: "0 12px 34px -10px rgba(91,181,162,0.75)", fontFamily: "'Noto Sans KR', sans-serif" }}
+            className="b1 group w-full sm:w-auto flex items-center justify-center gap-2 px-8 sm:px-10 py-3.5 sm:py-5 bg-[#5BB5A2] text-white hover:bg-[#4da393] transition-all duration-300 rounded-sm"
+            style={{ boxShadow: "0 12px 34px -10px rgba(91,181,162,0.75)" }}
           >
             사회자 선택하기
             <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -139,7 +136,7 @@ export default function HeroSection() {
           <div className="grid grid-cols-2 sm:flex gap-2.5 sm:gap-4">
             <Link
               href="/schedule"
-              className="flex items-center justify-center gap-1.5 text-center px-3 sm:px-8 py-3 sm:py-0 border border-white/30 text-white/90 text-[13px] sm:text-base tracking-wide hover:bg-white/10 transition-all duration-300 rounded-sm"
+              className="b1 flex items-center justify-center gap-1.5 text-center px-3 sm:px-8 py-3 sm:py-0 border border-white/30 text-white/90 hover:bg-white/10 transition-all duration-300 rounded-sm"
             >
               <CalendarCheck size={16} className="shrink-0" />
               날짜로 확인
@@ -148,7 +145,7 @@ export default function HeroSection() {
               href="https://pf.kakao.com/_wxovaM/chat"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 text-center px-3 sm:px-8 py-3 sm:py-0 border border-white/30 text-white/90 text-[13px] sm:text-base tracking-wide hover:bg-white/10 transition-all duration-300 rounded-sm"
+              className="b1 flex items-center justify-center gap-1.5 text-center px-3 sm:px-8 py-3 sm:py-0 border border-white/30 text-white/90 hover:bg-white/10 transition-all duration-300 rounded-sm"
             >
               <MessageCircle size={16} className="shrink-0" />
               카카오톡 상담
@@ -169,14 +166,14 @@ export default function HeroSection() {
         }}
       >
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-3 pb-2 px-4 break-keep">
-          <span className="text-[10px] sm:text-xs tracking-[0.3em] uppercase" style={{ color: "#d4b896", fontFamily: "'Cormorant Garamond', serif" }}>
+          <span className="lbl uppercase" style={{ color: "#d4b896" }}>
             Performed Venues
           </span>
           <span className="hidden sm:inline w-8 h-px" style={{ background: "rgba(212,184,150,0.4)" }} />
           <span className="flex items-baseline gap-1">
-            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: "clamp(1.35rem,4.5vw,1.9rem)", color: "#d4b896", lineHeight: 1 }}>223</span>
-            <span style={{ color: "#5BB5A2", fontWeight: 700, fontSize: "0.95rem" }}>+</span>
-            <span className="text-xs sm:text-sm ml-1 whitespace-nowrap" style={{ color: "rgba(255,255,255,0.7)", fontFamily: "'Noto Sans KR', sans-serif" }}>
+            <span className="t3 en" style={{ color: "#d4b896" }}>223</span>
+            <span className="t4" style={{ color: "#5BB5A2" }}>+</span>
+            <span className="t7 ml-1 whitespace-nowrap" style={{ color: "rgba(255,255,255,0.7)" }}>
               진행 웨딩홀 · 호텔
             </span>
           </span>
@@ -194,7 +191,7 @@ export default function HeroSection() {
           `}</style>
           <div className="hero-venue-track">
             {[...VENUE_NAMES, ...VENUE_NAMES].map((v, i) => (
-              <span key={i} className="flex items-center gap-3 px-4 text-[11px] sm:text-xs whitespace-nowrap" style={{ color: "rgba(255,255,255,0.42)" }}>
+              <span key={i} className="t7 flex items-center gap-3 px-4 whitespace-nowrap" style={{ color: "rgba(255,255,255,0.42)" }}>
                 {v}
                 <span style={{ color: i % 2 === 0 ? "#d4b896" : "#5BB5A2", opacity: 0.4 }}>✦</span>
               </span>

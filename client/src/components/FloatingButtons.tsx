@@ -18,7 +18,7 @@ export default function FloatingButtons() {
   }, []);
 
   const base =
-    "flex flex-1 sm:flex-none items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-3 text-[12px] sm:text-xs tracking-wide transition-all duration-300 shadow-lg shadow-black/40 group";
+    "flex flex-1 sm:flex-none items-center justify-center gap-1.5 sm:gap-2 px-2.5 min-[380px]:px-3 sm:px-5 py-3 b4 transition-all duration-300 shadow-lg shadow-black/40 group";
   const enable = visible ? "pointer-events-auto" : "pointer-events-none";
 
   return (
@@ -34,18 +34,16 @@ export default function FloatingButtons() {
         <button
           onClick={() => document.getElementById("mc")?.scrollIntoView({ behavior: "smooth" })}
           className={`${enable} ${base} bg-[#0d0d0d]/95 backdrop-blur-sm border border-[#d4b896]/30 text-white/85 hover:bg-[#161616] hover:border-[#d4b896]/60`}
-          style={{ fontFamily: "'Noto Serif KR', serif" }}
         >
-          <Mic2 className="w-4 h-4 text-[#d4b896]" strokeWidth={1.5} />
+          <Mic2 className="max-[379px]:hidden w-4 h-4 text-[#d4b896]" strokeWidth={1.5} />
           <span className="whitespace-nowrap">사회자 선택</span>
         </button>
 
         <Link
           href="/schedule"
           className={`${enable} ${base} bg-[#0d0d0d]/95 backdrop-blur-sm border border-[#d4b896]/30 text-white/85 hover:bg-[#161616] hover:border-[#d4b896]/60`}
-          style={{ fontFamily: "'Noto Serif KR', serif" }}
         >
-          <CalendarCheck className="w-4 h-4 text-[#d4b896]" strokeWidth={1.5} />
+          <CalendarCheck className="max-[379px]:hidden w-4 h-4 text-[#d4b896]" strokeWidth={1.5} />
           <span className="whitespace-nowrap">날짜 확인</span>
         </Link>
 
@@ -53,10 +51,9 @@ export default function FloatingButtons() {
           href="https://pf.kakao.com/_wxovaM/chat"
           target="_blank"
           rel="noopener noreferrer"
-          className={`${enable} ${base} bg-[#5BB5A2] text-white hover:bg-[#4da393] font-medium`}
-          style={{ fontFamily: "'Noto Serif KR', serif" }}
+          className={`${enable} ${base} bg-[#5BB5A2] text-white hover:bg-[#4da393]`}
         >
-          <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
+          <MessageCircle className="max-[379px]:hidden w-4 h-4" strokeWidth={1.5} />
           <span className="whitespace-nowrap">카카오톡 상담</span>
         </a>
       </div>

@@ -132,28 +132,26 @@ export default function ReviewSection() {
           className={`text-center mb-10 sm:mb-14 fade-up ${anim1.isVisible ? "visible" : ""}`}
         >
           <span
-            className="block text-[#d4b896] text-xs sm:text-sm tracking-[0.3em] uppercase mb-4"
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="lbl lbl-mb block text-[#d4b896] uppercase mb-4"
           >
             Real Reviews, Real Stories
           </span>
           <h2
-            className="text-white text-2xl sm:text-3xl md:text-4xl"
-            style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+            className="t2 text-white"
           >
             실제 <span style={{ color: GOLD }}>고객 후기</span>
           </h2>
 
           {/* 합계 */}
           <div className="mt-8 flex items-baseline justify-center gap-1.5">
-            <span
-              style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, fontSize: "clamp(3.4rem,13vw,5rem)", color: GOLD, lineHeight: 1 }}
+            <span className="n1"
+              style={{ color: GOLD }}
             >
               {PROOF_TOTAL.toLocaleString()}
             </span>
-            <span className="text-white/70 text-base sm:text-lg">건</span>
+            <span className="t5 text-white/85">건</span>
           </div>
-          <p className="mt-2 text-white/45 text-xs sm:text-sm break-keep">
+          <p className="t7 mt-2 text-white/65 break-keep">
             {PROOF_AS_OF} 기준 · 6개 채널 합산 · 채널별 원본 링크 공개
           </p>
 
@@ -167,7 +165,7 @@ export default function ReviewSection() {
                 rel="noopener noreferrer"
                 className="group flex items-center gap-3 py-1.5"
               >
-                <span className="w-[6.2rem] sm:w-36 shrink-0 text-[12px] sm:text-[13px] text-white/60 group-hover:text-white/90 transition-colors break-keep leading-tight">
+                <span className="t7 w-[6.2rem] sm:w-36 shrink-0 text-white/65 group-hover:text-white/90 transition-colors break-keep">
                   {img.source}
                 </span>
                 <span className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.07)" }}>
@@ -176,7 +174,7 @@ export default function ReviewSection() {
                     style={{ width: `${(img.count / maxCount) * 100}%`, background: "linear-gradient(to right, rgba(212,184,150,0.55), #d4b896)" }}
                   />
                 </span>
-                <span className="w-12 shrink-0 text-right text-sm font-bold tabular-nums" style={{ color: GOLD }}>
+                <span className="t7 w-12 shrink-0 text-right tabular-nums" style={{ color: GOLD }}>
                   {img.count.toLocaleString()}
                 </span>
                 <ExternalLink size={12} className="shrink-0 text-white/25 group-hover:text-[#5BB5A2] transition-colors" />
@@ -382,8 +380,8 @@ export default function ReviewSection() {
 
             {/* Counter */}
             <p
-              className="text-center text-xs mt-3 tracking-[0.2em]"
-              style={{ color: "rgba(255,255,255,0.25)", fontFamily: "'JetBrains Mono', monospace" }}
+              className="t7 text-center mt-3"
+              style={{ color: "rgba(255,255,255,0.25)" }}
             >
               {String(current + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
             </p>
@@ -391,7 +389,7 @@ export default function ReviewSection() {
 
           {/* 후기 출처 안내 */}
           <div className="mt-8 flex flex-col items-center gap-3">
-            <p className="text-white/25 text-xs tracking-wider">
+            <p className="t7 text-white/65">
               카카오톡, 문자로 직접 받은 후기만 게재합니다
             </p>
           </div>
@@ -400,18 +398,16 @@ export default function ReviewSection() {
           <div className="mt-14 sm:mt-16">
             <div className="flex flex-col items-center mb-8 sm:mb-10">
               <span
-                className="text-[#d4b896] text-[11px] sm:text-xs tracking-[0.25em] uppercase mb-3"
-                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                className="lbl lbl-mb text-[#d4b896] uppercase mb-3"
               >
                 From Naver Blog
               </span>
               <h3
-                className="text-white text-xl sm:text-2xl text-center break-keep"
-                style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+                className="t3 text-white text-center break-keep"
               >
                 신랑신부님이 직접 남긴 <span style={{ color: GOLD }}>블로그 후기</span>
               </h3>
-              <p className="mt-3 text-white/45 text-xs sm:text-sm text-center max-w-md break-keep leading-relaxed">
+              <p className="t7 mt-3 text-white/65 text-center max-w-md break-keep">
                 본문 일부만 발췌했습니다. 전체 내용은 원문에서 직접 확인하실 수 있습니다
               </p>
             </div>
@@ -428,7 +424,7 @@ export default function ReviewSection() {
                 >
                   <div className="flex items-center justify-between mb-3">
                     <span
-                      className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide"
+                      className="t8 inline-flex items-center px-2.5 py-1 rounded-full"
                       style={{
                         background: "rgba(212,184,150,0.14)",
                         border: "1px solid rgba(212,184,150,0.35)",
@@ -437,24 +433,24 @@ export default function ReviewSection() {
                     >
                       {r.tag}
                     </span>
-                    <span className="text-white/30 text-[11px] tracking-wide" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+                    <span className="t7 text-white/65">
                       {r.date}
                     </span>
                   </div>
 
-                  <p className="text-white/70 text-[13.5px] sm:text-sm leading-relaxed break-keep flex-1">
+                  <p className="t7 text-white/70 break-keep flex-1">
                     "{r.excerpt}"
                   </p>
 
                   <div className="flex items-center justify-between mt-4 pt-4" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
-                    <span className="text-white/35 text-xs tracking-wide">
+                    <span className="t7 text-white/65">
                       네이버 블로그 · <span style={{ color: "rgba(212,184,150,0.8)" }}>{r.nickname}</span>
                     </span>
                     <a
                       href={r.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold tracking-wide transition-colors duration-300"
+                      className="b2 inline-flex items-center gap-1 transition-colors duration-300"
                       style={{ color: GOLD }}
                     >
                       원문 보기
@@ -465,7 +461,7 @@ export default function ReviewSection() {
               ))}
             </div>
 
-            <p className="mt-6 text-center text-white/25 text-[11px] sm:text-xs tracking-wide break-keep">
+            <p className="t7 mt-6 text-center text-white/65 break-keep">
               ※ 개인정보 보호를 위해 아이디는 일부 마스킹 처리했습니다. 본문은 원문 그대로이며 편집·가공하지 않았습니다.
             </p>
           </div>
@@ -476,7 +472,7 @@ export default function ReviewSection() {
               type="button"
               onClick={() => setShowProof((v) => !v)}
               aria-expanded={showProof}
-              className="proof-glow-btn inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold transition-colors duration-300 hover:bg-[rgba(212,184,150,0.14)]"
+              className="b1 proof-glow-btn inline-flex items-center gap-2 px-7 py-3.5 rounded-full transition-colors duration-300 hover:bg-[rgba(212,184,150,0.14)]"
               style={{ border: "1px solid rgba(212,184,150,0.7)", color: GOLD, background: "rgba(212,184,150,0.06)" }}
             >
               {showProof ? "전체 후기·증빙 접기" : "전체 후기·증빙 펼치기"}
@@ -503,27 +499,27 @@ export default function ReviewSection() {
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-end justify-center pb-1.5">
-                    <span className="text-white/0 group-hover:text-white/90 text-[10px] transition-colors duration-300">
+                    <span className="t7 text-white/65 group-hover:text-white/90 transition-colors duration-300">
                       크게보기
                     </span>
                   </div>
                 </button>
                 <div className="flex flex-col items-center gap-1">
-                  <span className="min-h-[30px] sm:min-h-0 flex items-center justify-center text-white/45 text-[10px] sm:text-xs tracking-wide break-keep text-center leading-tight">
+                  <span className="t7 min-h-[30px] sm:min-h-0 flex items-center justify-center text-white/65 break-keep text-center">
                     {img.label}
                   </span>
                   <span
-                    className="text-xl sm:text-2xl font-bold tabular-nums leading-none tracking-tight"
+                    className="t3 tabular-nums"
                     style={{ color: GOLD }}
                   >
                     {img.count.toLocaleString()}
-                    <span className="text-[11px] sm:text-xs font-medium text-white/45 ml-0.5">건</span>
+                    <span className="t8 text-white/65 ml-0.5">건</span>
                   </span>
                   <a
                     href={img.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 mt-1.5 w-full px-2 py-2 rounded-md text-[12px] sm:text-[13px] font-bold tracking-wide transition-all duration-300 break-keep text-center"
+                    className="t8 inline-flex items-center justify-center gap-1.5 mt-1.5 w-full px-2 py-2 rounded-md transition-all duration-300 break-keep text-center"
                     style={{
                       color: "#1a1a1a",
                       background: "linear-gradient(135deg, #d4b896, #c9a87a)",
@@ -552,14 +548,14 @@ export default function ReviewSection() {
             style={{ background: "rgba(212,184,150,0.06)", border: "1px dashed rgba(212,184,150,0.35)" }}
           >
             {/* 합산식 */}
-            <p className="text-xs sm:text-sm text-white/55 tracking-wide break-keep leading-relaxed text-center">
+            <p className="t7 text-white/65 break-keep text-center">
               {PROOF_IMAGES.map((p, i) => (
                 <span key={p.source}>
                   {i > 0 && " + "}
                   <span className="text-white/70">{p.count.toLocaleString()}</span>
                 </span>
               ))}{" = "}
-              <span className="font-bold" style={{ color: GOLD, fontFamily: "'JetBrains Mono', monospace" }}>
+              <span className="font-semibold" style={{ color: GOLD, fontFamily: "var(--font-sans)" }}>
                 {PROOF_TOTAL.toLocaleString()}건
               </span>
             </p>
@@ -571,7 +567,7 @@ export default function ReviewSection() {
               {[`${PROOF_AS_OF} 기준`, "문자·카톡 원본 그대로", "실제 이용 고객만 집계"].map((chip) => (
                 <span
                   key={chip}
-                  className="text-[10.5px] sm:text-[11px] font-medium px-2.5 py-1 rounded-full whitespace-nowrap"
+                  className="t8 px-2.5 py-1 rounded-full whitespace-nowrap"
                   style={{ background: "rgba(212,184,150,0.10)", color: "rgba(212,184,150,0.9)" }}
                 >
                   {chip}
@@ -580,23 +576,23 @@ export default function ReviewSection() {
             </div>
 
             {/* CTA: 실시간 업데이트 안내 */}
-            <p className="mt-3.5 text-xs sm:text-[13px] font-medium text-white/70 break-keep leading-relaxed text-center">
-              후기는 계속 쌓이고 있어 <span className="font-bold text-white/95">지금은 더 많습니다.</span>
+            <p className="t7 mt-3.5 text-white/70 break-keep text-center">
+              후기는 계속 쌓이고 있어 <span className="font-semibold text-white/95">지금은 더 많습니다.</span>
               <br />
-              <span className="font-bold" style={{ color: GOLD }}>직접 확인</span>에서 실시간으로 보실 수 있습니다.
+              <span className="font-semibold" style={{ color: GOLD }}>직접 확인</span>에서 실시간으로 보실 수 있습니다.
             </p>
           </div>
 
           {/* 네이버 고객 게시물 안내 — 블로그/카페도 집계에 포함 (엄격 기준) */}
           <div className="mt-5 flex flex-col items-center">
-            <p className="text-[13px] sm:text-sm text-white/60 break-keep leading-relaxed text-center max-w-[21rem] sm:max-w-md mx-auto">
+            <p className="t7 text-white/65 break-keep text-center max-w-[21rem] sm:max-w-md mx-auto">
               고객님이 직접 작성한 블로그·카페 후기글 중<br />
-              <span className="font-bold" style={{ color: GOLD }}>"이너스뮤직"</span>이 정확히 언급된 글만
+              <span className="font-semibold" style={{ color: GOLD }}>"이너스뮤직"</span>이 정확히 언급된 글만
               <br className="sm:hidden" />{" "}
               엄격하게 집계했습니다.
             </p>
-            <p className="mt-2.5 text-[13px] sm:text-sm text-white/60 break-keep leading-relaxed text-center max-w-[21rem] sm:max-w-md mx-auto">
-              저희가 보여드리는 <span className="font-bold" style={{ color: GOLD }}>{PROOF_TOTAL.toLocaleString()}건</span>은
+            <p className="t7 mt-2.5 text-white/65 break-keep text-center max-w-[21rem] sm:max-w-md mx-auto">
+              저희가 보여드리는 <span className="font-semibold" style={{ color: GOLD }}>{PROOF_TOTAL.toLocaleString()}건</span>은
               <br className="sm:hidden" />{" "}
               전부 플랫폼에서
               <br className="hidden sm:block" />{" "}
@@ -638,7 +634,7 @@ export default function ReviewSection() {
                 href={lightbox.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-[#1a1a1a] text-[12.5px] sm:text-sm font-medium tracking-wide rounded-sm transition-all duration-300 break-keep text-center"
+                className="b1 inline-flex items-center gap-2 px-5 py-2.5 text-[#1a1a1a] rounded-sm transition-all duration-300 break-keep text-center"
                 style={{ background: "linear-gradient(135deg, #d4b896, #c9a87a)", boxShadow: "0 4px 18px rgba(212,184,150,0.3)" }}
               >
                 {lightbox.linkLabel}

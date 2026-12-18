@@ -71,7 +71,7 @@ export default function Navbar() {
           <a href="#hero" className="flex items-center gap-2">
             <span
               className="text-xl lg:text-2xl tracking-[0.2em] text-white"
-              style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 600 }}
+              style={{ fontFamily: "var(--font-display-en)", fontWeight: 600 }}
             >
               INUSMUSIC
             </span>
@@ -83,8 +83,7 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className="text-sm text-white/70 hover:text-white transition-colors duration-300 tracking-wider"
-                style={{ fontFamily: "'Noto Sans KR', sans-serif" }}
+                className="b3 text-white/85 hover:text-white transition-colors duration-300"
               >
                 {link.label}
               </a>
@@ -94,8 +93,7 @@ export default function Navbar() {
             <div className="relative" ref={dropdownRef}>
               <button
                 onClick={() => setServiceOpen(!serviceOpen)}
-                className="flex items-center gap-1 text-sm text-white/70 hover:text-white transition-colors duration-300 tracking-wider"
-                style={{ fontFamily: "'Noto Sans KR', sans-serif" }}
+                className="b3 flex items-center gap-1 text-white/85 hover:text-white transition-colors duration-300"
               >
                 서비스
                 <ChevronDown
@@ -119,13 +117,12 @@ export default function Navbar() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setServiceOpen(false)}
-                    className="flex items-center gap-1.5 px-4 py-3 text-sm text-white/60 hover:text-white hover:bg-white/5 transition-colors duration-200 border-b border-white/5 last:border-0 tracking-wide"
-                    style={{ fontFamily: "'Noto Sans KR', sans-serif" }}
+                    className="b3 flex items-center gap-1.5 px-4 py-3 text-white/85 hover:text-white hover:bg-white/5 transition-colors duration-200 border-b border-white/5 last:border-0"
                   >
                     <span>{item.label}</span>
                     {item.isNew && (
                       <span
-                        className="text-[9px] font-bold leading-none px-1.5 py-[3px] rounded-full tracking-[0.08em]"
+                        className="t8 px-1.5 py-[3px] rounded-full"
                         style={{ background: "#5BB5A2", color: "#0d0d0d" }}
                       >
                         NEW
@@ -140,7 +137,7 @@ export default function Navbar() {
               href="https://pf.kakao.com/_wxovaM/chat"
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-4 px-5 py-2.5 bg-[#5BB5A2] text-white text-sm rounded-sm hover:bg-[#4da393] transition-colors duration-300 tracking-wider"
+              className="b1 ml-4 px-5 py-2.5 bg-[#5BB5A2] text-white rounded-sm hover:bg-[#4da393] transition-colors duration-300"
             >
               상담하기
             </a>
@@ -176,7 +173,7 @@ export default function Navbar() {
                 setMobileOpen(false);
                 window.dispatchEvent(new Event("mobile-menu-close"));
               }}
-              className="block py-3 text-white/70 hover:text-white transition-colors border-b border-white/5 text-sm tracking-wider"
+              className="b3 block py-3 text-white/85 hover:text-white transition-colors border-b border-white/5"
             >
               {link.label}
             </a>
@@ -186,7 +183,7 @@ export default function Navbar() {
           <div className="border-b border-white/5">
             <button
               onClick={() => setMobileServiceOpen(!mobileServiceOpen)}
-              className="flex items-center justify-between w-full py-3 text-white/70 hover:text-white transition-colors text-sm tracking-wider"
+              className="b3 flex items-center justify-between w-full py-3 text-white/85 hover:text-white transition-colors"
             >
               서비스
               <ChevronDown
@@ -205,12 +202,12 @@ export default function Navbar() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 pl-4 py-2.5 text-white/50 hover:text-white transition-colors text-sm tracking-wide"
+                  className="b3 flex items-center gap-1.5 pl-4 py-2.5 text-white/85 hover:text-white transition-colors"
                 >
                   <span>{item.label}</span>
                   {item.isNew && (
                     <span
-                      className="text-[9px] font-bold leading-none px-1.5 py-[3px] rounded-full tracking-[0.08em]"
+                      className="t8 px-1.5 py-[3px] rounded-full"
                       style={{ background: "#5BB5A2", color: "#0d0d0d" }}
                     >
                       NEW
@@ -225,7 +222,7 @@ export default function Navbar() {
             href="https://pf.kakao.com/_wxovaM/chat"
             target="_blank"
             rel="noopener noreferrer"
-            className="block mt-4 text-center py-3 bg-[#5BB5A2] text-white rounded-sm text-sm tracking-wider"
+            className="b1 block mt-4 text-center py-3 bg-[#5BB5A2] text-white rounded-sm"
           >
             카카오톡 상담
           </a>

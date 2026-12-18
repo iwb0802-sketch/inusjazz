@@ -101,8 +101,7 @@ function VideoCard({ video }: { video: (typeof VIDEOS)[0] }) {
             {/* 하단 영상 제목 */}
             <div className="absolute bottom-0 left-0 right-0 px-4 py-3 z-10">
               <p
-                className="text-white/80 text-xs tracking-[0.15em] uppercase"
-                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                className="lbl text-white/80 uppercase"
               >
                 {video.title}
               </p>
@@ -127,18 +126,16 @@ export default function VideoSection() {
           className={`text-center mb-16 sm:mb-20 fade-up ${anim1.isVisible ? "visible" : ""}`}
         >
           <span
-            className="text-[#d4b896] text-xs sm:text-sm tracking-[0.3em] uppercase"
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="lbl text-[#d4b896] uppercase"
           >
             REAL WEDDING FILM
           </span>
           <h2
-            className="mt-4 text-white text-2xl sm:text-3xl md:text-4xl"
-            style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+            className="t2 mt-4 text-white"
           >
             리얼 <span className="text-[#5BB5A2]">웨딩 영상</span> 모음
           </h2>
-          <p className="mt-4 text-white/50 text-sm sm:text-base max-w-xl mx-auto">
+          <p className="t6 mt-4 text-white/85 max-w-xl mx-auto">
             실제 본식에서 촬영된 영상으로 진행 스타일과 분위기를 직접 확인해 보세요
           </p>
         </div>

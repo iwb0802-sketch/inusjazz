@@ -64,20 +64,18 @@ export default function PackageSection() {
         {/* Header */}
         <div ref={anim1.ref} className={`text-center mb-10 sm:mb-12 fade-up ${anim1.isVisible ? "visible" : ""}`}>
           <span
-            className="text-[#a8814f] text-[11px] sm:text-[13px] font-semibold tracking-[0.22em] uppercase"
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="lbl text-[#a8814f] uppercase"
           >
             MORE SERVICES
           </span>
           <div className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3">
             <h2
-              className="text-[#1a1a1a] text-xl sm:text-3xl md:text-4xl"
-              style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+              className="t2 text-[#1a1a1a]"
             >
               함께 준비하면 좋은 서비스
             </h2>
           </div>
-          <p className="mt-4 text-[#666] text-xs sm:text-base max-w-xl mx-auto leading-relaxed px-4 sm:px-0">
+          <p className="t6 mt-4 text-[#666] max-w-xl mx-auto px-4 sm:px-0">
             사회 · 축가 · 연주 · 뮤지컬웨딩을{" "}
             <br className="sm:hidden" />
             한 팀이 함께 준비합니다.
@@ -92,15 +90,14 @@ export default function PackageSection() {
         <div ref={anim2.ref} className={`fade-up ${anim2.isVisible ? "visible" : ""} max-w-5xl mx-auto mb-12 sm:mb-16`}>
           <div className="text-center mb-6 sm:mb-8">
             <h3
-              className="text-[#1a1a1a] text-[20px] sm:text-[26px] leading-snug break-keep"
-              style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+              className="t3 text-[#1a1a1a] break-keep"
             >
               완성형 <span className="text-[#a8814f]">웨딩 패키지</span>
             </h3>
-            <p className="mt-2.5 text-[#777] text-[12px] sm:text-sm leading-relaxed break-keep">
+            <p className="t6 mt-2.5 text-[#777] break-keep">
               등급 상관없이 원하는 사회자 또는 아티스트 지정 가능 · 같은 팀이 사전에 호흡을 맞춰 예식이 매끄럽습니다
             </p>
-            <p className="mt-1.5 text-[#a8814f] text-[11px] sm:text-xs leading-relaxed break-keep">
+            <p className="t7 mt-1.5 text-[#a8814f] break-keep">
               ※ 시그니처 등급 사회자 지정 시 추가 비용이 발생합니다
             </p>
           </div>
@@ -128,8 +125,7 @@ export default function PackageSection() {
                     </div>
                     {tier.name && (
                       <h4
-                        className={`${tier.featured ? "text-white" : "text-[#1a1a1a]"} text-[17px] sm:text-[19px] font-bold break-keep`}
-                        style={{ fontFamily: "'Noto Serif KR', serif" }}
+                        className={`t3 en${tier.featured ? "text-white" : "text-[#1a1a1a]"} break-keep`}
                       >
                         {tier.name}
                       </h4>
@@ -149,12 +145,12 @@ export default function PackageSection() {
                         }}
                       >
                         <span
-                          className={`${tier.featured ? "text-[#e8e8e8]" : "text-[#3a3a3a]"} text-[12px] sm:text-[13px] leading-snug break-keep text-balance font-medium`}
+                          className={`t7${tier.featured ? "text-[#e8e8e8]" : "text-[#3a3a3a]"} break-keep text-balance`}
                         >
                           {r.n}
                         </span>
                         <span
-                          className="text-[14px] sm:text-[15px] font-bold whitespace-nowrap flex-shrink-0"
+                          className="t4 whitespace-nowrap flex-shrink-0"
                           style={{ color: tier.featured ? "#e0c188" : "#a8814f" }}
                         >
                           {r.p}
@@ -172,7 +168,7 @@ export default function PackageSection() {
               href={PACKAGE_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-center gap-1.5 w-full sm:w-auto rounded-lg px-5 py-3.5 text-[13px] sm:text-sm font-bold text-[#555] transition-all duration-300 hover:-translate-y-[2px]"
+              className="b1 group flex items-center justify-center gap-1.5 w-full sm:w-auto rounded-lg px-5 py-3.5 text-[#555] transition-all duration-300 hover:-translate-y-[2px]"
               style={{ background: "#fff", border: "1px solid #ddd" }}
             >
               <span className="whitespace-nowrap">더 자세한 패키지 보기</span>
@@ -182,7 +178,7 @@ export default function PackageSection() {
               href={KAKAO_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-center gap-1.5 w-full sm:w-auto rounded-lg px-5 py-3.5 text-[13px] sm:text-sm font-bold transition-all duration-300 hover:-translate-y-[2px]"
+              className="b1 group flex items-center justify-center gap-1.5 w-full sm:w-auto rounded-lg px-5 py-3.5 transition-all duration-300 hover:-translate-y-[2px]"
               style={{
                 background: "linear-gradient(135deg,#e0c188,#cba55f)",
                 color: "#1a1a1a",
@@ -219,7 +215,7 @@ export default function PackageSection() {
                   />
                   {item.isNew && (
                     <span
-                      className="absolute top-2 right-2 text-[8.5px] font-bold leading-none px-1.5 py-[3px] rounded-full tracking-[0.08em]"
+                      className="t8 absolute top-2 right-2 px-1.5 py-[3px] rounded-full"
                       style={{ background: "#a8814f", color: "#fff", boxShadow: "0 2px 6px rgba(168,129,79,0.35)" }}
                     >
                       NEW
@@ -236,7 +232,7 @@ export default function PackageSection() {
                   >
                     <Icon size={18} style={{ color: item.isNew ? "#a8814f" : "#d4b896" }} />
                   </div>
-                  <p className="text-[#333] text-sm break-keep">{item.label}</p>
+                  <p className="t7 text-[#333] break-keep">{item.label}</p>
                 </a>
               );
             })}

@@ -182,21 +182,19 @@ export default function EventSection() {
             }}
           >
             <span
-              className="text-[#d4b896] text-[11px] sm:text-[12px] tracking-[0.28em]"
-              style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 600 }}
+              className="t7 text-[#d4b896]"
             >
               WITH YOUR RESERVATION
             </span>
             <p
-              className="mt-3 text-white text-[19px] sm:text-[25px] leading-snug break-keep"
-              style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+              className="t3 mt-3 text-white break-keep"
             >
               사회자 예약과 함께{" "}
               <span className="text-[#e0c188] whitespace-nowrap">27만원 상당</span>의 구성이
               <br className="hidden sm:block" />{" "}
               <span className="whitespace-nowrap">함께 준비됩니다</span>
             </p>
-            <p className="mt-3 text-white/45 text-[11px] sm:text-xs break-keep">
+            <p className="t7 mt-3 text-white/65 break-keep">
               항목별 상당 금액의 합 · 총 {ALL_ITEMS.length}가지
             </p>
           </div>
@@ -213,32 +211,31 @@ export default function EventSection() {
               >
                 {it.t === SCRIPT_TITLE && (
                   <div className="relative -mx-1 mb-4 flex-1 overflow-hidden rounded-lg bg-[#16130e] px-4 py-4 sm:px-5 sm:py-5">
-                    <span className="absolute right-2.5 top-2.5 rounded-full bg-white/10 px-2 py-[3px] text-[10px] font-semibold tracking-wide text-white/80">
+                    <span className="t8 absolute right-2.5 top-2.5 rounded-full bg-white/10 px-2 py-[3px] text-white/80">
                       실제 대본 발췌
                     </span>
-                    <p className="text-[10.5px] font-semibold tracking-[0.18em] text-[#e0c188]/80">
+                    <p className="t8 text-[#e0c188]/80">
                       신부 입장
                     </p>
-                    <p className="mt-0.5 text-[10.5px] text-white/35">♪ 음원 재생 · 0~45초 사이 낭독</p>
+                    <p className="t7 mt-0.5 text-white/65">♪ 음원 재생 · 0~45초 사이 낭독</p>
                     <div
-                      className="mt-3 space-y-1 text-[13px] sm:text-[13.5px] font-semibold leading-[1.75] text-[#e8cd9b] break-keep"
-                      style={{ fontFamily: "'Noto Serif KR', serif" }}
+                      className="t7 mt-3 space-y-1 text-[#e8cd9b] break-keep"
                     >
                       {SCRIPT_EXCERPT.map((line) => (
                         <p key={line}>{line}</p>
                       ))}
                     </div>
-                    <p className="mt-3 text-[12px] sm:text-[12.5px] leading-[1.7] text-white/60 break-keep" style={{ fontFamily: "'Noto Serif KR', serif" }}>
+                    <p className="t7 mt-3 text-white/65 break-keep">
                       신부 ○○○ 양의 입장을 따뜻한 박수로 맞이해 주시기 바랍니다!
                     </p>
-                    <p className="mt-3 border-t border-white/10 pt-2.5 text-[10.5px] text-white/35">
+                    <p className="t7 mt-3 border-t border-white/10 pt-2.5 text-white/65">
                       실제 제작 대본 · 신랑신부 이름 비공개 처리
                     </p>
                   </div>
                 )}
                 {it.t === CALL_TITLE && (
                   <div className="relative -mx-1 mb-4 flex-1 overflow-hidden rounded-lg bg-[#f4efe8] p-3 sm:p-4">
-                    <span className="absolute left-5 top-5 z-10 rounded-full bg-black/60 px-2 py-[3px] text-[10px] font-semibold tracking-wide text-white/90 backdrop-blur-sm">
+                    <span className="t8 absolute left-5 top-5 z-10 rounded-full bg-black/60 px-2 py-[3px] text-white/90 backdrop-blur-sm">
                       사회자 프로필
                     </span>
                     <div className="grid h-full min-h-[190px] grid-cols-4 gap-2">
@@ -259,30 +256,28 @@ export default function EventSection() {
                       decoding="async"
                       className="absolute inset-0 h-full w-full object-cover object-top"
                     />
-                    <span className="absolute left-2 top-2 rounded-full bg-black/60 px-2 py-[3px] text-[10px] font-semibold tracking-wide text-white/90 backdrop-blur-sm">
+                    <span className="t8 absolute left-2 top-2 rounded-full bg-black/60 px-2 py-[3px] text-white/90 backdrop-blur-sm">
                       실제 화면
                     </span>
                   </div>
                 )}
                 <span
-                  className="rf-w block text-[#a8814f] text-[12px] sm:text-[13px] font-bold tracking-wide"
-                  style={{ fontFamily: "'Noto Serif KR', serif" }}
+                  className="t7 rf-w block text-[#a8814f]"
                 >
                   {it.w}
                 </span>
                 <p
-                  className="rf-t mt-1.5 text-[#1a1a1a] text-[15px] sm:text-[16px] font-bold break-keep leading-snug"
-                  style={{ fontFamily: "'Noto Serif KR', serif" }}
+                  className="t3 en rf-t mt-1.5 text-[#1a1a1a] break-keep"
                 >
                   {it.t}
                 </p>
-                <p className="mt-1.5 text-[#777] text-[12px] sm:text-[13px] break-keep leading-relaxed">{it.d}</p>
+                <p className="t7 mt-1.5 text-[#777] break-keep">{it.d}</p>
                 {(it as { href?: string }).href && (
                   <a
                     href={(it as { href?: string }).href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1 mt-2 text-[12px] font-bold text-[#2f8b78] hover:text-[#23705f] transition-colors"
+                    className="b2 group inline-flex items-center gap-1 mt-2 text-[#2f8b78] hover:text-[#23705f] transition-colors"
                   >
                     미리 사용해보기
                     <ExternalLink size={11} className="transition-transform duration-300 group-hover:translate-x-[2px]" />
@@ -295,7 +290,7 @@ export default function EventSection() {
           {/* 나머지 구성 — 접지 않고 항상 노출. 제목만 압축해서 보여주고 설명은 토글 */}
           <div className="mt-8 sm:mt-10 flex items-center justify-center gap-3">
             <span className="h-px w-8 sm:w-14 bg-[#d4b896]/60" />
-            <p className="text-[#1a1a1a] text-[15px] sm:text-[17px] font-bold break-keep text-center" style={{ fontFamily: "'Noto Serif KR', serif" }}>
+            <p className="t3 text-[#1a1a1a] break-keep text-center">
               그 밖에 함께 준비되는 <span className="text-[#a8814f]">{REST_COUNT}가지</span>
             </p>
             <span className="h-px w-8 sm:w-14 bg-[#d4b896]/60" />
@@ -308,27 +303,27 @@ export default function EventSection() {
                   <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: `${g.color}1f` }}>
                     <g.icon size={16} style={{ color: g.color }} />
                   </div>
-                  <h3 className="text-[#1a1a1a] text-[15px] font-bold break-keep flex-1" style={{ fontFamily: "'Noto Serif KR', serif" }}>
+                  <h3 className="t7 text-[#1a1a1a] break-keep flex-1">
                     {g.title}
                   </h3>
-                  <span className="text-[#aaa] text-[11px] font-semibold">{g.items.length}가지</span>
+                  <span className="t8 text-[#aaa]">{g.items.length}가지</span>
                 </div>
                 <div className={showDesc ? "space-y-2.5" : "space-y-1.5"}>
                   {g.items.map((it) => (
                     <div key={it.t} data-rf="row" className="rf-row flex items-start gap-2">
                       <Check size={14} className="rf-chk text-[#c09a7e] flex-shrink-0 mt-[3px]" />
                       <div className="min-w-0 flex-1">
-                        <p className="rf-t text-[#2a2a2a] text-[13px] font-semibold break-keep leading-[1.5]">
+                        <p className="t7 rf-t text-[#2a2a2a] break-keep">
                           {it.t}
-                          {it.w !== "포함" && <span className="ml-1.5 text-[#a8814f] text-[11px] font-bold whitespace-nowrap">{it.w}</span>}
+                          {it.w !== "포함" && <span className="t8 ml-1.5 text-[#a8814f] whitespace-nowrap">{it.w}</span>}
                         </p>
-                        {showDesc && <p className="text-[#888] text-[11.5px] mt-0.5 leading-relaxed break-keep">{it.d}</p>}
+                        {showDesc && <p className="t7 text-[#888] mt-0.5 break-keep">{it.d}</p>}
                         {(it as { href?: string }).href && (
                           <a
                             href={(it as { href?: string }).href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 mt-1 text-[11.5px] font-bold text-[#2f8b78] hover:text-[#23705f]"
+                            className="b2 inline-flex items-center gap-1 mt-1 text-[#2f8b78] hover:text-[#23705f]"
                           >
                             미리 사용해보기 <ExternalLink size={11} />
                           </a>
@@ -346,7 +341,7 @@ export default function EventSection() {
               type="button"
               onClick={() => setShowDesc((v) => !v)}
               aria-expanded={showDesc}
-              className="inline-flex items-center gap-1 px-4 py-2 text-[12.5px] font-semibold text-[#7a5a2e] hover:text-[#5a3f1c] transition-colors"
+              className="t8 inline-flex items-center gap-1 px-4 py-2 text-[#7a5a2e] hover:text-[#5a3f1c] transition-colors"
             >
               {showDesc ? "항목 설명 접기" : "항목별 설명 보기"}
               <ChevronDown size={14} className={`transition-transform duration-300 ${showDesc ? "rotate-180" : ""}`} />
@@ -362,8 +357,7 @@ export default function EventSection() {
             <span className="h-px w-12 bg-[#d4b896]/60" />
           </div>
           <p
-            className="mt-6 text-center text-[#7a5a2e] text-[11px] sm:text-[12px] tracking-[0.28em]"
-            style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 600 }}
+            className="t8 mt-6 text-center text-[#7a5a2e]"
           >
             IN TOTAL
           </p>
@@ -375,21 +369,21 @@ export default function EventSection() {
               <div key={c.unit} className={`text-center px-3 ${i === 1 ? "border-l border-[#d4b896]/50" : ""}`}>
                 <p className="flex items-baseline justify-center gap-1 leading-none">
                   <span
-                    className="relative inline-block text-[#a8814f] text-[48px] sm:text-[60px]"
-                    style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 600, fontVariantNumeric: "lining-nums tabular-nums" }}
+                    className="n1 relative inline-block text-[#a8814f]"
+                    style={{ fontVariantNumeric: "lining-nums tabular-nums" }}
                   >
                     <span className="invisible">{c.final}</span>
                     <span className="absolute inset-0 text-center">{c.n}</span>
                   </span>
-                  <span className="text-[#1a1a1a] text-[15px] sm:text-[17px] font-bold" style={{ fontFamily: "'Noto Serif KR', serif" }}>
+                  <span className="t3 en text-[#1a1a1a]">
                     {c.unit}
                   </span>
                 </p>
-                <p className="mt-3 text-[#888] text-[11.5px] sm:text-[12.5px] break-keep">{c.cap}</p>
+                <p className="t7 mt-3 text-[#888] break-keep">{c.cap}</p>
               </div>
             ))}
           </div>
-          <p className="mt-7 text-center text-[#777] text-[12.5px] sm:text-[13.5px] leading-relaxed break-keep">
+          <p className="t7 mt-7 text-center text-[#777] break-keep">
             청첩장 · 대본 · 음악 · 케어 · 책임 진행까지,
             <br className="sm:hidden" /> 사회자 예약과 함께 모두 준비됩니다
           </p>
@@ -398,10 +392,10 @@ export default function EventSection() {
         {/* 3. 추가 혜택 표 */}
         <div ref={anim3.ref} className={`fade-up ${anim3.isVisible ? "visible" : ""} mt-12 sm:mt-16`}>
           <div className="text-center mb-5">
-            <h3 className="text-[#1a1a1a] text-[18px] sm:text-[22px] break-keep" style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}>
+            <h3 className="t3 text-[#1a1a1a] break-keep">
               추가 <span className="text-[#a8814f]">혜택</span>
             </h3>
-            <p className="mt-2 text-[#777] text-[12px] sm:text-[13px] break-keep">조건에 해당하면 중복 적용됩니다</p>
+            <p className="t7 mt-2 text-[#777] break-keep">조건에 해당하면 중복 적용됩니다</p>
           </div>
 
           <div className="mx-auto max-w-2xl rounded-xl overflow-hidden bg-white" style={{ border: "1px solid rgba(212,184,150,0.5)" }}>
@@ -411,31 +405,31 @@ export default function EventSection() {
                 className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4"
                 style={{ borderBottom: "1px solid #f0ece7" }}
               >
-                <span className="min-w-0 text-[#2a2a2a] text-[13.5px] sm:text-[15px] break-keep">
+                <span className="t6 min-w-0 text-[#2a2a2a] break-keep">
                   {r.label}
-                  {r.note && <span className="block text-[#999] text-[11px] sm:text-[12px] mt-0.5 leading-snug">{r.note}</span>}
+                  {r.note && <span className="t7 block text-[#999] mt-0.5">{r.note}</span>}
                 </span>
-                <span className="text-[#a8814f] text-[15px] sm:text-[17px] font-bold whitespace-nowrap flex-shrink-0" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                <span className="t3 text-[#a8814f] whitespace-nowrap flex-shrink-0">
                   -{r.value}
                 </span>
               </div>
             ))}
             <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4" style={{ borderBottom: "1px solid #f0ece7" }}>
-              <span className="text-[#2a2a2a] text-[13.5px] sm:text-[15px] break-keep">후기 작성 시 네이버 포인트 지급</span>
-              <span className="text-[#a8814f] text-[14px] sm:text-[16px] font-bold whitespace-nowrap flex-shrink-0 text-right leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                <span className="block text-[10.5px] sm:text-[11px] font-semibold text-[#a8814f]/80" style={{ fontFamily: "'Noto Sans KR', sans-serif" }}>적립금</span>2,000~15,000원
+              <span className="t6 text-[#2a2a2a] break-keep">후기 작성 시 네이버 포인트 지급</span>
+              <span className="n3 text-[#a8814f] whitespace-nowrap flex-shrink-0 text-right">
+                <span className="t8 block text-[#a8814f]/80">적립금</span>2,000~15,000원
               </span>
             </div>
             <div className="px-4 sm:px-6 py-4" style={{ background: "#181512" }}>
-              <p className="text-white/85 text-[12.5px] sm:text-[13.5px] break-keep leading-relaxed">
+              <p className="t7 text-white/85 break-keep">
                 모든 혜택은 중복 적용됩니다
               </p>
-              <p className="mt-1 text-white/45 text-[11px] sm:text-[12px] break-keep leading-relaxed">
+              <p className="t7 mt-1 text-white/65 break-keep">
                 SNS 혜택은 잔금에서 차감 · 글 링크는 카톡 또는 블로그 댓글로 전달 · 시그니처 등급은 VOV 제외
               </p>
             </div>
           </div>
-          <p className="mt-4 text-center text-[#999] text-[11px] sm:text-xs break-keep leading-relaxed">
+          <p className="t7 mt-4 text-center text-[#999] break-keep">
             지인을 소개해 주신 분께는 감사금 1만원을 드리며 잔금에서 차감됩니다
           </p>
         </div>

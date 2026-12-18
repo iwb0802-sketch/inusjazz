@@ -21,20 +21,20 @@ type Tab = "month" | "grandprix" | "archive";
 function RankChangeBadge({ change }: { change: number | null | undefined }) {
   if (change === null || change === undefined || change === 0) {
     return (
-      <span className="flex items-center gap-0.5 text-[10px] text-white/35">
+      <span className="t7 flex items-center gap-0.5 text-white/65">
         <Minus size={10} /> -
       </span>
     );
   }
   if (change > 0) {
     return (
-      <span className="flex items-center gap-0.5 text-[10px] text-[#5BB5A2] font-semibold">
+      <span className="t8 flex items-center gap-0.5 text-[#5BB5A2]">
         <TrendingUp size={10} /> {change}
       </span>
     );
   }
   return (
-    <span className="flex items-center gap-0.5 text-[10px] text-[#ff7a8a] font-semibold">
+    <span className="t8 flex items-center gap-0.5 text-[#ff7a8a]">
       <TrendingDown size={10} /> {Math.abs(change)}
     </span>
   );
@@ -82,7 +82,7 @@ export default function RankingModal({ monthHearts, monthLabel, rankChange, onCl
         className="w-full sm:max-w-md max-h-[85vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-[#141414] border border-white/10 p-5"
       >
         <div className="flex items-center justify-between mb-4">
-          <p className="text-sm font-semibold text-white/90">VOV 전체 순위</p>
+          <p className="t7 text-white/90">VOV 전체 순위</p>
           <button type="button" onClick={onClose} aria-label="닫기" className="text-white/50 hover:text-white/90">
             <X size={18} />
           </button>
@@ -98,8 +98,8 @@ export default function RankingModal({ monthHearts, monthLabel, rankChange, onCl
               key={t.key}
               type="button"
               onClick={() => setTab(t.key)}
-              className={`flex-1 text-[11px] font-medium py-2 rounded-full transition-colors ${
-                tab === t.key ? "bg-[#5BB5A2] text-black" : "text-white/55 hover:text-white/80"
+              className={`t8 flex-1 py-2 rounded-full transition-colors ${
+                tab === t.key ? "bg-[#5BB5A2] text-black" : "text-white/65 hover:text-white/80"
               }`}
             >
               {t.label}
@@ -114,8 +114,8 @@ export default function RankingModal({ monthHearts, monthLabel, rankChange, onCl
               return (
                 <div key={row.name} className="flex items-center gap-3 px-3 py-2 rounded-xl bg-white/[0.03]">
                   <span
-                    className={`w-6 h-6 flex items-center justify-center rounded-full text-[11px] font-bold shrink-0 ${
-                      i === 0 ? "bg-[#5BB5A2] text-black" : "bg-white/10 text-white/60"
+                    className={`t8 w-6 h-6 flex items-center justify-center rounded-full shrink-0 ${
+                      i === 0 ? "bg-[#5BB5A2] text-black" : "bg-white/10 text-white/65"
                     }`}
                   >
                     {i + 1}
@@ -125,24 +125,24 @@ export default function RankingModal({ monthHearts, monthLabel, rankChange, onCl
                       <img src={data.image} alt={row.name} className="w-full h-full object-cover object-top" />
                     </div>
                   )}
-                  <span className="flex-1 text-[13px] text-white/85 truncate">{row.name}</span>
+                  <span className="t7 flex-1 text-white/85 truncate">{row.name}</span>
                   <RankChangeBadge change={rankChange?.[row.name]} />
-                  <span className="text-[13px] font-medium text-white/70 tabular-nums shrink-0 w-14 text-right">
+                  <span className="t7 text-white/70 tabular-nums shrink-0 w-14 text-right">
                     {row.hearts.toLocaleString()}♥
                   </span>
                 </div>
               );
             })}
-            <p className="text-[10px] text-white/30 text-center pt-2">전일 대비(자정 기준) 순위 변동입니다.</p>
+            <p className="t7 text-white/65 text-center pt-2">전일 대비(자정 기준) 순위 변동입니다.</p>
           </div>
         )}
 
         {tab === "grandprix" && (
           <div className="space-y-1.5">
-            {loading && !grandprix && <p className="text-center text-white/40 text-xs py-8">불러오는 중...</p>}
+            {loading && !grandprix && <p className="t7 text-center text-white/65 py-8">불러오는 중...</p>}
             {grandprix && (
               <>
-                <p className="text-[10px] text-white/40 flex items-center gap-1 mb-2">
+                <p className="t7 text-white/65 flex items-center gap-1 mb-2">
                   <Trophy size={11} className="text-[#d4b896]" /> {grandprix.year}년 연간 누적 하트
                 </p>
                 {grandprix.ranking.map((row, i) => {
@@ -150,8 +150,8 @@ export default function RankingModal({ monthHearts, monthLabel, rankChange, onCl
                   return (
                     <div key={row.name} className="flex items-center gap-3 px-3 py-2 rounded-xl bg-white/[0.03]">
                       <span
-                        className={`w-6 h-6 flex items-center justify-center rounded-full text-[11px] font-bold shrink-0 ${
-                          i === 0 ? "bg-[#d4b896] text-black" : "bg-white/10 text-white/60"
+                        className={`t8 w-6 h-6 flex items-center justify-center rounded-full shrink-0 ${
+                          i === 0 ? "bg-[#d4b896] text-black" : "bg-white/10 text-white/65"
                         }`}
                       >
                         {i + 1}
@@ -161,8 +161,8 @@ export default function RankingModal({ monthHearts, monthLabel, rankChange, onCl
                           <img src={data.image} alt={row.name} className="w-full h-full object-cover object-top" />
                         </div>
                       )}
-                      <span className="flex-1 text-[13px] text-white/85 truncate">{row.name}</span>
-                      <span className="text-[13px] font-medium text-white/70 tabular-nums shrink-0">
+                      <span className="t7 flex-1 text-white/85 truncate">{row.name}</span>
+                      <span className="t7 text-white/70 tabular-nums shrink-0">
                         {row.hearts.toLocaleString()}♥
                       </span>
                     </div>
@@ -175,19 +175,19 @@ export default function RankingModal({ monthHearts, monthLabel, rankChange, onCl
 
         {tab === "archive" && (
           <div className="space-y-1.5">
-            {loading && !archive && <p className="text-center text-white/40 text-xs py-8">불러오는 중...</p>}
+            {loading && !archive && <p className="t7 text-center text-white/65 py-8">불러오는 중...</p>}
             {archive && archive.length === 0 && (
-              <p className="text-center text-white/40 text-xs py-8">아직 확정된 지난 달 챔피언이 없어요.</p>
+              <p className="t7 text-center text-white/65 py-8">아직 확정된 지난 달 챔피언이 없어요.</p>
             )}
             {archive?.map((row) => (
               <div key={row.monthStamp} className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/[0.03]">
                 <Crown size={14} className="text-[#d4b896] shrink-0" />
-                <span className="text-[11px] text-white/45 w-16 shrink-0">{row.monthLabel}</span>
-                <span className="flex-1 text-[13px] text-white/85 truncate">{row.name}</span>
-                <span className="text-[12px] text-white/55 tabular-nums shrink-0">{row.hearts.toLocaleString()}♥</span>
+                <span className="t7 text-white/65 w-16 shrink-0">{row.monthLabel}</span>
+                <span className="t7 flex-1 text-white/85 truncate">{row.name}</span>
+                <span className="t7 text-white/65 tabular-nums shrink-0">{row.hearts.toLocaleString()}♥</span>
               </div>
             ))}
-            <p className="text-[10px] text-white/30 text-center pt-2 flex items-center justify-center gap-1">
+            <p className="t7 text-white/65 text-center pt-2 flex items-center justify-center gap-1">
               <History size={10} /> 매월 확정된 VOTE ON VOICE 기록입니다.
             </p>
           </div>

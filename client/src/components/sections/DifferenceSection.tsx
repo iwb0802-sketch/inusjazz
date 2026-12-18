@@ -34,14 +34,12 @@ export default function DifferenceSection() {
         {/* Header */}
         <div ref={anim1.ref} className={`text-center mb-16 sm:mb-20 fade-up ${anim1.isVisible ? "visible" : ""}`}>
           <span
-            className="text-[#d4b896] text-xs sm:text-sm tracking-[0.3em] uppercase"
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="lbl text-[#d4b896] uppercase"
           >
             INUS MUSIC DIFFERENCE
           </span>
           <h2
-            className="mt-4 text-[#1a1a1a] text-2xl sm:text-3xl md:text-4xl"
-            style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+            className="t2 mt-4 text-[#1a1a1a]"
           >
             합리적인 선택, <span className="text-[#d4b896]">확실한 차이</span>
           </h2>
@@ -91,17 +89,16 @@ export default function DifferenceSection() {
                       <div className="flex items-center gap-3 mb-2">
                         {/* 번호 — 더 크고 강조 */}
                         <span
-                          className="text-[#d4b896] font-semibold leading-none"
-                          style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.35rem" }}
+                          className="t3 en text-[#d4b896]"
                         >
                           {item.num}
                         </span>
                         <div className="flex-1 h-px bg-[#e8e4df]" />
                       </div>
-                      <h3 className="text-[#1a1a1a] text-sm sm:text-base font-semibold leading-snug" style={{ fontFamily: "'Noto Serif KR', serif" }}>
+                      <h3 className="t3 en text-[#1a1a1a]">
                         {item.title}
                       </h3>
-                      <p className="text-[#666] text-xs sm:text-sm mt-1.5 leading-relaxed">
+                      <p className="t7 text-[#666] mt-1.5">
                         {item.desc}
                       </p>
                     </div>

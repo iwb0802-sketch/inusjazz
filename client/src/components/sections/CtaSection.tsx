@@ -24,20 +24,18 @@ export default function CtaSection() {
       <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center">
         <div ref={anim1.ref} className={`fade-up ${anim1.isVisible ? "visible" : ""}`}>
           <span
-            className="text-[#d4b896] text-xs sm:text-sm tracking-[0.3em] uppercase"
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="lbl text-[#d4b896] uppercase"
           >
             FIND YOUR WEDDING MC
           </span>
           <h2
-            className="mt-6 text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-snug break-keep"
-            style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+            className="t2 mt-6 text-white break-keep"
           >
             예식 날짜를 입력하면
             <br />
             <span className="text-[#5BB5A2]">가능한 사회자</span>가 바로 나옵니다
           </h2>
-          <p className="mt-5 text-white/60 text-sm sm:text-base leading-relaxed">
+          <p className="t6 mt-5 text-white/85">
             연락처 없이 날짜만으로 확인 · 계약금은 예식 전주까지 100% 환불
           </p>
 
@@ -56,7 +54,7 @@ export default function CtaSection() {
             />
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-[#5BB5A2] text-white text-base font-bold tracking-wide hover:bg-[#4da393] transition-colors rounded-sm whitespace-nowrap"
+              className="b1 inline-flex items-center justify-center gap-2 px-7 py-4 bg-[#5BB5A2] text-white hover:bg-[#4da393] transition-colors rounded-sm whitespace-nowrap"
               style={{ boxShadow: "0 12px 34px -10px rgba(91,181,162,0.75)" }}
             >
               <CalendarCheck size={18} />
@@ -69,7 +67,7 @@ export default function CtaSection() {
               href="https://pf.kakao.com/_wxovaM/chat"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-6 py-3 border border-white/30 text-white/85 text-sm tracking-wide hover:bg-white/10 transition-colors rounded-sm"
+              className="b1 inline-flex items-center gap-2.5 px-6 py-3 border border-white/30 text-white/85 hover:bg-white/10 transition-colors rounded-sm"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="#FEE500">
                 <path d="M12 3C6.477 3 2 6.463 2 10.691c0 2.735 1.805 5.136 4.517 6.491-.157.58-.57 2.105-.652 2.432-.1.397.146.392.307.285.126-.084 2.005-1.362 2.82-1.919.64.093 1.3.142 1.975.142h.033c5.523 0 10-3.463 10-7.691S17.523 3 12 3z"/>

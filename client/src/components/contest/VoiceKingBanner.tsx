@@ -86,31 +86,31 @@ export default function VoiceKingBanner({ monthHearts, monthLabel, lastMonthCham
               )}
             </div>
             <div className="flex-1">
-              <p className="text-[11px] font-semibold tracking-[0.15em] text-[#d4b896] uppercase" style={{ fontFamily: "'Noto Sans KR', sans-serif" }}>
+              <p className="t8 caps text-[#d4b896] uppercase">
                 {lastMonthChampion.monthLabel} 확정 VOTE ON VOICE
               </p>
               <p className="flex items-center gap-1.5 mt-1">
                 <Crown size={18} className="text-[#d4b896]" />
-                <span className="text-xl font-bold text-white tracking-wide" style={{ fontFamily: "'Noto Serif KR', serif" }}>
+                <span className="t3 en text-white">
                   {lastMonthChampion.name}
                 </span>
               </p>
-              <p className="text-[13px] font-medium text-[#d4b896] mt-1">
-                누적 <span className="font-bold">{lastMonthChampion.hearts.toLocaleString()}</span> 하트
+              <p className="t7 text-[#d4b896] mt-1">
+                누적 <span className="font-semibold">{lastMonthChampion.hearts.toLocaleString()}</span> 하트
               </p>
             </div>
             {lastChampion && (
               <button
                 type="button"
                 onClick={() => setShowProfile(true)}
-                className="flex items-center gap-1 text-[10px] text-[#d4b896]/80 border border-[#d4b896]/40 rounded-full px-2.5 py-1.5 hover:bg-[#d4b896]/10 hover:text-[#d4b896] transition-colors shrink-0"
+                className="t8 flex items-center gap-1 text-[#d4b896]/80 border border-[#d4b896]/40 rounded-full px-2.5 py-1.5 hover:bg-[#d4b896]/10 hover:text-[#d4b896] transition-colors shrink-0"
               >
                 <ExternalLink size={11} /> 프로필 보기
               </button>
             )}
           </>
         ) : (
-          <p className="text-sm text-white/50">지난달 VOTE ON VOICE 집계 중입니다.</p>
+          <p className="t7 text-white/65">지난달 VOTE ON VOICE 집계 중입니다.</p>
         )}
       </div>
       {showProfile && lastChampion && (
@@ -127,7 +127,7 @@ export default function VoiceKingBanner({ monthHearts, monthLabel, lastMonthCham
       {/* 이번달 실시간 */}
       <div className="rounded-2xl border border-[#5BB5A2]/25 bg-black/30 px-5 py-4">
         <div className="flex items-center justify-between mb-1.5 gap-2">
-          <p className="flex items-center gap-1.5 text-[10px] tracking-[0.15em] text-[#5BB5A2]/80 uppercase" style={{ fontFamily: "'Noto Sans KR', sans-serif" }}>
+          <p className="t8 caps flex items-center gap-1.5 text-[#5BB5A2]/80 uppercase">
             <TrendingUp size={12} />
             {monthLabel} 월간 실시간 순위
           </p>
@@ -137,17 +137,17 @@ export default function VoiceKingBanner({ monthHearts, monthLabel, lastMonthCham
               trackEvent("full_ranking_view");
               setShowRankingModal(true);
             }}
-            className="flex items-center gap-1 text-[10px] text-white/55 border border-white/15 rounded-full px-2.5 py-1 hover:text-white hover:border-white/35 transition-colors shrink-0"
+            className="t8 flex items-center gap-1 text-white/65 border border-white/15 rounded-full px-2.5 py-1 hover:text-white hover:border-white/35 transition-colors shrink-0"
           >
             <ListOrdered size={11} /> 전체 순위
           </button>
         </div>
-        <p className="flex items-center gap-1 text-[10px] text-white/35 mb-2.5">
+        <p className="t7 flex items-center gap-1 text-white/65 mb-2.5">
           <Clock size={10} />
           {updatedAt ? `${formatUpdatedAt(updatedAt)} 기준 업데이트` : "실시간 업데이트"} · {deadlineLabel()}
         </p>
         {ranking.length === 0 ? (
-          <p className="text-sm text-white/50">아직 하트가 없어요. 지금 투표에 참여해 보세요!</p>
+          <p className="t7 text-white/65">아직 하트가 없어요. 지금 투표에 참여해 보세요!</p>
         ) : (
           <div className="space-y-1.5">
             {ranking.map(([name, hearts], i) => {
@@ -158,22 +158,22 @@ export default function VoiceKingBanner({ monthHearts, monthLabel, lastMonthCham
               <motion.div
                 key={name}
                 layout
-                className="flex items-center justify-between text-sm gap-2"
+                className="t7 flex items-center justify-between gap-2"
               >
                 <span className="flex items-center gap-2 text-white/85 min-w-0">
                   <span
-                    className={`w-5 h-5 flex items-center justify-center rounded-full text-[10px] font-bold shrink-0 ${
-                      rank === 1 ? "bg-[#5BB5A2] text-black" : "bg-white/10 text-white/60"
+                    className={`t8 w-5 h-5 flex items-center justify-center rounded-full shrink-0 ${
+                      rank === 1 ? "bg-[#5BB5A2] text-black" : "bg-white/10 text-white/65"
                     }`}
                   >
                     {rank}
                   </span>
                   <span className="truncate">{name}</span>
                   {rank === 1 && (
-                    <span className="text-[10px] text-[#5BB5A2] shrink-0">{isTied ? "공동 1위" : "현재 1위"}</span>
+                    <span className="t7 text-[#5BB5A2] shrink-0">{isTied ? "공동 1위" : "현재 1위"}</span>
                   )}
                   {rank !== 1 && isTied && (
-                    <span className="text-[10px] text-white/55 shrink-0">공동 {rank}위</span>
+                    <span className="t7 text-white/65 shrink-0">공동 {rank}위</span>
                   )}
                   <RankArrow change={rankChange?.[name]} />
                 </span>

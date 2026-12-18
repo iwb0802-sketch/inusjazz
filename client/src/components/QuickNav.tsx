@@ -102,18 +102,17 @@ export default function QuickNav() {
         className={`flex flex-col overflow-hidden transition-all duration-500 ease-in-out ${
           open ? "w-28 opacity-100" : "w-0 opacity-0"
         }`}
-        style={{ fontFamily: "'Noto Sans KR', sans-serif" }}
+        style={{ fontFamily: "var(--font-sans)" }}
       >
         <div className="bg-[#0d0d0d]/95 backdrop-blur-md border border-[#d4b896]/20 border-r-0 shadow-2xl shadow-black/50 py-2">
           {menuItems.map((item) => (
             <button
               key={item.id}
               onClick={() => scrollTo(item.id)}
-              className={`w-full text-left px-4 py-2.5 text-xs tracking-wide transition-all duration-200 whitespace-nowrap
-                ${
+              className={`t8 w-full text-left px-4 py-2.5 transition-all duration-200 whitespace-nowrap ${
                   activeId === item.id
                     ? "text-[#5BB5A2] bg-[#5BB5A2]/10 border-l-2 border-[#5BB5A2]"
-                    : "text-white/45 hover:text-[#d4b896] hover:bg-[#d4b896]/8"
+                    : "text-white/65 hover:text-[#d4b896] hover:bg-[#d4b896]/8"
                 }`}
             >
               {item.label}
@@ -139,13 +138,9 @@ export default function QuickNav() {
           <>
             <ChevronLeft className="w-3 h-3 text-[#d4b896]/70 group-hover:text-[#d4b896] transition-colors" strokeWidth={1.5} />
             <span
-              className="text-[#d4b896]/60 group-hover:text-[#d4b896]/90 transition-colors"
+              className="t7 text-[#d4b896]/60 group-hover:text-[#d4b896]/90 transition-colors"
               style={{
-                fontSize: "9px",
-                letterSpacing: "0.15em",
-                writingMode: "vertical-rl",
-                textOrientation: "mixed",
-                fontFamily: "'Noto Sans KR', sans-serif",
+                writingMode: "vertical-rl", textOrientation: "mixed",
               }}
             >
               메뉴

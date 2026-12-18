@@ -66,9 +66,9 @@ export default function InusCardPopup() {
         <button
           type="button"
           onClick={() => setExpanded(!expanded)}
-          className="flex items-center gap-2 pl-3.5 pr-2.5 py-2 rounded-full border border-[#d9b86c]/50 bg-[#0d0a07]/90 text-xs font-semibold text-[#f0e6c8] backdrop-blur transition hover:border-[#d9b86c]/80 hover:bg-[#0d0a07]"
+          className="t8 flex items-center gap-2 pl-3.5 pr-2.5 py-2 rounded-full border border-[#d9b86c]/50 bg-[#0d0a07]/90 text-[#f0e6c8] backdrop-blur transition hover:border-[#d9b86c]/80 hover:bg-[#0d0a07]"
         >
-          <span className="text-[#9ed4c0] text-[10px] tracking-[0.18em] uppercase font-bold">NEW</span>
+          <span className="lbl text-[#9ed4c0] uppercase">NEW</span>
           <span>모바일 청첩장</span>
           {expanded
             ? <ChevronUp size={12} className="text-[#d9b86c]/70" />
@@ -96,11 +96,11 @@ export default function InusCardPopup() {
         >
           {/* 헤더 */}
           <div className="px-5 pt-5 pb-4 border-b border-[#d9b86c]/12">
-            <p className="text-[10px] tracking-[0.22em] uppercase text-[#9ed4c0] font-bold mb-1.5">Mobile Invitation</p>
-            <h3 className="font-serif-kr text-lg font-semibold text-[#fff4d8] leading-snug">
+            <p className="lbl lbl-mb uppercase text-[#9ed4c0] mb-1.5">Mobile Invitation</p>
+            <h3 className="t3 text-[#fff4d8]">
               이너스뮤직 모바일 청첩장
             </h3>
-            <p className="mt-1.5 text-sm leading-6 text-[#d7ccb4]/75">
+            <p className="t7 mt-1.5 text-[#d7ccb4]/75">
               예약 고객님께 제작을 지원해 드립니다.
             </p>
           </div>
@@ -114,7 +114,7 @@ export default function InusCardPopup() {
             ].map((item) => (
               <div key={item} className="flex items-start gap-2.5">
                 <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9ed4c0]" />
-                <p className="text-sm text-[#e8dcc1]/85 leading-6">{item}</p>
+                <p className="t7 text-[#e8dcc1]/85">{item}</p>
               </div>
             ))}
           </div>
@@ -134,14 +134,14 @@ export default function InusCardPopup() {
               href={INUSCARD_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="block w-full py-3 text-center rounded-lg border border-[#9ed4c0] bg-[#9ed4c0] text-[#0d2a24] text-sm font-bold transition hover:bg-[#b2ddd2] hover:border-[#b2ddd2]"
+              className="b1 block w-full py-3 text-center rounded-lg border border-[#9ed4c0] bg-[#9ed4c0] text-[#0d2a24] transition hover:bg-[#b2ddd2] hover:border-[#b2ddd2]"
             >
               모바일 청첩장 보러가기
             </a>
           </div>
 
           {/* 하단 */}
-          <div className="flex justify-between px-5 pb-4 text-[11px] text-[#d7ccb4]/45">
+          <div className="t7 flex justify-between px-5 pb-4 text-[#d7ccb4]/45">
             <button type="button" onClick={handleCloseTodayOff} className="relative after:content-[''] after:absolute after:-inset-y-2.5 after:-inset-x-1 hover:text-[#d7ccb4]/70 transition-colors">
               오늘 하루 보지 않기
             </button>

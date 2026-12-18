@@ -52,15 +52,15 @@ export default function DateField({
       <Calendar size={20} style={{ color: iconColor, flexShrink: 0 }} aria-hidden />
       <div className="min-w-0 text-center leading-tight" aria-hidden>
         {label ? (
-          <span className="block font-semibold truncate" style={{ color: textColor, fontSize: 16 }}>
+          <span className="t4 block truncate" style={{ color: textColor }}>
             {label}
           </span>
         ) : (
           <>
-            <span className="block font-semibold" style={{ color: textColor, fontSize: 16 }}>
+            <span className="t4 block" style={{ color: textColor }}>
               예식 날짜 선택
             </span>
-            <span className="block mt-0.5" style={{ color: placeholderColor, fontSize: 12, opacity: 0.85 }}>
+            <span className="t7 block mt-0.5" style={{ color: placeholderColor, opacity: 0.85 }}>
               년 / 월 / 일 · 눌러서 선택
             </span>
           </>
@@ -86,8 +86,8 @@ export default function DateField({
           }
         }}
         aria-label={ariaLabel}
-        className="absolute inset-0 w-full h-full opacity-0"
-        style={{ cursor: "pointer", fontSize: 16 }}
+        className="t6 absolute inset-0 w-full h-full opacity-0"
+        style={{ cursor: "pointer" }}
       />
     </div>
   );

@@ -134,7 +134,7 @@ function IframeModal({ url, onClose }: { url: string; onClose: () => void }) {
         className="flex items-center justify-between px-4 py-3 flex-shrink-0"
         style={{ borderBottom: "1px solid rgba(214,177,107,0.2)", background: "rgba(11,11,11,0.98)" }}
       >
-        <span className="text-sm tracking-widest" style={{ fontFamily: "'Cormorant Garamond', serif", color: "#d6b16b" }}>
+        <span className="t7" style={{ color: "#d6b16b" }}>
           INUS MUSIC PROFILE
         </span>
         <button
@@ -159,7 +159,7 @@ function IframeModal({ url, onClose }: { url: string; onClose: () => void }) {
                 margin: "0 auto 16px",
               }}
             />
-            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 13, letterSpacing: "0.3em", color: "rgba(214,177,107,0.6)" }}>LOADING</p>
+            <p className="t7" style={{ color: "rgba(214,177,107,0.6)" }}>LOADING</p>
           </div>
         </div>
       )}
@@ -223,12 +223,11 @@ export default function HiddenGemsSection() {
               style={{ background: "rgba(91,181,162,0.10)", border: "1px solid rgba(91,181,162,0.35)" }}
             >
               <Sparkles size={13} className="text-[#5BB5A2]" />
-              <span className="text-[#5BB5A2] text-xs font-semibold tracking-[0.15em] uppercase">Specialist Lineup</span>
+              <span className="lbl text-[#5BB5A2] uppercase">Specialist Lineup</span>
             </div>
 
             <h3
-              className="text-white text-[17px] min-[375px]:text-[19px] leading-snug sm:text-2xl mb-3 break-keep max-w-[19rem] sm:max-w-none mx-auto"
-              style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+              className="t3 text-white min-[375px]:text-[19px] mb-3 break-keep max-w-[19rem] sm:max-w-none mx-auto"
             >
               <span className="whitespace-nowrap">
                 같은 <span className="text-[#d4b896]">검증</span>,
@@ -242,7 +241,7 @@ export default function HiddenGemsSection() {
               </span>
             </h3>
 
-            <p className="text-white/50 text-xs sm:text-sm leading-relaxed break-keep max-w-[19rem] sm:max-w-xl mx-auto">
+            <p className="t7 text-white/65 break-keep max-w-[19rem] sm:max-w-xl mx-auto">
               <span className="whitespace-nowrap">검증 기준은 위 TOP 사회자와 똑같습니다.</span>
               <br className="sm:hidden" />{" "}
               <span className="whitespace-nowrap">
@@ -285,7 +284,7 @@ export default function HiddenGemsSection() {
                     style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 38%, rgba(13,13,13,0.85) 100%)" }}
                   />
                   <span
-                    className="absolute top-2 left-2 text-[8px] sm:text-[9px] font-bold tracking-[0.12em] px-2 py-[3px] rounded-full backdrop-blur-sm"
+                    className="t8 absolute top-2 left-2 px-2 py-[3px] rounded-full backdrop-blur-sm"
                     style={tierStyle(mc.tier)}
                   >
                     {mc.tier}
@@ -296,29 +295,25 @@ export default function HiddenGemsSection() {
                 <div className="flex-1 min-w-0 flex flex-col p-3 sm:p-4 pl-3.5 sm:pl-4">
                   {/* 이력 배지 */}
                   <span
-                    className="self-start text-[9px] sm:text-[10px] font-semibold px-2 py-[3px] rounded-md mb-1.5 break-keep"
+                    className="t8 self-start px-2 py-[3px] rounded-md mb-1.5 break-keep"
                     style={{ background: "rgba(91,181,162,0.12)", color: "#7fd3c1", border: "1px solid rgba(91,181,162,0.28)" }}
                   >
                     {mc.badge}
                   </span>
 
-                  <p className="text-white text-[15px] sm:text-base font-bold leading-tight" style={{ fontFamily: "'Noto Serif KR', serif" }}>
+                  <p className="t3 text-white">
                     {mc.name} 사회자
                   </p>
-                  <p className="text-[#d4b896]/85 text-[10px] sm:text-[11px] font-medium mt-1 mb-2 break-keep">{mc.career}</p>
+                  <p className="t8 text-[#d4b896]/85 mt-1 mb-2 break-keep">{mc.career}</p>
 
                   {/* 스타일 태그 */}
                   <div className="flex flex-wrap gap-1 mb-2">
                     {mc.styles.map((style) => (
                       <span
                         key={style}
-                        className="inline-flex items-center px-1.5 py-[2px] rounded-[3px]"
+                        className="t8 inline-flex items-center px-1.5 py-[2px] rounded-[3px]"
                         style={{
-                          fontSize: "9px",
-                          letterSpacing: "0.02em",
-                          background: "rgba(212,184,150,0.10)",
-                          border: "1px solid rgba(212,184,150,0.35)",
-                          color: "#d4b896",
+                          background: "rgba(212,184,150,0.10)", border: "1px solid rgba(212,184,150,0.35)", color: "#d4b896",
                         }}
                       >
                         {style}
@@ -326,12 +321,12 @@ export default function HiddenGemsSection() {
                     ))}
                   </div>
 
-                  <p className="text-white/55 text-[11px] sm:text-[12px] leading-relaxed break-keep">{mc.highlight}</p>
+                  <p className="t7 text-white/65 break-keep">{mc.highlight}</p>
 
                   {/* 이런 예식에 잘 맞아요 */}
                   <div className="flex items-start gap-1.5 mt-2 mb-2.5">
-                    <span className="text-[9px] sm:text-[10px] text-white/35 flex-shrink-0 mt-[1px]">이런 예식에</span>
-                    <span className="text-[10px] sm:text-[11px] text-white/80 font-medium break-keep leading-snug">{mc.fit}</span>
+                    <span className="t7 text-white/65 flex-shrink-0 mt-[1px]">이런 예식에</span>
+                    <span className="t8 text-white/80 break-keep">{mc.fit}</span>
                   </div>
 
                   {/* 액션 */}
@@ -340,7 +335,7 @@ export default function HiddenGemsSection() {
                       type="button"
                       onClick={() => togglePlay(mc.name, mc.audioFile)}
                       aria-label={`${mc.name} 사회자 목소리 미리듣기`}
-                      className="flex items-center justify-center gap-1 flex-1 basis-0 min-w-0 rounded-md py-[9px] sm:py-[10px] text-[11px] sm:text-[12px] font-semibold transition-all duration-300"
+                      className="t8 flex items-center justify-center gap-1 flex-1 basis-0 min-w-0 rounded-md py-[9px] sm:py-[10px] transition-all duration-300"
                       style={
                         playing === mc.name
                           ? { background: "#5BB5A2", color: "#0d0d0d", border: "1px solid #5BB5A2" }
@@ -360,7 +355,7 @@ export default function HiddenGemsSection() {
                         setPlaying(null);
                         if (GEM_PROFILE_MAP[mc.name]) setIframeUrl(GEM_PROFILE_MAP[mc.name]);
                       }}
-                      className="mc-gem-profile flex items-center justify-center gap-0.5 flex-1 basis-0 min-w-0 rounded-md py-[9px] sm:py-[10px] text-[11px] sm:text-[12px] font-bold transition-all duration-300"
+                      className="t8 mc-gem-profile flex items-center justify-center gap-0.5 flex-1 basis-0 min-w-0 rounded-md py-[9px] sm:py-[10px] transition-all duration-300"
                       style={{
                         background: "rgba(212,184,150,0.10)",
                         color: "#e5cba3",
@@ -392,8 +387,8 @@ export default function HiddenGemsSection() {
                 type="button"
                 onClick={() => setShowAll((v) => !v)}
                 aria-expanded={showAll}
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 text-[13px] sm:text-sm transition-colors duration-300 hover:bg-[#d4b896]/10"
-                style={{ border: "1px solid rgba(212,184,150,0.45)", color: "#d4b896", letterSpacing: "0.04em" }}
+                className="b1 inline-flex items-center justify-center gap-2 min-h-[48px] px-7 transition-colors duration-300 hover:bg-[#d4b896]/10"
+                style={{ border: "1px solid rgba(212,184,150,0.45)", color: "#d4b896" }}
               >
                 {showAll ? "숨은 강자 접기" : `나머지 ${HIDDEN_GEMS.length - GEM_COLLAPSED}인 전원 보기`}
                 <ChevronRight size={13} className={`transition-transform duration-300 ${showAll ? "-rotate-90" : "rotate-90"}`} />

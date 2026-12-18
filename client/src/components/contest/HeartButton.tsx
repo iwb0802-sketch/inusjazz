@@ -63,7 +63,7 @@ export default function HeartButton({ count, onHeart, size = "sm", active, locke
           className={locked || active ? "fill-[#5BB5A2] text-[#5BB5A2]" : "fill-[#ff5c7a] text-[#ff5c7a]"}
         />
       </motion.span>
-      <span className="text-xs font-medium tabular-nums" style={{ fontFamily: "'Noto Sans KR', sans-serif" }}>
+      <span className="t8 tabular-nums">
         {hideCount ? "♥" : count.toLocaleString()}
       </span>
 

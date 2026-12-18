@@ -33,8 +33,8 @@ export default function ProfileModal({ url, onClose }: ProfileModalProps) {
         onClick={(e) => e.stopPropagation()}
       >
         <span
-          className="text-sm tracking-widest"
-          style={{ fontFamily: "'Cormorant Garamond', serif", color: "#d6b16b" }}
+          className="t7"
+          style={{ color: "#d6b16b" }}
         >
           INUS MUSIC PROFILE
         </span>
@@ -63,7 +63,7 @@ export default function ProfileModal({ url, onClose }: ProfileModalProps) {
                   margin: "0 auto 16px",
                 }}
               />
-              <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 13, letterSpacing: "0.3em", color: "rgba(214,177,107,0.6)" }}>
+              <p className="t7" style={{ color: "rgba(214,177,107,0.6)" }}>
                 LOADING
               </p>
             </div>

@@ -465,11 +465,11 @@ export default function Contest() {
   return (
     <div
       className="min-h-screen w-full bg-[#0d0d0d] text-white pb-24"
-      style={{ fontFamily: "'Noto Sans KR', sans-serif" }}
+      style={{ fontFamily: "var(--font-sans)" }}
     >
       <a
         href="/"
-        className="fixed top-4 left-4 z-40 flex items-center gap-1.5 text-xs font-semibold text-white/90 hover:text-white transition-colors bg-black/60 px-3 py-2 rounded-full backdrop-blur-sm border border-white/15"
+        className="t8 fixed top-4 left-4 z-40 flex items-center gap-1.5 text-white/90 hover:text-white transition-colors bg-black/60 px-3 py-2 rounded-full backdrop-blur-sm border border-white/15"
       >
         <ArrowLeft size={13} /> 메인으로
       </a>
@@ -536,7 +536,7 @@ export default function Contest() {
                 className="mb-6 flex items-center justify-center gap-2"
               >
                 <span className="h-px w-8 bg-[#d4b896]/40" />
-                <p className="text-[10px] tracking-[0.3em] text-[#d4b896] uppercase">Wedding MC Contest</p>
+                <p className="lbl text-[#d4b896] uppercase">Wedding MC Contest</p>
                 <span className="h-px w-8 bg-[#d4b896]/40" />
               </motion.div>
 
@@ -557,20 +557,18 @@ export default function Contest() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.28, duration: 0.5 }}
-                className="text-5xl sm:text-6xl mb-1 leading-tight tracking-wide"
-                style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 600 }}
+                className="t1 en mb-1"
               >
                 <span style={{ color: MINT }}>V</span>OTE <span style={{ color: MINT }}>O</span>N
                 <br />
                 <span style={{ color: MINT }}>V</span>OICE
               </motion.h1>
               <p
-                className="text-[11px] tracking-[0.4em] text-white/40 uppercase mb-3"
-                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                className="lbl text-white/65 uppercase mb-3"
               >
                 Contest
               </p>
-              <p className="text-[12px] text-white/75 tracking-wide mb-5 break-keep">
+              <p className="t7 text-white/75 mb-5 break-keep">
                 VOV는 이너스뮤직 사회자들의 목소리를 직접 듣고 선택하는 콘테스트예요.
               </p>
 
@@ -578,7 +576,7 @@ export default function Contest() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.36, duration: 0.5 }}
-                className="text-sm text-white/80 leading-relaxed max-w-sm mx-auto mb-9 break-keep"
+                className="t6 text-white/85 max-w-sm mx-auto mb-9 break-keep"
               >
                 신랑신부님이 직접 듣고 선택하는
                 <br />
@@ -599,15 +597,15 @@ export default function Contest() {
                 transition={{ delay: 0.4, duration: 0.5 }}
                 className="flex items-center justify-center gap-3 sm:gap-5 mb-9 text-white/45"
               >
-                <span className="text-[11px] tracking-wide whitespace-nowrap">
+                <span className="t7 whitespace-nowrap">
                   Since <span className="text-[#d4b896] font-medium">2015</span>
                 </span>
                 <span className="w-px h-3 bg-white/15" />
-                <span className="text-[11px] tracking-wide whitespace-nowrap">
+                <span className="t7 whitespace-nowrap">
                   누적 <span className="text-[#d4b896] font-medium">4만쌍+</span> 진행
                 </span>
                 <span className="w-px h-3 bg-white/15" />
-                <span className="text-[11px] tracking-wide whitespace-nowrap">
+                <span className="t7 whitespace-nowrap">
                   후기 <span className="text-[#d4b896] font-medium">{PROOF_TOTAL_DISPLAY_KO}</span>
                 </span>
               </motion.div>
@@ -628,8 +626,8 @@ export default function Contest() {
                     className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-4 flex flex-col items-center text-center gap-1.5"
                   >
                     <item.icon size={16} className="text-[#d4b896]" />
-                    <span className="text-[11px] font-medium text-white/85">{item.label}</span>
-                    <span className="text-[11px] text-white/70 leading-snug">{item.desc}</span>
+                    <span className="t8 text-white/85">{item.label}</span>
+                    <span className="t7 text-white/70">{item.desc}</span>
                   </div>
                 ))}
               </motion.div>
@@ -642,7 +640,7 @@ export default function Contest() {
                   transition={{ delay: 0.46, duration: 0.5 }}
                   className="mb-9 rounded-2xl border border-[#5BB5A2]/25 bg-black/30 px-4 py-4 text-left"
                 >
-                  <p className="flex items-center gap-1.5 text-[10px] tracking-[0.15em] text-[#5BB5A2]/80 uppercase mb-2.5">
+                  <p className="t8 caps flex items-center gap-1.5 text-[#5BB5A2]/80 uppercase mb-2.5">
                     <TrendingUp size={12} />
                     {monthLabel} 실시간 TOP {Math.min(5, Object.keys(monthHearts).length)}
                   </p>
@@ -651,11 +649,11 @@ export default function Contest() {
                       .sort((a, b) => b[1] - a[1])
                       .slice(0, 5)
                       .map(([name, hearts], i) => (
-                        <div key={name} className="flex items-center justify-between text-[13px] gap-2">
+                        <div key={name} className="t7 flex items-center justify-between gap-2">
                           <span className="flex items-center gap-2 text-white/85 min-w-0">
                             <span
-                              className={`w-5 h-5 flex items-center justify-center rounded-full text-[10px] font-bold shrink-0 ${
-                                i === 0 ? "bg-[#5BB5A2] text-black" : "bg-white/10 text-white/60"
+                              className={`t8 w-5 h-5 flex items-center justify-center rounded-full shrink-0 ${
+                                i === 0 ? "bg-[#5BB5A2] text-black" : "bg-white/10 text-white/65"
                               }`}
                             >
                               {i + 1}
@@ -666,7 +664,7 @@ export default function Contest() {
                         </div>
                       ))}
                   </div>
-                  <p className="text-[10px] text-white/30 mt-2.5">투표에 참여하면 순위에 바로 반영돼요.</p>
+                  <p className="t7 text-white/65 mt-2.5">투표에 참여하면 순위에 바로 반영돼요.</p>
                 </motion.div>
               )}
 
@@ -674,7 +672,7 @@ export default function Contest() {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.48, duration: 0.5 }}
-                className="text-white/70 text-[13px] font-medium tracking-wide mb-4 break-keep"
+                className="t7 text-white/70 mb-4 break-keep"
               >
                 목소리만 듣고 내 사회자 선택하기
               </motion.p>
@@ -687,7 +685,7 @@ export default function Contest() {
               >
                 <button
                   onClick={() => beginTournament(true)}
-                  className="w-full sm:w-auto sm:px-12 py-4 rounded-full text-black text-sm font-bold tracking-wide transition-transform hover:scale-[1.03] active:scale-[0.98]"
+                  className="b1 w-full sm:w-auto sm:px-12 py-4 rounded-full text-black transition-transform hover:scale-[1.03] active:scale-[0.98]"
                   style={{
                     background: `linear-gradient(135deg, ${MINT}, #7cc9b8)`,
                     boxShadow: `0 8px 30px rgba(91,181,162,0.35)`,
@@ -695,12 +693,12 @@ export default function Contest() {
                 >
                   블라인드 모드로 시작하기
                 </button>
-                <p className="text-[10px] text-white/35 tracking-wide break-keep">
+                <p className="t7 text-white/65 break-keep">
                   이름과 사진 없이 목소리만 듣고 선택해요
                 </p>
                 <button
                   onClick={() => beginTournament(false)}
-                  className="w-full sm:w-auto sm:px-10 py-3 rounded-full text-white/70 text-[13px] font-medium tracking-wide border border-white/20 bg-white/[0.03] transition-transform hover:scale-[1.02] hover:border-white/40 active:scale-[0.98] mt-1"
+                  className="t8 w-full sm:w-auto sm:px-10 py-3 rounded-full text-white/70 border border-white/20 bg-white/[0.03] transition-transform hover:scale-[1.02] hover:border-white/40 active:scale-[0.98] mt-1"
                 >
                   사진과 정보를 보고 선택하기
                 </button>
@@ -715,13 +713,13 @@ export default function Contest() {
                 <button
                   type="button"
                   onClick={() => setShowVoteInfo((v) => !v)}
-                  className="text-[11px] text-white/40 hover:text-white/65 tracking-wide underline underline-offset-4 decoration-white/20 transition-colors"
+                  className="t8 text-white/65 hover:text-white/65 underline underline-offset-4 decoration-white/20 transition-colors"
                 >
                   {showVoteInfo ? "투표 안내 접기 ▲" : "투표 안내 보기 ▼"}
                 </button>
                 {showVoteInfo && (
                   <div className="mt-3 mx-auto max-w-sm rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-left">
-                    <ul className="space-y-1.5 text-[12px] text-white/65 leading-relaxed">
+                    <ul className="t7 space-y-1.5 text-white/65">
                       <li>· 대결에서 사회자를 선택하면 기본 하트 1개가 적립됩니다.</li>
                       <li>· 카드의 하트 버튼을 누르면 사회자별 추가 하트 1개를 보낼 수 있습니다.</li>
                       <li>· 하루 1회 플레이만 전체 집계에 반영됩니다.</li>
@@ -748,38 +746,38 @@ export default function Contest() {
                   }}
                 >
                   <span
-                    className="inline-block text-[10px] tracking-[0.18em] px-2.5 py-1 rounded-full mb-2.5"
+                    className="t8 inline-block px-2.5 py-1 rounded-full mb-2.5"
                     style={{ color: GOLD, border: `1px solid ${GOLD}44`, background: `${GOLD}14` }}
                   >
                     이달의 혜택
                   </span>
                   {isLastMonthChampionSignature ? (
                     <>
-                      <p className="text-[13px] leading-[1.75] text-white/85 break-keep">
+                      <p className="t7 text-white/85 break-keep">
                         <span className="inline-block">지난달 </span>
                         <span className="inline-block font-semibold" style={{ color: MINT }}>VOTE&nbsp;ON&nbsp;VOICE</span>
                         <span className="inline-block">&nbsp;사회자는</span>{" "}
                         <span className="inline-block font-semibold" style={{ color: GOLD }}>SIGNATURE</span>
                         <span className="inline-block">&nbsp;등급이라</span>
                       </p>
-                      <p className="mt-1 text-[14px] font-bold tracking-wide break-keep text-white/95">
+                      <p className="t7 mt-1 break-keep text-white/95">
                         VOV 지정예약 할인 대상에서 제외됩니다
                       </p>
-                      <p className="mt-1.5 text-[11px] text-white/40 break-keep">SIGNATURE 등급 사회자는 이미 최상위 등급으로 별도 지정예약 할인이 적용되지 않아요</p>
+                      <p className="t7 mt-1.5 text-white/65 break-keep">SIGNATURE 등급 사회자는 이미 최상위 등급으로 별도 지정예약 할인이 적용되지 않아요</p>
                     </>
                   ) : (
                     <>
-                      <p className="text-[13px] leading-[1.75] text-white/85 break-keep">
+                      <p className="t7 text-white/85 break-keep">
                         <span className="inline-block">지난달 </span>
                         <span className="inline-block font-semibold" style={{ color: MINT }}>VOTE&nbsp;ON&nbsp;VOICE</span>
                         <span className="inline-block">&nbsp;사회자를</span>{" "}
                         <span className="inline-block">이번 달 지정 예약하시면</span>
                       </p>
-                      <p className="mt-1 text-[15px] font-bold tracking-wide break-keep" style={{ color: GOLD }}>
+                      <p className="t4 mt-1 break-keep" style={{ color: GOLD }}>
                         1만 원 할인
-                        <span className="text-white/88 font-medium text-[13px]"> 혜택 제공</span>
+                        <span className="t7 text-white/88"> 혜택 제공</span>
                       </p>
-                      <p className="mt-1.5 text-[11px] text-white/40 break-keep">다른 이벤트와 중복 적용 가능 (SIGNATURE 등급 사회자는 제외)</p>
+                      <p className="t7 mt-1.5 text-white/65 break-keep">다른 이벤트와 중복 적용 가능 (SIGNATURE 등급 사회자는 제외)</p>
                     </>
                   )}
                 </div>
@@ -793,14 +791,13 @@ export default function Contest() {
       <div className="max-w-3xl mx-auto px-4 pt-20 relative">
         {/* 헤더 */}
         <div className="text-center mb-8">
-          <p className="text-[10px] tracking-[0.25em] text-[#d4b896] uppercase mb-3">INUSMUSIC VOTE ON VOICE</p>
+          <p className="lbl lbl-mb text-[#d4b896] uppercase mb-3">INUSMUSIC VOTE ON VOICE</p>
           <h1
-            className="text-3xl sm:text-5xl mb-3 leading-tight tracking-wide"
-            style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 600 }}
+            className="t1 mb-3"
           >
             <span style={{ color: MINT }}>V</span>OTE <span style={{ color: MINT }}>O</span>N <span style={{ color: MINT }}>V</span>OICE
           </h1>
-          <p className="text-sm text-white/80 leading-[1.8] max-w-md mx-auto break-keep">
+          <p className="t7 text-white/80 max-w-md mx-auto break-keep">
             <span className="inline-block">신랑신부님이 직접 듣고 선택하는</span>{" "}
             <span className="inline-block">이너스뮤직 사회자 목소리 콘테스트</span>
           </p>
@@ -815,38 +812,38 @@ export default function Contest() {
               }}
             >
               <span
-                className="inline-block text-[10px] tracking-[0.18em] px-2.5 py-1 rounded-full mb-2.5"
+                className="t8 inline-block px-2.5 py-1 rounded-full mb-2.5"
                 style={{ color: GOLD, border: `1px solid ${GOLD}44`, background: `${GOLD}14` }}
               >
                 이달의 혜택
               </span>
               {isLastMonthChampionSignature ? (
                 <>
-                  <p className="text-[13px] leading-[1.75] text-white/85 break-keep">
+                  <p className="t7 text-white/85 break-keep">
                     <span className="inline-block">지난달 </span>
                     <span className="inline-block font-semibold" style={{ color: MINT }}>VOTE&nbsp;ON&nbsp;VOICE</span>
                     <span className="inline-block">&nbsp;사회자는</span>{" "}
                     <span className="inline-block font-semibold" style={{ color: GOLD }}>SIGNATURE</span>
                     <span className="inline-block">&nbsp;등급이라</span>
                   </p>
-                  <p className="mt-1 text-[14px] font-bold tracking-wide break-keep text-white/95">
+                  <p className="t7 mt-1 break-keep text-white/95">
                     VOV 지정예약 할인 대상에서 제외됩니다
                   </p>
-                  <p className="mt-1.5 text-[11px] text-white/40 break-keep">SIGNATURE 등급 사회자는 이미 최상위 등급으로 별도 지정예약 할인이 적용되지 않아요</p>
+                  <p className="t7 mt-1.5 text-white/65 break-keep">SIGNATURE 등급 사회자는 이미 최상위 등급으로 별도 지정예약 할인이 적용되지 않아요</p>
                 </>
               ) : (
                 <>
-                  <p className="text-[13px] leading-[1.75] text-white/85 break-keep">
+                  <p className="t7 text-white/85 break-keep">
                     <span className="inline-block">지난달 </span>
                     <span className="inline-block font-semibold" style={{ color: MINT }}>VOTE&nbsp;ON&nbsp;VOICE</span>
                     <span className="inline-block">&nbsp;사회자를</span>{" "}
                     <span className="inline-block">이번 달 지정 예약하시면</span>
                   </p>
-                  <p className="mt-1 text-[15px] font-bold tracking-wide break-keep" style={{ color: GOLD }}>
+                  <p className="t4 mt-1 break-keep" style={{ color: GOLD }}>
                     1만 원 할인
-                    <span className="text-white/88 font-medium text-[13px]"> 혜택 제공</span>
+                    <span className="t7 text-white/88"> 혜택 제공</span>
                   </p>
-                  <p className="mt-1.5 text-[11px] text-white/40 break-keep">다른 이벤트와 중복 적용 가능 (SIGNATURE 등급 사회자는 제외)</p>
+                  <p className="t7 mt-1.5 text-white/65 break-keep">다른 이벤트와 중복 적용 가능 (SIGNATURE 등급 사회자는 제외)</p>
                 </>
               )}
             </div>
@@ -877,7 +874,7 @@ export default function Contest() {
           {isBlind && phase === "match" && (
             <div className="w-full max-w-3xl mx-auto rounded-2xl border border-white/10 bg-black/20 px-5 py-3.5 flex items-center justify-center gap-2 text-center">
               <Crown size={14} className="text-[#d4b896]/70 shrink-0" />
-              <p className="text-[12px] text-white/45 tracking-wide break-keep">
+              <p className="t7 text-white/65 break-keep">
                 이번 회차 실시간 순위는 결과 발표 후 공개돼요
               </p>
             </div>
@@ -894,14 +891,14 @@ export default function Contest() {
         <AnimatePresence initial={false}>
           {phase === "match" && contestantA && contestantB && roundSetup && (
             <motion.div key={`match-${roundIndex}-${matchIdx}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, position: "absolute" }} style={{ width: "100%" }}>
-              <div className="flex items-center justify-between mb-4 text-xs text-white/45">
-                <span className="tracking-wide">{label}</span>
+              <div className="t7 flex items-center justify-between mb-4 text-white/65">
+                <span className="">{label}</span>
                 <span>
                   대결 {matchIdx + 1} / {totalMatchesThisRound}
                 </span>
               </div>
               {isPracticeRound && (
-                <p className="text-center text-[12px] text-white/65 mb-3 -mt-1 break-keep">
+                <p className="t7 text-center text-white/65 mb-3 -mt-1 break-keep">
                   오늘 투표는 이미 반영됐어요 · 지금부터는 연습 플레이예요 (전체 집계 미반영)
                 </p>
               )}
@@ -924,15 +921,15 @@ export default function Contest() {
                   heartLocked={heartedThisGame.has(contestantB.name)}
                   blind={isBlind}
                 />
-                <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-xs font-bold text-[#d4b896] bg-[#0d0d0d] border border-[#d4b896]/40 rounded-full w-9 h-9 flex items-center justify-center">
+                <span className="t8 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[#d4b896] bg-[#0d0d0d] border border-[#d4b896]/40 rounded-full w-9 h-9 flex items-center justify-center">
                   VS
                 </span>
               </div>
               <div className="text-center mt-5 px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 max-w-sm mx-auto">
-                <p className="text-[13px] text-white/85 leading-relaxed break-keep">
+                <p className="t7 text-white/85 break-keep">
                   선택 시 해당 사회자에게 자동으로 하트가 하나씩 주어집니다.
                 </p>
-                <p className="text-[13px] text-[#ff9db0] leading-relaxed break-keep mt-1">
+                <p className="t7 text-[#ff9db0] break-keep mt-1">
                   선택 못받은 사회자에게도 하트를 선물해 보세요 <span className="text-[#ff5c7a] font-semibold">♥</span>
                 </p>
               </div>
@@ -954,7 +951,7 @@ export default function Contest() {
               style={{ width: "100%" }}
               className="text-center py-20"
             >
-              <p className="text-[11px] tracking-[0.25em] text-[#d4b896] uppercase mb-8 animate-pulse">
+              <p className="t8 caps text-[#d4b896] uppercase mb-8 animate-pulse">
                 결과 발표 중...
               </p>
               <div className="relative w-36 h-36 rounded-full overflow-hidden mx-auto ring-4 ring-[#d4b896]/40 shadow-[0_0_40px_rgba(212,184,150,0.35)]">
@@ -1013,7 +1010,7 @@ export default function Contest() {
               >
                 <Crown className="mx-auto mb-3 text-[#d4b896]" size={32} />
               </motion.div>
-              <p className="relative z-10 text-[10px] tracking-[0.2em] text-[#d4b896] uppercase mb-4">이번 회차 챔피언</p>
+              <p className="t8 caps relative z-10 text-[#d4b896] uppercase mb-4">이번 회차 챔피언</p>
               {/* 항목③: 우승자 사진 팝업(확대) 등장 */}
               <motion.div
                 initial={{ scale: 0, opacity: 0 }}
@@ -1023,13 +1020,13 @@ export default function Contest() {
               >
                 <img src={championData.image} alt={championData.name} className="w-full h-full object-cover object-top" />
               </motion.div>
-              <h2 className="relative z-10 text-3xl font-semibold mb-2" style={{ fontFamily: "'Noto Serif KR', serif" }}>
+              <h2 className="t2 en relative z-10 mb-2">
                 {championData.name}
               </h2>
-              <p className="text-[13px] text-white/80 mb-1.5 break-keep">
+              <p className="t7 text-white/80 mb-1.5 break-keep">
                 이번 회차에서 가장 많은 선택을 받은 사회자입니다.
               </p>
-              <p className="text-sm text-white/78 max-w-sm mx-auto mb-4 break-keep">{championData.highlight}</p>
+              <p className="t7 text-white/78 max-w-sm mx-auto mb-4 break-keep">{championData.highlight}</p>
 
               {/* 진행 스타일 태그 - 실제 사회자 소개 문구에서 도출한 내용만 표시 */}
               {championData.styleTags?.length > 0 && (
@@ -1037,7 +1034,7 @@ export default function Contest() {
                   {championData.styleTags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-[11px] font-medium text-[#d4b896] bg-[#d4b896]/10 border border-[#d4b896]/25 rounded-full px-3 py-1"
+                      className="t8 text-[#d4b896] bg-[#d4b896]/10 border border-[#d4b896]/25 rounded-full px-3 py-1"
                     >
                       {tag}
                     </span>
@@ -1050,27 +1047,27 @@ export default function Contest() {
                 <div className="rounded-2xl border border-[#f4e2b8]/30 bg-gradient-to-b from-[#f4e2b8]/10 to-transparent px-5 py-4">
                   <div className="flex items-center gap-1.5 mb-2.5">
                     <Gift size={14} className="text-[#f4e2b8] shrink-0" />
-                    <p className="text-[11px] font-bold tracking-wide text-[#f4e2b8]">예약 시 바로 드리는 혜택</p>
+                    <p className="t8 text-[#f4e2b8]">예약 시 바로 드리는 혜택</p>
                   </div>
                   <ul className="space-y-1.5 mb-2.5">
-                    <li className="flex items-start gap-2 text-[12.5px] text-white/80 leading-relaxed break-keep">
+                    <li className="t7 flex items-start gap-2 text-white/80 break-keep">
                       <span className="mt-1.5 w-1 h-1 rounded-full bg-[#f4e2b8] flex-shrink-0" />
                       <span>예식 분위기에 맞는 BGM 100여 곡 큐레이션 <span className="text-[#f4e2b8] font-medium">(3만원 상당)</span></span>
                     </li>
-                    <li className="flex items-start gap-2 text-[12.5px] text-white/80 leading-relaxed break-keep">
+                    <li className="t7 flex items-start gap-2 text-white/80 break-keep">
                       <span className="mt-1.5 w-1 h-1 rounded-full bg-[#f4e2b8] flex-shrink-0" />
                       결혼식 준비 체크리스트 &amp; 웨딩가이드 자료 무료 제공
                     </li>
-                    <li className="flex items-start gap-2 text-[12.5px] text-white/80 leading-relaxed break-keep">
+                    <li className="t7 flex items-start gap-2 text-white/80 break-keep">
                       <span className="mt-1.5 w-1 h-1 rounded-full bg-[#f4e2b8] flex-shrink-0" />
                       모바일 청첩장 무료 제작
                     </li>
-                    <li className="flex items-start gap-2 text-[12.5px] text-white/80 leading-relaxed break-keep">
+                    <li className="t7 flex items-start gap-2 text-white/80 break-keep">
                       <span className="mt-1.5 w-1 h-1 rounded-full bg-[#f4e2b8] flex-shrink-0" />
                       프리미엄 식전영상 무료 제작
                     </li>
                     {championIsRealVov && (
-                      <li className="flex items-start gap-2 text-[12.5px] text-white/80 leading-relaxed break-keep">
+                      <li className="n3 flex items-start gap-2 text-white/80 break-keep">
                         <span className="mt-1.5 w-1 h-1 rounded-full bg-[#f4e2b8] flex-shrink-0" />
                         <span>이번 달 VOV 사회자 지정예약 <span className="text-[#f4e2b8] font-medium">1만원 추가 할인</span></span>
                       </li>
@@ -1086,11 +1083,11 @@ export default function Contest() {
                   trackEvent("profile_view", championData.name);
                   setShowChampionProfile(true);
                 }}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-white/20 text-white/75 text-[13px] font-medium hover:border-white/40 hover:text-white transition-colors mb-1.5"
+                className="t8 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-white/20 text-white/75 hover:border-white/40 hover:text-white transition-colors mb-1.5"
               >
                 <UserRound size={14} /> {championData.name} 사회자 프로필 자세히 보기
               </button>
-              <p className="text-[10.5px] text-white/30 mb-5 break-keep">경력·진행 스타일 등 정보만 확인해요 (상담 신청 아님)</p>
+              <p className="t7 text-white/65 mb-5 break-keep">경력·진행 스타일 등 정보만 확인해요 (상담 신청 아님)</p>
 
               {/* 상담 CTA - 결과 확인 직후 바로 노출, 정보 확인용 버튼과 구분되도록 채워진 스타일+상담 문구로 액션 성격을 명확히 함 */}
               <a
@@ -1098,7 +1095,7 @@ export default function Contest() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("consult_click", championData.name)}
-                className="inline-flex items-center gap-1.5 px-8 py-3.5 rounded-full bg-[#5BB5A2] text-black text-sm font-bold hover:bg-[#6fc5b2] transition-colors shadow-[0_8px_24px_rgba(91,181,162,0.35)] mb-3"
+                className="b1 inline-flex items-center gap-1.5 px-8 py-3.5 rounded-full bg-[#5BB5A2] text-black hover:bg-[#6fc5b2] transition-colors shadow-[0_8px_24px_rgba(91,181,162,0.35)] mb-3"
               >
                 <MessageCircle size={16} /> {championData.name} 사회자 예약 상담하기
               </a>
@@ -1111,20 +1108,20 @@ export default function Contest() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent("schedule_check_click", championData.name)}
-                  className="inline-flex items-center gap-1.5 text-[12px] font-medium text-white/55 hover:text-white/85 underline underline-offset-4 decoration-white/20 transition-colors"
+                  className="b2 inline-flex items-center gap-1.5 text-white/85 hover:text-white/85 underline underline-offset-4 decoration-white/20 transition-colors"
                 >
                   <CalendarSearch size={13} /> 우리 예식일에 예약 가능한지 먼저 확인하기 →
                 </a>
 
                 {/* 항목3: 실제 후기 규모를 채널별로 세분화해 신뢰 신호 제공 */}
-                <p className="flex flex-wrap items-center justify-center gap-1.5 text-[11px] text-white/45 max-w-xs mx-auto text-center break-keep">
+                <p className="t7 flex flex-wrap items-center justify-center gap-1.5 text-white/65 max-w-xs mx-auto text-center break-keep">
                   <Star size={11} className="text-[#d4b896] shrink-0" />
                   <span>실제 고객 후기 {PROOF_TOTAL_DISPLAY_KO}</span>
                   <span className="text-white/30">(숨고 804·후기게시판 582·블로그 979·스마트스토어 377)</span>
                 </p>
               </div>
 
-              <p className="text-xs text-white/55 mb-1.5 break-keep">
+              <p className="t7 text-white/65 mb-1.5 break-keep">
                 {championData.name} 사회자는 이번 달 현재까지 총{" "}
                 <span className="text-[#5BB5A2] font-medium">
                   {(monthHearts[championData.name] || 0).toLocaleString()}개
@@ -1132,7 +1129,7 @@ export default function Contest() {
                 의 하트를 받았습니다.
               </p>
               {championMonthRank && (
-                <p className="inline-flex items-center gap-1 text-[11px] text-[#d4b896] bg-[#d4b896]/10 border border-[#d4b896]/25 rounded-full px-3 py-1 mb-3">
+                <p className="t8 inline-flex items-center gap-1 text-[#d4b896] bg-[#d4b896]/10 border border-[#d4b896]/25 rounded-full px-3 py-1 mb-3">
                   <Medal size={11} /> {monthLabel} 월간 실시간 {championMonthRank}위
                 </p>
               )}
@@ -1140,7 +1137,7 @@ export default function Contest() {
               {/* 이번 회차 2~5위 미니 랭킹 - 챔피언 외 진출 라운드가 높은 순 */}
               {runnerUps.length > 0 && (
                 <div className="mb-7">
-                  <p className="text-[10px] tracking-[0.15em] text-white/35 uppercase mb-2.5">이번 회차 순위</p>
+                  <p className="t8 caps text-white/65 uppercase mb-2.5">이번 회차 순위</p>
                   <div className="flex items-start justify-center gap-3 sm:gap-4 flex-wrap max-w-sm mx-auto">
                     {runnerUps.map((entry) => {
                       const data = getContestant(entry.name);
@@ -1156,7 +1153,7 @@ export default function Contest() {
                             >
                               <img src={data.image} alt={data.name} className="w-full h-full object-cover object-top" />
                             </button>
-                            <span className="absolute -bottom-1 -right-1 text-[9px] font-bold text-black bg-white/85 rounded-full w-5 h-5 flex items-center justify-center">
+                            <span className="t8 absolute -bottom-1 -right-1 text-black bg-white/85 rounded-full w-5 h-5 flex items-center justify-center">
                               {entry.rank}
                             </span>
                             <button
@@ -1168,7 +1165,7 @@ export default function Contest() {
                               <UserRound size={11} />
                             </button>
                           </div>
-                          <span className="text-[10.5px] text-white/60 truncate w-full text-center">{data.name}</span>
+                          <span className="t7 text-white/65 truncate w-full text-center">{data.name}</span>
                         </div>
                       );
                     })}
@@ -1182,7 +1179,7 @@ export default function Contest() {
                   type="button"
                   onClick={handleSaveImage}
                   disabled={shareStatus === "loading"}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-white/15 text-white/60 text-[12px] font-medium hover:border-[#5BB5A2]/50 hover:text-white/85 transition-colors disabled:opacity-50"
+                  className="t8 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-white/15 text-white/65 hover:border-[#5BB5A2]/50 hover:text-white/85 transition-colors disabled:opacity-50"
                 >
                   <Download size={13} />
                   {shareStatus === "loading" ? "이미지 만드는 중..." : "이미지 저장하기"}
@@ -1190,21 +1187,21 @@ export default function Contest() {
                 <button
                   type="button"
                   onClick={handleShareLink}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-white/15 text-white/60 text-[12px] font-medium hover:border-[#5BB5A2]/50 hover:text-white/85 transition-colors"
+                  className="t8 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-white/15 text-white/65 hover:border-[#5BB5A2]/50 hover:text-white/85 transition-colors"
                 >
                   <Share2 size={13} />
                   {linkShareStatus === "copied" ? "링크 복사됨!" : linkShareStatus === "opened" ? "공유 완료" : "링크 공유하기"}
                 </button>
               </div>
               {shareStatus === "copied" && (
-                <p className="text-[11px] text-[#5BB5A2] mb-1">
+                <p className="t7 text-[#5BB5A2] mb-1">
                   이미지 생성이 지원되지 않는 환경이라 결과 문구를 복사했어요.
                 </p>
               )}
               {linkShareStatus === "error" && (
-                <p className="text-[11px] text-white/40 mb-1">링크 공유가 지원되지 않는 환경이에요.</p>
+                <p className="t7 text-white/65 mb-1">링크 공유가 지원되지 않는 환경이에요.</p>
               )}
-              <p className="inline-flex flex-wrap items-center justify-center gap-1.5 text-[12px] font-medium text-white/70 bg-white/[0.06] border border-white/10 rounded-2xl px-4 py-2 mb-5 max-w-sm mx-auto text-center break-keep">
+              <p className="t7 inline-flex flex-wrap items-center justify-center gap-1.5 text-white/70 bg-white/[0.06] border border-white/10 rounded-2xl px-4 py-2 mb-5 max-w-sm mx-auto text-center break-keep">
                 <Camera size={13} className="text-[#5BB5A2] shrink-0" />
                 저장이 잘 안 되면, 지금 화면을 캡처(스크린샷)해서 보관해주세요!
               </p>
@@ -1213,7 +1210,7 @@ export default function Contest() {
                 <button
                   type="button"
                   onClick={() => setShowBenefits((v) => !v)}
-                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full border border-[#d4b896]/40 text-[13px] font-medium text-[#f4e2b8] hover:bg-[#d4b896]/10 hover:border-[#d4b896]/60 tracking-wide whitespace-nowrap transition-colors"
+                  className="t8 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full border border-[#d4b896]/40 text-[#f4e2b8] hover:bg-[#d4b896]/10 hover:border-[#d4b896]/60 whitespace-nowrap transition-colors"
                 >
                   {showBenefits ? "▲ 프리미엄 혜택 접기" : "▼ 프리미엄 혜택 자세히 보기"}
                 </button>
@@ -1240,7 +1237,7 @@ export default function Contest() {
                     <div className="flex items-center justify-center gap-2 mb-5">
                       <span className="h-px w-6 bg-[#f4e2b8]/50" />
                       <Sparkles size={13} className="text-[#f4e2b8]" />
-                      <p className="text-[10px] tracking-[0.25em] text-[#f4e2b8] uppercase font-semibold">
+                      <p className="t8 caps text-[#f4e2b8] uppercase">
                         {championData.name} 사회자 예약 시 프리미엄 혜택
                       </p>
                       <Sparkles size={13} className="text-[#f4e2b8]" />
@@ -1248,7 +1245,7 @@ export default function Contest() {
                     </div>
 
                     <div className="mb-5">
-                      <p className="text-[11px] tracking-[0.15em] text-[#f4e2b8]/90 uppercase font-semibold mb-2.5">
+                      <p className="t8 caps text-[#f4e2b8]/90 uppercase mb-2.5">
                         공통 혜택
                       </p>
                       <ul className="space-y-1.5">
@@ -1262,7 +1259,7 @@ export default function Contest() {
                           { text: "모바일청첩장 무료 제공 (예약고객에 한함)" },
                           { text: "프리미엄 식전영상 무료 제작" },
                         ].map((item) => (
-                          <li key={item.text} className="flex items-start gap-2 text-[13px] text-white/80 leading-relaxed break-keep">
+                          <li key={item.text} className="t7 flex items-start gap-2 text-white/80 break-keep">
                             <span className="mt-1.5 w-1 h-1 rounded-full bg-[#f4e2b8] flex-shrink-0" />
                             {item.href ? (
                               <a
@@ -1284,7 +1281,7 @@ export default function Contest() {
                     <div className="h-px w-full bg-gradient-to-r from-transparent via-[#f4e2b8]/25 to-transparent mb-5" />
 
                     <div>
-                      <p className="text-[11px] tracking-[0.15em] text-[#f4e2b8]/90 uppercase font-semibold mb-2.5">
+                      <p className="t7 text-[#f4e2b8]/90 uppercase mb-2.5">
                         Wedding MC · 결혼식 사회자 예약 시 혜택
                       </p>
                       <ul className="space-y-1.5">
@@ -1295,7 +1292,7 @@ export default function Contest() {
                           "격식과 감성을 담은 성혼선언문 샘플 8종 제공",
                           "감동을 더하는 덕담 샘플 6종 제공",
                         ].map((item) => (
-                          <li key={item} className="flex items-start gap-2 text-[13px] text-white/80 leading-relaxed break-keep">
+                          <li key={item} className="t7 flex items-start gap-2 text-white/80 break-keep">
                             <span className="mt-1.5 w-1 h-1 rounded-full bg-[#f4e2b8] flex-shrink-0" />
                             {item}
                           </li>
@@ -1309,7 +1306,7 @@ export default function Contest() {
 
               {/* 이너스뮤직 웨딩 이벤트 전문성 - 결과 화면 하단, 게임 흐름과 분리 */}
               <div className="max-w-lg mx-auto mb-9 text-left">
-                <p className="text-[11px] tracking-[0.2em] text-white/40 uppercase text-center mb-4">
+                <p className="lbl text-white/65 uppercase text-center mb-4">
                   INUSMUSIC Wedding Event
                 </p>
                 <div className="grid grid-cols-2 gap-3">
@@ -1324,24 +1321,24 @@ export default function Contest() {
                       className="rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-4 flex flex-col gap-1.5"
                     >
                       <item.icon size={16} className="text-[#5BB5A2]" />
-                      <span className="text-[12px] font-semibold text-white/85">{item.title}</span>
-                      <span className="text-[11px] text-white/50 leading-relaxed break-keep">{item.desc}</span>
+                      <span className="t8 text-white/85">{item.title}</span>
+                      <span className="t7 text-white/65 break-keep">{item.desc}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <p className="text-[11px] text-white/50 mb-2.5 tracking-wide">다시 도전할 모드를 선택해 주세요</p>
+              <p className="t7 text-white/65 mb-2.5">다시 도전할 모드를 선택해 주세요</p>
               <div className="flex flex-wrap items-center justify-center gap-3 mb-3">
                 <button
                   onClick={() => beginTournament(false)}
-                  className="flex items-center gap-1.5 px-6 py-2.5 rounded-full border border-white/20 text-white/80 text-sm hover:border-white/40 transition-colors"
+                  className="b1 flex items-center gap-1.5 px-6 py-2.5 rounded-full border border-white/20 text-white/85 hover:border-white/40 transition-colors"
                 >
                   <RotateCcw size={14} /> 일반 모드로 다시 도전
                 </button>
                 <button
                   onClick={() => beginTournament(true)}
-                  className="flex items-center gap-1.5 px-6 py-2.5 rounded-full border border-white/20 text-white/80 text-sm hover:border-white/40 transition-colors"
+                  className="b1 flex items-center gap-1.5 px-6 py-2.5 rounded-full border border-white/20 text-white/85 hover:border-white/40 transition-colors"
                 >
                   <RotateCcw size={14} /> 블라인드 모드로 다시 도전
                 </button>

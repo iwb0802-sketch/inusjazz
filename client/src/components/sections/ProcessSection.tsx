@@ -74,18 +74,16 @@ export default function ProcessSection() {
         {/* Header */}
         <div ref={anim1.ref} className={`text-center mb-10 sm:mb-12 fade-up ${anim1.isVisible ? "visible" : ""}`}>
           <span
-            className="text-[#d4b896] text-xs sm:text-sm tracking-[0.3em] uppercase"
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="lbl text-[#d4b896] uppercase"
           >
             OUR PROMISE
           </span>
           <h2
-            className="mt-4 text-white text-2xl sm:text-3xl md:text-4xl"
-            style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+            className="t2 mt-4 text-white"
           >
             예식 당일까지 <span style={{ color: GOLD }}>체계적으로</span> 준비합니다
           </h2>
-          <p className="mt-4 text-white/50 text-sm sm:text-base break-keep">
+          <p className="t6 mt-4 text-white/85 break-keep">
             계약부터 예식까지, 4단계로 빈틈없이 준비합니다
           </p>
         </div>
@@ -101,23 +99,23 @@ export default function ProcessSection() {
                 style={{ border: "1px solid rgba(212,184,150,0.18)" }}
               >
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-2xl leading-none" style={{ color: GOLD, fontFamily: "'Cormorant Garamond', serif", fontWeight: 600 }}>
+                  <span className="t3 en" style={{ color: GOLD }}>
                     {step.num}
                   </span>
                   <Icon size={18} style={{ color: GOLD }} />
                 </div>
-                <p className="text-white text-[15px] font-semibold leading-snug break-keep flex items-center gap-1.5 flex-wrap" style={{ fontFamily: "'Noto Serif KR', serif" }}>
+                <p className="t7 text-white break-keep flex items-center gap-1.5 flex-wrap">
                   {step.title}
                 </p>
                 {"badge" in step && step.badge && (
                   <span
-                    className="inline-block mt-2 text-[10px] font-semibold px-1.5 py-0.5 rounded-sm tracking-wide"
+                    className="t8 inline-block mt-2 px-1.5 py-0.5 rounded-sm"
                     style={{ color: GOLD, backgroundColor: "rgba(212,184,150,0.15)", border: "1px solid rgba(212,184,150,0.4)" }}
                   >
                     {step.badge}
                   </span>
                 )}
-                <p className="mt-2.5 text-white/60 text-xs leading-relaxed break-keep">{step.desc}</p>
+                <p className="t7 mt-2.5 text-white/65 break-keep">{step.desc}</p>
               </div>
             );
           })}
@@ -127,7 +125,7 @@ export default function ProcessSection() {
         <div className="mt-8 sm:mt-10 flex justify-center">
           <button
             onClick={() => setIsPreviewOpen(true)}
-            className="group inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-300"
+            className="b1 group inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-full transition-all duration-300"
             style={{
               background: "rgba(212,184,150,0.08)",
               border: "1px solid rgba(212,184,150,0.35)",
@@ -151,8 +149,7 @@ export default function ProcessSection() {
         {/* 신뢰 포인트 */}
         <div className="mt-14 sm:mt-16 pt-10 sm:pt-12 border-t" style={{ borderColor: "rgba(212,184,150,0.15)" }}>
           <h3
-            className="text-center mb-8 text-white text-lg sm:text-2xl break-keep"
-            style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+            className="t3 text-center mb-8 text-white break-keep"
           >
             예약 <span style={{ color: GOLD }}>결정</span> 전, 꼭 확인하시면 좋은 것
           </h3>
@@ -176,18 +173,17 @@ export default function ProcessSection() {
                     <PointIcon size={19} style={{ color: GOLD }} />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <span className="text-[11px] tracking-[0.1em]" style={{ color: GOLD }}>
-                      <span style={{ fontFamily: "'Cormorant Garamond', serif" }}>{point.num}</span>
+                    <span className="t7" style={{ color: GOLD }}>
+                      <span style={{ fontFamily: "var(--font-serif-kr)" }}>{point.num}</span>
                       {" · "}
                       {point.label}
                     </span>
                     <p
-                      className="mt-1.5 text-white text-base sm:text-lg font-semibold leading-snug break-keep"
-                      style={{ fontFamily: "'Noto Serif KR', serif" }}
+                      className="t3 en mt-1.5 text-white break-keep"
                     >
                       {point.title}
                     </p>
-                    <p className="mt-1.5 text-white/60 text-xs sm:text-sm leading-relaxed break-keep">
+                    <p className="t7 mt-1.5 text-white/65 break-keep">
                       {point.desc}
                     </p>
                   </div>

@@ -22,14 +22,12 @@ export default function ServiceSection() {
         {/* Header */}
         <div ref={anim1.ref} className={`text-center mb-16 fade-up ${anim1.isVisible ? "visible" : ""}`}>
           <span
-            className="text-[#d4b896] text-xs sm:text-sm tracking-[0.3em] uppercase"
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="lbl text-[#d4b896] uppercase"
           >
             EXTRA OPTIONS
           </span>
           <h2
-            className="mt-4 text-[#1a1a1a] text-2xl sm:text-3xl md:text-4xl"
-            style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+            className="t2 mt-4 text-[#1a1a1a]"
           >
             추가 <span className="text-[#d4b896]">옵션 서비스</span>
           </h2>
@@ -49,7 +47,7 @@ export default function ServiceSection() {
                   />
                   {item.isNew && (
                     <span
-                      className="absolute top-2 right-2 text-[8.5px] font-bold leading-none px-1.5 py-[3px] rounded-full tracking-[0.08em]"
+                      className="t8 absolute top-2 right-2 px-1.5 py-[3px] rounded-full"
                       style={{ background: "#5BB5A2", color: "#fff", boxShadow: "0 2px 6px rgba(91,181,162,0.35)" }}
                     >
                       NEW
@@ -64,7 +62,7 @@ export default function ServiceSection() {
                     }}>
                     <Icon size={18} style={{ color: item.isNew ? "#5BB5A2" : "#d4b896" }} />
                   </div>
-                  <p className="text-[#333] text-sm break-keep">{item.label}</p>
+                  <p className="t7 text-[#333] break-keep">{item.label}</p>
                 </>
               );
 

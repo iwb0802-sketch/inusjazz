@@ -90,14 +90,13 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
         >
           <div>
             <p
-              className="text-[10px] tracking-[0.3em] uppercase"
-              style={{ fontFamily: "'Cormorant Garamond', serif", color: GOLD }}
+              className="lbl uppercase"
+              style={{ color: GOLD }}
             >
               SCRIPT PREVIEW
             </p>
             <h3
-              className="text-white text-base sm:text-lg font-bold mt-0.5"
-              style={{ fontFamily: "'Noto Serif KR', serif" }}
+              className="t3 text-white mt-0.5"
             >
               대본 제작 과정 맛보기
             </h3>
@@ -114,8 +113,7 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
         <div ref={scrollRef} className="px-5 sm:px-7 py-6 sm:py-8 overflow-y-auto" style={{ WebkitOverflowScrolling: "touch" }}>
           {/* 프로세스 */}
           <p
-            className="text-white/50 text-xs sm:text-sm mb-5 leading-relaxed"
-            style={{ fontFamily: "'Noto Sans KR', sans-serif" }}
+            className="t7 text-white/65 mb-5"
           >
             이너스뮤직의 맞춤 대본은 정형화된 템플릿이 아니라, 두 분의 이야기를 직접 취재해 한 줄 한 줄 새로 씁니다.
           </p>
@@ -138,14 +136,14 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <span
-                        className="text-[11px] font-semibold"
-                        style={{ color: GOLD, fontFamily: "'Cormorant Garamond', serif" }}
+                        className="t8"
+                        style={{ color: GOLD }}
                       >
                         {s.num}
                       </span>
-                      <p className="text-white text-sm sm:text-[15px] font-semibold">{s.title}</p>
+                      <p className="t4 text-white">{s.title}</p>
                     </div>
-                    <p className="text-white/45 text-xs sm:text-sm mt-1.5 leading-relaxed">{s.desc}</p>
+                    <p className="t7 text-white/65 mt-1.5">{s.desc}</p>
                   </div>
                 </div>
               );
@@ -158,15 +156,15 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
             style={{ background: "rgba(214,177,107,0.05)", border: "1px solid rgba(214,177,107,0.18)" }}
           >
             <p
-              className="text-[11px] font-semibold tracking-[0.15em] mb-2.5"
-              style={{ color: GOLD, fontFamily: "'Noto Serif KR', serif" }}
+              className="t8 mb-2.5"
+              style={{ color: GOLD }}
             >
               참고사항
             </p>
-            <p className="text-white/70 text-xs sm:text-sm leading-relaxed break-keep mb-2.5">
+            <p className="t6 text-white/85 break-keep mb-2.5">
               가뜩이나 신경 쓰실 것 많은 두 분을 위해, 예식에 꼭 필요한 핵심사항을 간결하게 파악해 대본에 담습니다.
             </p>
-            <p className="text-white/70 text-xs sm:text-sm leading-relaxed break-keep">
+            <p className="t6 text-white/85 break-keep">
               다만 대본에만 과도하게 의존하면 사회자 고유의 개성이 묻힐 수 있죠.
               <br />
               두 분의 스토리는 살리되, 사회자의 텐션과 스타일이 자연스럽게 드러날 수 있도록 균형 있게 대본을 제작합니다.
@@ -176,14 +174,13 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
           {/* Before & After 비교 */}
           <div className="mb-2">
             <p
-              className="text-[10px] tracking-[0.25em] uppercase mb-1"
-              style={{ color: GOLD, fontFamily: "'Cormorant Garamond', serif" }}
+              className="lbl uppercase mb-1"
+              style={{ color: GOLD }}
             >
               BEFORE / AFTER
             </p>
             <h4
-              className="text-white text-sm sm:text-base font-bold mb-4"
-              style={{ fontFamily: "'Noto Serif KR', serif" }}
+              className="t3 text-white mb-4"
             >
               신랑 입장 멘트, 이렇게 달라집니다
             </h4>
@@ -195,8 +192,8 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
               className="p-4 sm:p-5 rounded-lg"
               style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.08)" }}
             >
-              <span className="text-white/40 text-[11px] tracking-widest uppercase">일반 대본</span>
-              <p className="text-white/60 text-sm sm:text-[15px] mt-2 leading-relaxed">
+              <span className="t8 caps text-white/65 uppercase">일반 대본</span>
+              <p className="t6 text-white/85 mt-2">
                 "자 그럼 멋진 신랑의 입장이 있겠습니다. 신랑 입장할 때 큰 박수 부탁드립니다. 신랑입장!!!!"
               </p>
             </div>
@@ -210,12 +207,12 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
               }}
             >
               <span
-                className="text-[11px] tracking-widest uppercase font-semibold"
+                className="t8 caps uppercase"
                 style={{ color: GOLD }}
               >
                 이너스 맞춤 대본
               </span>
-              <p className="text-white/85 text-sm sm:text-[15px] mt-2 leading-relaxed">
+              <p className="t6 text-white/85 mt-2">
                 "신부는 신랑을 이렇게 말했습니다. '웃을 때마다 해맑게 피어나는 미소가 이 사람의 트레이드마크인데요,{" "}
                 <span className="relative inline">
                   <span className="blur-[5px] select-none">
@@ -224,7 +221,7 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
                 </span>
               </p>
               <div
-                className="mt-3 flex items-center gap-1.5 text-xs"
+                className="t7 mt-3 flex items-center gap-1.5"
                 style={{ color: GOLD }}
               >
                 <Lock size={12} />
@@ -233,7 +230,7 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
             </div>
           </div>
 
-          <p className="text-white/30 text-[11px] sm:text-xs mt-6 text-center leading-relaxed">
+          <p className="t7 text-white/65 mt-6 text-center">
             질문지 답변을 바탕으로 두 분의 스토리가 담긴 완성 대본이 제작됩니다
           </p>
 
@@ -241,7 +238,7 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
             className="mt-5 p-4 sm:p-5 rounded-lg text-center"
             style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)" }}
           >
-            <p className="text-white/50 text-xs sm:text-sm leading-relaxed">
+            <p className="t7 text-white/65">
               스토리를 언급하는 것이 부담스러우신 신랑신부님도 계시죠.{" "}
               <br className="hidden sm:block" />
               미리 말씀만 주시면, 담백하고 정중한 톤으로 대본을 만들어드립니다.
@@ -261,7 +258,7 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
             }}
           >
             <div
-              className="flex items-center gap-1 text-[11px] sm:text-xs"
+              className="t7 flex items-center gap-1"
               style={{ color: GOLD, animation: "scriptScrollBounce 1.4s ease-in-out infinite" }}
             >
               <span>스크롤해서 더보기</span>

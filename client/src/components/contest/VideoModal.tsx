@@ -32,8 +32,8 @@ export default function VideoModal({ videoId, name, onClose }: VideoModalProps) 
       >
         <div className="flex items-center justify-between mb-2 px-1">
           <span
-            className="text-sm tracking-widest"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: "#d6b16b" }}
+            className="t7"
+            style={{ color: "#d6b16b" }}
           >
             {name} 사회자 영상
           </span>

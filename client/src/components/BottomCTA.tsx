@@ -53,10 +53,10 @@ export default function BottomCTA() {
         <div className="max-w-4xl mx-auto px-4 py-3 sm:py-3.5 flex items-center justify-between gap-3">
           {/* 좌측: 문구 (PC에서만 표시) */}
           <div className="hidden sm:block">
-            <p className="text-white/90 text-sm font-medium" style={{ fontFamily: "'Noto Serif KR', serif" }}>
+            <p className="t7 text-white/90">
               웨딩 사회자 상담
             </p>
-            <p className="text-white/40 text-xs mt-0.5">
+            <p className="t7 text-white/65 mt-0.5">
               카카오톡으로 편하게 문의하세요
             </p>
           </div>
@@ -69,7 +69,7 @@ export default function BottomCTA() {
               className="flex items-center justify-center gap-1.5 px-3 py-3 sm:px-4 sm:py-2.5 bg-[#5BB5A2] rounded-sm text-white hover:bg-[#4da393] transition-all duration-300 flex-1 sm:flex-none font-medium whitespace-nowrap"
             >
               <Users size={15} />
-              <span className="text-xs sm:text-sm">사회자 프로필 보기</span>
+              <span className="t7">사회자 프로필 보기</span>
             </a>
             {/* 카카오톡 버튼 */}
             <a
@@ -81,7 +81,7 @@ export default function BottomCTA() {
               <svg width="18" height="18" viewBox="0 0 24 24" fill="#1a1a1a">
                 <path d="M12 3C6.477 3 2 6.463 2 10.691c0 2.735 1.805 5.136 4.517 6.491-.157.58-.57 2.105-.652 2.432-.1.397.146.392.307.285.126-.084 2.005-1.362 2.82-1.919.64.093 1.3.142 1.975.142h.033c5.523 0 10-3.463 10-7.691S17.523 3 12 3z"/>
               </svg>
-              <span className="text-xs sm:text-sm">카카오톡 상담</span>
+              <span className="t7">카카오톡 상담</span>
             </a>
           </div>
         </div>

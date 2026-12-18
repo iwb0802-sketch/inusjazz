@@ -102,7 +102,7 @@ export default function AiConsultWidget({ bottomOffset = 92, showAfterScroll = f
         aria-label="AI 챗봇"
       >
         {open ? <X size={16} style={{ color: C.gold }} /> : <Bot size={17} style={{ color: C.gold }} />}
-        <span className="text-[13px] tracking-wide font-semibold whitespace-nowrap" style={{ color: C.gold, fontFamily: "'Noto Sans KR', sans-serif" }}>
+        <span className="b4 whitespace-nowrap" style={{ color: C.gold }}>
           AI 챗봇
         </span>
       </button>
@@ -136,10 +136,10 @@ export default function AiConsultWidget({ bottomOffset = 92, showAfterScroll = f
             <div className="flex items-center gap-2">
             <Sparkles size={16} style={{ color: C.gold }} />
             <div>
-              <p className="text-sm font-semibold" style={{ color: C.textMain, fontFamily: "'Noto Serif KR', serif" }}>
+              <p className="t7" style={{ color: C.textMain }}>
                 사회자(웨딩 MC) AI 상담
               </p>
-              <p className="text-[11px]" style={{ color: C.textSub }}>
+              <p className="t7" style={{ color: C.textSub }}>
                 궁금한 점을 물어보세요
               </p>
             </div>
@@ -160,7 +160,7 @@ export default function AiConsultWidget({ bottomOffset = 92, showAfterScroll = f
             {messages.map((m, i) => (
               <div key={i} className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}>
                 <div
-                  className="max-w-[85%] px-3.5 py-2.5 rounded-2xl text-[13px] leading-relaxed break-keep whitespace-pre-line"
+                  className="t7 max-w-[85%] px-3.5 py-2.5 rounded-2xl break-keep whitespace-pre-line"
                   style={{
                     wordBreak: "keep-all",
                     backgroundColor: m.role === "user" ? C.mint : C.bgMid,
@@ -176,14 +176,14 @@ export default function AiConsultWidget({ bottomOffset = 92, showAfterScroll = f
                       href="https://pf.kakao.com/_wxovaM/chat"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full transition-opacity hover:opacity-80"
+                      className="t8 inline-flex items-center gap-1 px-2.5 py-1 rounded-full transition-opacity hover:opacity-80"
                       style={{ backgroundColor: "#FEE500", color: "#191919" }}
                     >
                       💬 카카오톡 상담
                     </a>
                     <a
                       href="tel:02-423-2772"
-                      className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full transition-opacity hover:opacity-80"
+                      className="t8 inline-flex items-center gap-1 px-2.5 py-1 rounded-full transition-opacity hover:opacity-80"
                       style={{ backgroundColor: C.mint, color: "#0D0E12" }}
                     >
                       📞 전화하기
@@ -193,7 +193,7 @@ export default function AiConsultWidget({ bottomOffset = 92, showAfterScroll = f
                 {m.role === "assistant" && (
                   <button
                     onClick={() => setFaqOpenIndex(faqOpenIndex === i ? null : i)}
-                    className="mt-2 inline-flex items-center gap-1 text-[11.5px] font-medium transition-opacity hover:opacity-80"
+                    className="t8 mt-2 inline-flex items-center gap-1 transition-opacity hover:opacity-80"
                     style={{ color: C.textSub }}
                   >
                     자주하는 질문 보기
@@ -212,7 +212,7 @@ export default function AiConsultWidget({ bottomOffset = 92, showAfterScroll = f
                           setFaqOpenIndex(null);
                           send(q);
                         }}
-                        className="text-[12px] font-medium px-3.5 py-2 rounded-full transition-all hover:opacity-80"
+                        className="t8 px-3.5 py-2 rounded-full transition-all hover:opacity-80"
                         style={{ backgroundColor: "rgba(201,169,110,0.1)", color: C.gold, border: `1px solid ${C.gold}55` }}
                       >
                         {q}
@@ -228,7 +228,7 @@ export default function AiConsultWidget({ bottomOffset = 92, showAfterScroll = f
                   <button
                     key={q}
                     onClick={() => send(q)}
-                    className="text-[12px] font-medium px-3.5 py-2 rounded-full transition-all hover:opacity-80"
+                    className="t8 px-3.5 py-2 rounded-full transition-all hover:opacity-80"
                     style={{ backgroundColor: "rgba(201,169,110,0.1)", color: C.gold, border: `1px solid ${C.gold}55` }}
                   >
                     {q}
@@ -239,7 +239,7 @@ export default function AiConsultWidget({ bottomOffset = 92, showAfterScroll = f
             {loading && (
               <div className="flex justify-start">
                 <div
-                  className="px-3.5 py-2.5 rounded-2xl text-[13px]"
+                  className="t7 px-3.5 py-2.5 rounded-2xl"
                   style={{ backgroundColor: C.bgMid, color: C.textSub, border: `1px solid ${C.border}` }}
                 >
                   답변을 준비하고 있어요...
@@ -260,7 +260,7 @@ export default function AiConsultWidget({ bottomOffset = 92, showAfterScroll = f
                 }
               }}
               placeholder="궁금한 점을 입력해주세요"
-              className="flex-1 text-sm px-3.5 py-2.5 rounded-full outline-none"
+              className="t7 flex-1 px-3.5 py-2.5 rounded-full outline-none"
               style={{ backgroundColor: C.bgMid, color: C.textMain, border: `1px solid ${C.border}` }}
             />
             <button

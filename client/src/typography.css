@@ -1,0 +1,163 @@
+/* ==========================================================================
+   INUS MUSIC — 공통 타이포그래피 (6개 레포 동일 파일)
+   폰트 3종: Noto Serif KR 300/400/500 · Pretendard Variable 400/500/600 ·
+            Cormorant Garamond 500/600
+   크기 체계: T1~T8 / N1~N3 / B1~B4 / 영문 섹션 라벨(.lbl)
+   모바일 <= 767px, PC >= 768px. 이 파일은 index.css 맨 끝에서 import 한다.
+   ========================================================================== */
+
+:root {
+  --font-serif-kr: "Noto Serif KR", "Nanum Myeongjo", serif;
+  --font-sans: "Pretendard Variable", Pretendard,
+    -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-display-en: "Cormorant Garamond", "Noto Serif KR", serif;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: lining-nums;
+}
+
+/* 폰트 계열 유틸(기존 클래스명 유지, 변수만 사용) */
+.font-sans { font-family: var(--font-sans); }
+.font-serif,
+.font-serif-kr { font-family: var(--font-serif-kr); }
+.font-display { font-family: var(--font-display-en); }
+.font-mono { font-family: var(--font-sans); }
+
+/* 굵기 안전망 — 700 이상 금지, 300 이하는 400으로 */
+.font-bold,
+.font-extrabold,
+.font-black,
+b,
+strong { font-weight: 600; }
+.font-thin,
+.font-extralight { font-weight: 400; }
+.font-light { font-weight: 400; }
+
+/* ---------- 제목 T1~T3 (Noto Serif KR) ---------- */
+.t1, .t2, .t3 {
+  font-family: var(--font-serif-kr);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  font-style: normal;
+}
+.t1 { font-weight: 400; font-size: 36px; line-height: 1.28; letter-spacing: -0.025em; }
+.t2 { font-weight: 400; font-size: 28px; line-height: 1.35; letter-spacing: -0.02em; }
+.t3 { font-weight: 500; font-size: 20px; line-height: 1.4; letter-spacing: -0.015em; }
+/* 명조 안의 강조·하위 요소는 굵기를 상속(600 이상 금지) */
+.t1 b, .t1 strong, .t1 .font-bold, .t1 .font-semibold, .t1 .font-extrabold, .t1 .font-black,
+.t2 b, .t2 strong, .t2 .font-bold, .t2 .font-semibold, .t2 .font-extrabold, .t2 .font-black,
+.t3 b, .t3 strong, .t3 .font-bold, .t3 .font-semibold, .t3 .font-extrabold, .t3 .font-black { font-weight: inherit; }
+/* 영문(한글 없는) 대제목 */
+.t1.en, .t2.en, .t3.en { font-family: var(--font-display-en); font-weight: 500; }
+
+/* ---------- 본문·UI T4~T8 (Pretendard) ---------- */
+.t4, .t5, .t6, .t7, .t8 {
+  font-family: var(--font-sans);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  font-style: normal;
+}
+.t4 { font-weight: 600; font-size: 17px; line-height: 1.5; letter-spacing: -0.01em; }
+.t5 { font-weight: 400; font-size: 16px; line-height: 1.75; letter-spacing: -0.01em; text-wrap: pretty; }
+.t6 { font-weight: 400; font-size: 15px; line-height: 1.75; letter-spacing: -0.005em; text-wrap: pretty; }
+.t7 { font-weight: 400; font-size: 13px; line-height: 1.6; letter-spacing: 0; }
+.t8 { font-weight: 600; font-size: 12px; line-height: 1; letter-spacing: 0.02em; }
+.t8.caps { text-transform: uppercase; letter-spacing: 0.08em; }
+p.t6 + p.t6 { margin-top: 1em; }
+
+/* ---------- 영문 섹션 라벨 ---------- */
+.lbl {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-style: normal;
+}
+.lbl-mb { display: block; margin-bottom: 12px; }
+
+/* ---------- 숫자·가격 ---------- */
+.n1 {
+  font-family: var(--font-display-en);
+  font-weight: 500;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums;
+  font-style: normal;
+}
+.n2 {
+  font-family: var(--font-display-en);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-style: normal;
+  white-space: nowrap;
+}
+.n2 .won, .won {
+  font-family: var(--font-serif-kr);
+  font-weight: 500;
+  font-size: max(12px, 0.55em);
+  letter-spacing: 0;
+  margin-left: 0.15em;
+}
+.n3 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-style: normal;
+}
+
+/* N1 안의 접미사(+, %, 단위) */
+.n-sfx {
+  font-family: var(--font-display-en);
+  font-weight: 500;
+  font-size: 0.5em;
+  line-height: 1;
+  letter-spacing: 0;
+  margin-left: 0.08em;
+  vertical-align: 0.5em;
+  font-style: normal;
+}
+
+/* ---------- 버튼·메뉴 ---------- */
+.b1, .b2, .b3, .b4 {
+  font-family: var(--font-sans);
+  text-transform: none;
+  word-break: keep-all;
+  font-style: normal;
+}
+.b1 { font-weight: 600; font-size: 15px; letter-spacing: 0.01em; line-height: 1.4; }
+.b2 { font-weight: 500; font-size: 14px; letter-spacing: 0; line-height: 1.5; }
+.b3 { font-weight: 500; font-size: 15px; letter-spacing: 0; line-height: 1.4; }
+.b4 { font-weight: 600; font-size: 14px; line-height: 1.4; }
+
+@media (min-width: 768px) {
+  .t1 { font-size: 64px; }
+  .t2 { font-size: 40px; }
+  .t3 { font-size: 24px; }
+  .t4 { font-size: 18px; }
+  .t5 { font-size: 18px; }
+  .t6 { font-size: 16px; }
+  .t7 { font-size: 14px; }
+  p.t6 { max-width: 38em; }
+  .text-center p.t6, p.t6.text-center, .mx-auto > p.t6 { margin-left: auto; margin-right: auto; }
+  .lbl-mb { margin-bottom: 16px; }
+  .n1 { font-size: 64px; }
+  .n2 { font-size: 32px; }
+  .n3 { font-size: 15px; }
+}

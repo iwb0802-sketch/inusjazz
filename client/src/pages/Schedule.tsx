@@ -52,14 +52,14 @@ function McProfileModal({ profile, onClose }: { profile: McProfile; onClose: () 
       >
         <div style={{ flexShrink:0, display:"flex", alignItems:"center", justifyContent:"space-between", gap:12, padding:"12px 14px 12px 18px", background:"rgba(11,11,11,0.98)", borderBottom:"1px solid rgba(212,184,150,0.24)" }}>
           <div>
-            <div style={{ fontSize:10, letterSpacing:2, color:C.gold, fontWeight:700, marginBottom:2 }}>INUS MUSIC</div>
-            <div style={{ fontSize:14, color:"#fff", fontWeight:700 }}>{profile.name} 사회자 프로필</div>
+            <div style={{ fontSize: 12, letterSpacing:2, color:C.gold, fontWeight: 600, marginBottom:2 }}>INUS MUSIC</div>
+            <div className="t7" style={{ color:"#fff" }}>{profile.name} 사회자 프로필</div>
           </div>
-          <button
+          <button className="b1"
             type="button"
             onClick={onClose}
             aria-label="프로필 닫기"
-            style={{ width:34, height:34, borderRadius:"50%", border:"1px solid rgba(255,255,255,0.22)", background:"rgba(255,255,255,0.08)", color:"#fff", fontSize:20, lineHeight:1, cursor:"pointer" }}
+            style={{ width:34, height:34, borderRadius:"50%", border:"1px solid rgba(255,255,255,0.22)", background:"rgba(255,255,255,0.08)", color:"#fff", cursor:"pointer" }}
           >
             ×
           </button>
@@ -68,7 +68,7 @@ function McProfileModal({ profile, onClose }: { profile: McProfile; onClose: () 
           {!loaded && (
             <div style={{ position:"absolute", inset:0, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", gap:12, color:C.gold, zIndex:1 }}>
               <div style={{ width:30, height:30, borderRadius:"50%", border:"2px solid rgba(212,184,150,0.2)", borderTopColor:C.gold, animation:"scheduleProfileSpin 0.8s linear infinite" }} />
-              <span style={{ fontSize:11, letterSpacing:2 }}>PROFILE LOADING</span>
+              <span className="t7">PROFILE LOADING</span>
             </div>
           )}
           <iframe
@@ -282,7 +282,7 @@ function useScheduleMeta() {
 }
 
 // ───────────────────────── 작은 UI 부품 ─────────────────────────
-const SANS = "'Apple SD Gothic Neo','Noto Sans KR',sans-serif";
+const SANS = "var(--font-sans)";
 const GRAD = `linear-gradient(135deg,#3d9e8c,${C.mint})`;
 const TIER_STYLE: Record<Tier, React.CSSProperties> = {
   SIGNATURE: { background: C.signatureLight, color: C.signature, border: `1px solid ${C.signatureBorder}` },
@@ -296,7 +296,7 @@ const EyeIcon = () => (<svg width="14" height="14" viewBox="0 0 24 24" fill="non
 
 const btnBase: React.CSSProperties = {
   display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6, minHeight: 44, minWidth: 44, padding: "0 12px",
-  borderRadius: 10, fontSize: 13, fontWeight: 700, fontFamily: "inherit", cursor: "pointer", textDecoration: "none", boxSizing: "border-box", whiteSpace: "nowrap",
+  borderRadius: 10, fontSize: 13, fontWeight: 600, fontFamily: "inherit", cursor: "pointer", textDecoration: "none", boxSizing: "border-box", whiteSpace: "nowrap",
 };
 const btnGhost: React.CSSProperties = { ...btnBase, background: "rgba(255,255,255,0.06)", border: `1px solid ${C.cardBorder}`, color: C.text };
 const btnMint: React.CSSProperties = { ...btnBase, background: GRAD, border: "none", color: "#fff" };
@@ -359,10 +359,10 @@ function VenueField({ value, onChange, onPick }: { value: string; onChange: (v: 
         <ul id="sch-venue-list" role="listbox" aria-label="예식장 검색 결과"
           style={{ position: "absolute", left: 0, right: 0, top: "calc(100% + 4px)", zIndex: 30, margin: 0, padding: 4, listStyle: "none", background: "#101a2c", border: `1px solid ${C.mintBorder}`, borderRadius: 10, boxShadow: "0 12px 32px rgba(0,0,0,0.45)", maxHeight: 320, overflowY: "auto" }}>
           {list.map((v, i) => (
-            <li key={v.name} id={`sch-venue-${i}`} role="option" aria-selected={i === hi}
+            <li className="t7" key={v.name} id={`sch-venue-${i}`} role="option" aria-selected={i === hi}
               onMouseDown={e => { e.preventDefault(); pick(v); }}
               onMouseEnter={() => setHi(i)}
-              style={{ minHeight: 44, display: "flex", alignItems: "center", padding: "0 12px", borderRadius: 8, fontSize: 14, color: C.text, cursor: "pointer", background: i === hi ? C.mintLight : "transparent" }}>
+              style={{ minHeight: 44, display: "flex", alignItems: "center", padding: "0 12px", borderRadius: 8, color: C.text, cursor: "pointer", background: i === hi ? C.mintLight : "transparent" }}>
               {v.name}
             </li>
           ))}
@@ -398,23 +398,23 @@ function McCard({ name, picked, onToggle, ctl, onProfile, nearby }: CardProps) {
           <img src={p.img} alt={`${name} 사회자`} loading="lazy" decoding="async" width={64} height={64} onError={() => setImgErr(true)}
             style={{ width: 64, height: 64, borderRadius: "50%", objectFit: "cover", objectPosition: p.imgPos || "50% 15%", flexShrink: 0, background: C.mintLight }} />
         ) : (
-          <div aria-hidden="true" style={{ width: 64, height: 64, borderRadius: "50%", flexShrink: 0, background: C.mintLight, color: C.mint, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, fontWeight: 700 }}>{name.charAt(0)}</div>
+          <div className="t3" aria-hidden="true" style={{ width: 64, height: 64, borderRadius: "50%", flexShrink: 0, background: C.mintLight, color: C.mint, display: "flex", alignItems: "center", justifyContent: "center" }}>{name.charAt(0)}</div>
         )}
         <div style={{ minWidth: 0, flex: 1 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-            <span style={{ fontSize: 16, fontWeight: 800, color: "#fff" }}>{name}</span>
-            <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 7px", borderRadius: 4, ...TIER_STYLE[p.tier] }}>{p.tier}</span>
+            <span className="t4" style={{ color: "#fff" }}>{name}</span>
+            <span className="t8" style={{ padding: "2px 7px", borderRadius: 4, ...TIER_STYLE[p.tier] }}>{p.tier}</span>
           </div>
-          {price && <div style={{ fontSize: 12, color: C.textSub, marginTop: 5, lineHeight: 1.5 }}>{price}만 원대부터 · 정확한 비용은 상담 시 안내</div>}
+          {price && <div className="t7" style={{ color: C.textSub, marginTop: 5 }}>{price}만 원대부터 · 정확한 비용은 상담 시 안내</div>}
           {nearby && nearby.length > 0 && (
-            <div style={{ marginTop: 7, fontSize: 11.5, fontWeight: 600, lineHeight: 1.5, padding: "3px 8px", borderRadius: 6, display: "inline-block", background: C.goldLight, color: C.gold, border: `1px solid ${C.goldBorder}` }}>
+            <div className="t7" style={{ marginTop: 7, padding: "3px 8px", borderRadius: 6, display: "inline-block", background: C.goldLight, color: C.gold, border: `1px solid ${C.goldBorder}` }}>
               {nearby.join(" · ")} 예약 있음 · 앞뒤 시간 확인
             </div>
           )}
           {p.styles.length > 0 && (
             <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginTop: 7 }}>
               {p.styles.map(s => (
-                <span key={s} style={{ fontSize: 11, fontWeight: 600, padding: "2px 7px", borderRadius: 4, background: "rgba(91,181,162,0.12)", color: "#a7d9d0", border: `1px solid ${C.mintBorder}` }}>{s}</span>
+                <span className="t8" key={s} style={{ padding: "2px 7px", borderRadius: 4, background: "rgba(91,181,162,0.12)", color: "#a7d9d0", border: `1px solid ${C.mintBorder}` }}>{s}</span>
               ))}
             </div>
           )}
@@ -424,7 +424,7 @@ function McCard({ name, picked, onToggle, ctl, onProfile, nearby }: CardProps) {
       {reviews.length > 0 && (
         <div style={{ marginTop: 12, display: "grid", gap: 6 }}>
           {reviews.map((r, i) => (
-            <div key={i} style={{ fontSize: 12, lineHeight: 1.6, color: C.textSub, wordBreak: "keep-all", paddingLeft: 10, borderLeft: `2px solid ${C.mintBorder}` }}>
+            <div className="t7" key={i} style={{ color: C.textSub, wordBreak: "keep-all", paddingLeft: 10, borderLeft: `2px solid ${C.mintBorder}` }}>
               "{r.text}" — {r.source}
             </div>
           ))}
@@ -478,8 +478,8 @@ function CompareSheet({ names, ctl, onRemove, onClose, kakaoHref, onKakao }: {
     <div onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 400, background: "rgba(2,6,23,0.72)" }}>
       <div role="dialog" aria-modal="true" aria-label="후보 비교" className="sch-sheet" onClick={e => e.stopPropagation()}>
         <div style={{ flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px 12px", borderBottom: `1px solid ${C.cardBorder}` }}>
-          <div style={{ fontSize: 15, fontWeight: 800, color: "#fff" }}>후보 비교</div>
-          <button type="button" onClick={onClose} aria-label="후보 비교 닫기" style={{ ...btnGhost, width: 44, padding: 0, fontSize: 20, lineHeight: 1 }}>×</button>
+          <div className="t4" style={{ color: "#fff" }}>후보 비교</div>
+          <button className="b1" type="button" onClick={onClose} aria-label="후보 비교 닫기" style={{ ...btnGhost, width: 44, padding: 0 }}>×</button>
         </div>
         <div style={{ flex: 1, minHeight: 0, overflow: "auto", padding: "14px 16px 6px" }}>
           <div className="sch-cmp" style={{ "--n": ps.length } as React.CSSProperties}>
@@ -490,22 +490,22 @@ function CompareSheet({ names, ctl, onRemove, onClose, kakaoHref, onKakao }: {
               </div>
             ))}
             {ps.map(p => (
-              <div key={`nm-${p.name}`} className="sch-cmp-cell" style={{ fontSize: 15, fontWeight: 800, color: "#fff" }}>{p.name}</div>
+              <div key={`nm-${p.name}`} className="t4 sch-cmp-cell" style={{ color: "#fff" }}>{p.name}</div>
             ))}
             {ps.map(p => (
               <div key={`tier-${p.name}`} className="sch-cmp-cell">
-                <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 7px", borderRadius: 4, ...TIER_STYLE[p.tier] }}>{p.tier}</span>
+                <span className="t8" style={{ padding: "2px 7px", borderRadius: 4, ...TIER_STYLE[p.tier] }}>{p.tier}</span>
               </div>
             ))}
             {hasStyles && ps.map(p => (
               <div key={`st-${p.name}`} className="sch-cmp-cell" style={{ flexDirection: "row", flexWrap: "wrap", gap: 4, justifyContent: "center", alignContent: "flex-start" }}>
                 {p.styles.map(s => (
-                  <span key={s} style={{ fontSize: 11, fontWeight: 600, padding: "2px 7px", borderRadius: 4, background: "rgba(91,181,162,0.12)", color: "#a7d9d0", border: `1px solid ${C.mintBorder}` }}>{s}</span>
+                  <span className="t8" key={s} style={{ padding: "2px 7px", borderRadius: 4, background: "rgba(91,181,162,0.12)", color: "#a7d9d0", border: `1px solid ${C.mintBorder}` }}>{s}</span>
                 ))}
               </div>
             ))}
             {hasPrice && ps.map(p => (
-              <div key={`pr-${p.name}`} className="sch-cmp-cell" style={{ fontSize: 12, color: C.textSub, lineHeight: 1.5 }}>
+              <div key={`pr-${p.name}`} className="n3 sch-cmp-cell" style={{ color: C.textSub }}>
                 {getPrice(p.tier) ? `${getPrice(p.tier)}만 원대부터 · 정확한 비용은 상담 시 안내` : ""}
               </div>
             ))}
@@ -541,15 +541,15 @@ function CompareSheet({ names, ctl, onRemove, onClose, kakaoHref, onKakao }: {
             })}
             {ps.map(p => (
               <div key={`rm-${p.name}`} className="sch-cmp-cell">
-                <button type="button" onClick={() => onRemove(p.name)} aria-label={`${p.name} 사회자 후보 해제`}
-                  style={{ ...btnGhost, minHeight: 44, minWidth: 44, padding: "0 10px", border: "none", background: "none", fontSize: 12, color: C.textSub, textDecoration: "underline" }}>후보 해제</button>
+                <button className="t8" type="button" onClick={() => onRemove(p.name)} aria-label={`${p.name} 사회자 후보 해제`}
+                  style={{ ...btnGhost, minHeight: 44, minWidth: 44, padding: "0 10px", border: "none", background: "none", color: C.textSub, textDecoration: "underline" }}>후보 해제</button>
               </div>
             ))}
           </div>
         </div>
         <div style={{ flexShrink: 0, padding: "12px 16px calc(14px + env(safe-area-inset-bottom))", borderTop: `1px solid ${C.cardBorder}` }}>
-          <a href={kakaoHref} onClick={onKakao} {...(mobile ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-            style={{ ...btnBase, width: "100%", minHeight: 48, background: "#FEE500", color: "#3A1D1D", fontSize: 15 }}>
+          <a className="b2" href={kakaoHref} onClick={onKakao} {...(mobile ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+            style={{ ...btnBase, width: "100%", minHeight: 48, background: "#FEE500", color: "#3A1D1D" }}>
             이 후보로 상담 신청
           </a>
         </div>
@@ -767,10 +767,10 @@ export default function Schedule() {
 
       {/* 상단 네비 */}
       <div style={{ display: "flex", alignItems: "center", padding: "16px 20px", borderBottom: `1px solid ${C.cardBorder}`, background: "rgba(0,0,0,0.3)", backdropFilter: "blur(10px)", position: "sticky", top: 0, zIndex: 10 }}>
-        <a href="/" style={{ display: "flex", alignItems: "center", gap: 6, color: C.mint, textDecoration: "none", fontSize: 13, fontWeight: 600, padding: "6px 12px", minHeight: 44, boxSizing: "border-box", background: C.mintLight, border: `1px solid ${C.mintBorder}`, borderRadius: 8, whiteSpace: "nowrap" }}>
+        <a className="b2" href="/" style={{ display: "flex", alignItems: "center", gap: 6, color: C.mint, textDecoration: "none", padding: "6px 12px", minHeight: 44, boxSizing: "border-box", background: C.mintLight, border: `1px solid ${C.mintBorder}`, borderRadius: 8, whiteSpace: "nowrap" }}>
           ← 메인으로
         </a>
-        <div style={{ flex: 1, textAlign: "center", fontSize: 15, fontWeight: 700, color: C.text }}>사회자 스케줄 현황</div>
+        <div className="t4" style={{ flex: 1, textAlign: "center", color: C.text }}>사회자 스케줄 현황</div>
         <div style={{ width: 80 }} />
       </div>
 
@@ -778,19 +778,19 @@ export default function Schedule() {
         <div style={{ maxWidth: 640, margin: "0 auto" }}>
           {/* 하위 메뉴 */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 }}>
-            <a href="/schedule" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 44, textDecoration: "none", textAlign: "center", padding: "10px 8px", color: "#fff", background: GRAD, borderRadius: 10, fontSize: 13, fontWeight: 800 }}>사회자 스케줄</a>
-            <a href="/performance-schedule" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 44, textDecoration: "none", textAlign: "center", padding: "10px 8px", color: C.textSub, background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 10, fontSize: 13, fontWeight: 700 }}>주말 주요 편성</a>
+            <a className="b2" href="/schedule" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 44, textDecoration: "none", textAlign: "center", padding: "10px 8px", color: "#fff", background: GRAD, borderRadius: 10 }}>사회자 스케줄</a>
+            <a className="b2" href="/performance-schedule" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 44, textDecoration: "none", textAlign: "center", padding: "10px 8px", color: C.textSub, background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 10 }}>주말 주요 편성</a>
           </div>
         </div>
 
         {/* 헤드라인 · 신뢰 문구 */}
         <div style={{ textAlign: "center", padding: "0 0 8px" }}>
-          <div style={{ fontSize: 11, letterSpacing: 3, color: C.mint, fontWeight: 700, marginBottom: 6 }}>INUS MUSIC</div>
-          <h1 style={{ margin: 0, fontSize: "clamp(19px,5.4vw,30px)", fontWeight: 800, color: "#fff", lineHeight: 1.3, letterSpacing: "-0.5px", wordBreak: "keep-all" }}>
+          <div style={{ fontSize: 12, letterSpacing: 3, color: C.mint, fontWeight: 600, marginBottom: 6 }}>INUS MUSIC</div>
+          <h1 className="t1" style={{ margin: 0, color: "#fff", wordBreak: "keep-all" }}>
             우리 예식 날짜에 가능한 사회자,<br className="sch-br" /> 바로 확인하세요
           </h1>
-          <p style={{ margin: "6px 0 0", fontSize: 12.5, color: C.textSub, lineHeight: 1.5, wordBreak: "keep-all" }}>날짜와 시간만 선택하면 됩니다 · 연락처는 받지 않습니다</p>
-          <p style={{ margin: "8px 0 0", fontSize: 13.5, fontWeight: 500, color: C.mint }}>10년+ · 4만 쌍 · 누적 후기 5,000+</p>
+          <p className="t7" style={{ margin: "6px 0 0", color: C.textSub, wordBreak: "keep-all" }}>날짜와 시간만 선택하면 됩니다 · 연락처는 받지 않습니다</p>
+          <p className="t7" style={{ margin: "8px 0 0", color: C.mint }}>10년+ · 4만 쌍 · 누적 후기 5,000+</p>
         </div>
 
         {/* 입력 카드 */}
@@ -827,8 +827,8 @@ export default function Schedule() {
                 {REGIONS.map(r => {
                   const on = form.region === r.key;
                   return (
-                    <button key={r.key} type="button" role="radio" aria-checked={on} onClick={() => setForm(f => ({ ...f, region: r.key }))}
-                      style={{ ...btnBase, padding: 0, fontSize: 14, background: on ? GRAD : "rgba(255,255,255,0.06)", border: on ? "none" : `1.5px solid ${C.cardBorder}`, color: on ? "#fff" : C.textSub }}>
+                    <button className="b1" key={r.key} type="button" role="radio" aria-checked={on} onClick={() => setForm(f => ({ ...f, region: r.key }))}
+                      style={{ ...btnBase, padding: 0, background: on ? GRAD : "rgba(255,255,255,0.06)", border: on ? "none" : `1.5px solid ${C.cardBorder}`, color: on ? "#fff" : C.textSub }}>
                       {r.label}
                     </button>
                   );
@@ -836,11 +836,11 @@ export default function Schedule() {
               </div>
             </div>
           </div>
-          <button type="submit" disabled={busy || !form.date}
-            style={{ ...btnBase, width: "100%", minHeight: 46, marginTop: 10, fontSize: 15, background: GRAD, border: "none", color: "#fff", boxShadow: "0 4px 15px rgba(91,181,162,0.3)", opacity: busy || !form.date ? 0.6 : 1, cursor: busy ? "default" : "pointer" }}>
+          <button className="b1" type="submit" disabled={busy || !form.date}
+            style={{ ...btnBase, width: "100%", minHeight: 46, marginTop: 10, background: GRAD, border: "none", color: "#fff", boxShadow: "0 4px 15px rgba(91,181,162,0.3)", opacity: busy || !form.date ? 0.6 : 1, cursor: busy ? "default" : "pointer" }}>
             {busy ? "확인 중" : "가능한 사회자 확인"}
           </button>
-          <div style={{ textAlign: "center", fontSize: 11.5, color: "#8492a6", marginTop: 8 }}>이름·연락처 입력 없이 바로 확인할 수 있습니다</div>
+          <div className="t7" style={{ textAlign: "center", color: "#8492a6", marginTop: 8 }}>이름·연락처 입력 없이 바로 확인할 수 있습니다</div>
         </form>
 
         {/* 로딩 */}
@@ -853,7 +853,7 @@ export default function Schedule() {
         {/* 실패 */}
         {status === "error" && (
           <div className="sch-fade" style={{ maxWidth: 640, margin: "0 auto", textAlign: "center", padding: "24px 20px", background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 12 }}>
-            <div style={{ color: C.text, fontSize: 14, marginBottom: 14, lineHeight: 1.6 }}>일정을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</div>
+            <div className="t7" style={{ color: C.text, marginBottom: 14 }}>일정을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</div>
             <button type="button" onClick={() => runSearch(retryForm.current, true)} style={{ ...btnMint, padding: "0 24px" }}>다시 시도</button>
           </div>
         )}
@@ -861,8 +861,8 @@ export default function Schedule() {
         {/* 조회 전 안내 */}
         {status === "idle" && !result && (
           <div style={{ textAlign: "center", padding: "24px 20px", color: C.textMuted }}>
-            <div style={{ fontSize: 40, marginBottom: 12 }}>🎤</div>
-            <div style={{ fontSize: 14, lineHeight: 1.8 }}>예식 날짜와 시간을 선택하면<br />진행 가능한 사회자를 바로 보여드립니다.</div>
+            <div className="t2" style={{ marginBottom: 12 }}>🎤</div>
+            <div className="t7">예식 날짜와 시간을 선택하면<br />진행 가능한 사회자를 바로 보여드립니다.</div>
           </div>
         )}
 
@@ -871,10 +871,10 @@ export default function Schedule() {
           <div className="sch-fade">
             {/* E-1 요약 + 탭 */}
             <div ref={summaryRef} style={{ scrollMarginTop: 84, textAlign: "center", marginBottom: 14, padding: "12px 16px", background: C.card, borderRadius: 12, border: `1px solid ${C.cardBorder}` }}>
-              <div aria-live="polite" style={{ fontSize: 16, fontWeight: 700, color: C.text, lineHeight: 1.5 }}>
+              <div className="t6" aria-live="polite" style={{ color: C.text }}>
                 <span style={{ color: C.mint }}>{formatKoDate(applied.date)}{applied.time ? ` ${timeLabel(applied.time)}` : ""}</span><span className="sch-sum-dot"> · </span><span className="sch-sum-cnt">상담 가능한 사회자 {avail.length}명</span>
               </div>
-              {applied.venue.trim() && <div style={{ fontSize: 12, color: C.textSub, marginTop: 4 }}>{applied.venue.trim()}</div>}
+              {applied.venue.trim() && <div className="t7" style={{ color: C.textSub, marginTop: 4 }}>{applied.venue.trim()}</div>}
             </div>
 
             <div role="tablist" aria-label="시간대" style={{ display: "flex", gap: 6, marginBottom: 12, overflowX: "auto" }}>
@@ -882,31 +882,31 @@ export default function Schedule() {
                 const on = activeTab === key;
                 const cnt = (result.available[key] || []).length;
                 return (
-                  <button key={key} type="button" role="tab" aria-selected={on} onClick={() => changeTab(key)}
-                    style={{ flex: "1 0 auto", minWidth: 0, minHeight: 52, background: on ? GRAD : C.card, border: on ? "none" : `1.5px solid ${C.cardBorder}`, borderRadius: 12, color: on ? "#fff" : C.textSub, fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", lineHeight: 1.4, boxShadow: on ? "0 4px 15px rgba(91,181,162,0.25)" : "none", padding: "0 8px" }}>
+                  <button className="t8" key={key} type="button" role="tab" aria-selected={on} onClick={() => changeTab(key)}
+                    style={{ flex: "1 0 auto", minWidth: 0, minHeight: 52, background: on ? GRAD : C.card, border: on ? "none" : `1.5px solid ${C.cardBorder}`, borderRadius: 12, color: on ? "#fff" : C.textSub, cursor: "pointer", boxShadow: on ? "0 4px 15px rgba(91,181,162,0.25)" : "none", padding: "0 8px" }}>
                     {result.labels[key]}<br />
-                    <span style={{ fontSize: 11, background: "rgba(255,255,255,0.2)", borderRadius: 10, padding: "1px 6px" }}>가능 {cnt}명</span>
+                    <span className="t7" style={{ background: "rgba(255,255,255,0.2)", borderRadius: 10, padding: "1px 6px" }}>가능 {cnt}명</span>
                   </button>
                 );
               })}
             </div>
 
             {applied.time && activeTab === tabForTime(applied.time) && activeTab !== "other" && (
-              <div style={{ textAlign: "center", fontSize: 12, color: C.textSub, marginBottom: 12, lineHeight: 1.6 }}>
+              <div className="t7" style={{ textAlign: "center", color: C.textSub, marginBottom: 12 }}>
                 선택하신 시간 앞뒤 2시간 이내에 예식이 있는 사회자는 제외했습니다.
               </div>
             )}
 
             {/* E-2 지역 안내 */}
             {applied.region !== "seoul" && (
-              <div style={{ background: "rgba(91,181,162,0.08)", border: `1px solid ${C.mintBorder}`, borderRadius: 10, padding: "10px 14px", marginBottom: 12, fontSize: 12, color: "#a7d9d0", lineHeight: 1.7 }}>
+              <div className="t7" style={{ background: "rgba(91,181,162,0.08)", border: `1px solid ${C.mintBorder}`, borderRadius: 10, padding: "10px 14px", marginBottom: 12, color: "#a7d9d0" }}>
                 선택하신 지역은 이동 시간을 반영해 상담 시 최종 확인해 드립니다.
               </div>
             )}
 
             {/* E-3 예식장 경험 */}
             {venueHit && venueHit.count >= 1 && (
-              <div style={{ textAlign: "center", fontSize: 13, color: C.text, marginBottom: 12, lineHeight: 1.6 }}>
+              <div className="t7" style={{ textAlign: "center", color: C.text, marginBottom: 12 }}>
                 이너스뮤직은 {venueHit.name}에서 {venueHit.count}회 예식을 진행했습니다.
               </div>
             )}
@@ -914,10 +914,10 @@ export default function Schedule() {
             {/* E-4 품질 안내 */}
             <div style={{ display: "flex", alignItems: "flex-start", gap: 0, marginBottom: 14, padding: "12px 14px", background: C.card, border: `1px solid ${C.mintBorder}`, borderLeft: `4px solid ${C.mint}`, borderRadius: 12 }}>
               <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: 15, fontWeight: 800, color: "#fff", marginBottom: 6 }}>이 시간대 상담 가능한 사회자</div>
-                <div style={{ fontSize: 12.5, color: "#cbd5e1", lineHeight: 1.7, wordBreak: "keep-all" }}>
+                <div className="t6" style={{ color: "#fff", marginBottom: 6 }}>이 시간대 상담 가능한 사회자</div>
+                <div className="t7" style={{ color: "#cbd5e1", wordBreak: "keep-all" }}>
                   원하셨던 사회자가 마감이어도 괜찮습니다.<br />
-                  아래 사회자 모두 <span style={{ color: C.mint, fontWeight: 700 }}>동일한 기준으로 검증</span>된 분들입니다. 이너스뮤직은 특정 한 명이 아닌, 전체 진행 품질을 책임집니다.
+                  아래 사회자 모두 <span style={{ color: C.mint, fontWeight: 600 }}>동일한 기준으로 검증</span>된 분들입니다. 이너스뮤직은 특정 한 명이 아닌, 전체 진행 품질을 책임집니다.
                 </div>
               </div>
             </div>
@@ -925,9 +925,9 @@ export default function Schedule() {
             {/* E-5 카드 리스트 */}
             {avail.length === 0 ? (
               <div className="sch-fade" style={{ textAlign: "center", padding: "28px 20px", background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 14 }}>
-                <div style={{ fontSize: 14, color: C.text, marginBottom: 14, lineHeight: 1.6 }}>이 시간대는 상담으로 일정을 조율해 드립니다.</div>
-                <a href={emptyHref} onClick={() => kakaoTrack("empty")} {...linkTarget}
-                  style={{ ...btnBase, minHeight: 48, padding: "0 24px", background: "#FEE500", color: "#3A1D1D", fontSize: 14 }}>
+                <div className="t7" style={{ color: C.text, marginBottom: 14 }}>이 시간대는 상담으로 일정을 조율해 드립니다.</div>
+                <a className="b2" href={emptyHref} onClick={() => kakaoTrack("empty")} {...linkTarget}
+                  style={{ ...btnBase, minHeight: 48, padding: "0 24px", background: "#FEE500", color: "#3A1D1D" }}>
                   카카오톡으로 상담하기
                 </a>
               </div>
@@ -941,7 +941,7 @@ export default function Schedule() {
 
             {/* E-6 마감 현황 */}
             {result.assignedCount > 0 && (
-              <div style={{ textAlign: "center", fontSize: 12, color: "#8492a6", marginTop: 18 }}>
+              <div className="t7" style={{ textAlign: "center", color: "#8492a6", marginTop: 18 }}>
                 이 날 이미 {result.assignedCount}건의 예식 진행이 확정되었습니다.
               </div>
             )}
@@ -953,23 +953,23 @@ export default function Schedule() {
       {barOn && (
         <div ref={barRef} style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 90, background: "rgba(10,15,30,0.97)", backdropFilter: "blur(12px)", borderTop: `1px solid ${C.cardBorder}`, padding: "10px 12px calc(8px + env(safe-area-inset-bottom))" }}>
           <div style={{ maxWidth: 640, margin: "0 auto", display: "flex", alignItems: "center", gap: 8 }}>
-            {shortlist.length > 0 && <span style={{ fontSize: 12.5, fontWeight: 700, color: C.mint, whiteSpace: "nowrap", flexShrink: 0 }}>후보 {shortlist.length}명 ·</span>}
+            {shortlist.length > 0 && <span className="t8" style={{ color: C.mint, whiteSpace: "nowrap", flexShrink: 0 }}>후보 {shortlist.length}명 ·</span>}
             {shortlist.length >= 2 && (
               <button type="button" onClick={openCompare} style={{ ...btnGhost, padding: "0 10px", flexShrink: 0, borderColor: C.mintBorder, color: "#a7d9d0" }}>비교하기</button>
             )}
-            <a href={barHref} onClick={() => kakaoTrack("bar")} {...linkTarget}
-              style={{ ...btnBase, flex: 1, minWidth: 0, minHeight: 46, padding: "0 10px", background: "#FEE500", color: "#3A1D1D", fontSize: 14 }}>
+            <a className="b2" href={barHref} onClick={() => kakaoTrack("bar")} {...linkTarget}
+              style={{ ...btnBase, flex: 1, minWidth: 0, minHeight: 46, padding: "0 10px", background: "#FEE500", color: "#3A1D1D" }}>
               이 조건으로 상담 신청
             </a>
           </div>
-          <div style={{ textAlign: "center", fontSize: 10.5, color: "#8492a6", marginTop: 6 }}>카카오톡으로 연결됩니다 · 상담 시간 오전 10시~오후 7시 (점심 1~2시)</div>
+          <div className="t7" style={{ textAlign: "center", color: "#8492a6", marginTop: 6 }}>카카오톡으로 연결됩니다 · 상담 시간 오전 10시~오후 7시 (점심 1~2시)</div>
         </div>
       )}
 
       {/* 토스트 */}
       {toast && (
-        <div role="status" aria-live="polite" className="sch-fade"
-          style={{ position: "fixed", left: "50%", transform: "translateX(-50%)", bottom: "calc(var(--sch-bar-h,0px) + 24px)", zIndex: 450, maxWidth: "calc(100vw - 32px)", padding: "11px 18px", background: "#1e293b", border: `1px solid ${C.mintBorder}`, borderRadius: 10, color: "#fff", fontSize: 13, fontWeight: 600, boxShadow: "0 8px 24px rgba(0,0,0,0.4)", textAlign: "center" }}>
+        <div role="status" aria-live="polite" className="t7 sch-fade"
+          style={{ position: "fixed", left: "50%", transform: "translateX(-50%)", bottom: "calc(var(--sch-bar-h,0px) + 24px)", zIndex: 450, maxWidth: "calc(100vw - 32px)", padding: "11px 18px", background: "#1e293b", border: `1px solid ${C.mintBorder}`, borderRadius: 10, color: "#fff", boxShadow: "0 8px 24px rgba(0,0,0,0.4)", textAlign: "center" }}>
           {toast}
         </div>
       )}
@@ -983,8 +983,8 @@ export default function Schedule() {
       {profile && <McProfileModal profile={profile} onClose={() => setProfile(null)} />}
 
       {/* 카카오톡 플로팅 버튼 */}
-      <a className="sch-kakao-fab" href={KAKAO_URL} target="_blank" rel="noopener noreferrer"
-        style={{ position: "fixed", bottom: 24, right: 20, display: "flex", alignItems: "center", gap: 8, padding: "12px 18px", minHeight: 44, boxSizing: "border-box", background: "#FEE500", borderRadius: 28, color: "#3A1D1D", fontSize: 13, fontWeight: 700, textDecoration: "none", boxShadow: "0 4px 16px rgba(0,0,0,0.3)", zIndex: 100, whiteSpace: "nowrap" }}>
+      <a className="b2 sch-kakao-fab" href={KAKAO_URL} target="_blank" rel="noopener noreferrer"
+        style={{ position: "fixed", bottom: 24, right: 20, display: "flex", alignItems: "center", gap: 8, padding: "12px 18px", minHeight: 44, boxSizing: "border-box", background: "#FEE500", borderRadius: 28, color: "#3A1D1D", textDecoration: "none", boxShadow: "0 4px 16px rgba(0,0,0,0.3)", zIndex: 100, whiteSpace: "nowrap" }}>
         💬 카카오 상담
       </a>
     </div>

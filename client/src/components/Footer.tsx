@@ -7,11 +7,11 @@ export default function Footer() {
           <div>
             <span
               className="text-xl tracking-[0.2em] text-white"
-              style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 600 }}
+              style={{ fontFamily: "var(--font-display-en)", fontWeight: 600 }}
             >
               INUS MUSIC
             </span>
-            <p className="mt-3 text-white/40 text-xs leading-relaxed">
+            <p className="t7 mt-3 text-white/65">
               이너스뮤직 | 웨딩 전문 브랜드
               <br />
               사회자를 비교하고, 직접 선택하실 수 있습니다.
@@ -20,7 +20,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-white/60 text-xs tracking-wider uppercase mb-4">Quick Links</h4>
+            <h4 className="t8 caps text-white/65 uppercase mb-4">Quick Links</h4>
             <div className="space-y-2">
               {[
                 { label: "메인", href: "#hero" },
@@ -32,7 +32,7 @@ export default function Footer() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="block text-white/40 text-sm hover:text-[#5BB5A2] transition-colors"
+                  className="b2 block text-white/85 hover:text-[#5BB5A2] transition-colors"
                 >
                   {link.label}
                 </a>
@@ -47,7 +47,7 @@ export default function Footer() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block text-white/40 text-sm hover:text-[#5BB5A2] transition-colors"
+                  className="b2 block text-white/85 hover:text-[#5BB5A2] transition-colors"
                 >
                   {link.label}
                 </a>
@@ -57,8 +57,8 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-white/60 text-xs tracking-wider uppercase mb-4">Contact</h4>
-            <div className="space-y-2 text-white/40 text-sm">
+            <h4 className="t8 caps text-white/65 uppercase mb-4">Contact</h4>
+            <div className="t7 space-y-2 text-white/65">
               <p>이메일: inusmusics@naver.com</p>
               <p>TEL: 02-423-2772</p>
               <a
@@ -69,7 +69,7 @@ export default function Footer() {
               >
                 카카오톡 상담 →
               </a>
-              <div className="mt-4 flex items-center gap-4 text-xs">
+              <div className="t7 mt-4 flex items-center gap-4">
                 {[
                   { label: "HOME", href: "https://www.inusmusic.com/" },
                   { label: "INSTAGRAM", href: "https://www.instagram.com/inusmusic/" },
@@ -80,7 +80,7 @@ export default function Footer() {
                     href={l.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="tracking-[0.14em] text-white/40 hover:text-[#d4b896] transition-colors"
+                    className="text-white/40 hover:text-[#d4b896] transition-colors"
                   >
                     {l.label}
                   </a>
@@ -92,7 +92,7 @@ export default function Footer() {
 
         {/* 사업자 정보 */}
         <div className="mt-10 pt-8 border-t border-white/5">
-          <div className="text-white/30 text-xs leading-relaxed space-y-1">
+          <div className="t7 text-white/65 space-y-1">
             <p>대표자: 신유진 | 사업자등록번호: 299-90-00178</p>
             <p>사무실 주소: 서울 광진구 자양로 165 4층</p>
             <p>TEL: 02-423-2772</p>
@@ -101,10 +101,10 @@ export default function Footer() {
 
         {/* Bottom */}
         <div className="mt-8 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-white/30 text-xs">
+          <p className="t7 text-white/65">
             © 2015-2026 INUS MUSIC. All rights reserved.
           </p>
-          <p className="text-white/20 text-xs">
+          <p className="t7 text-white/65">
             Premium Wedding Host Brand
           </p>
         </div>

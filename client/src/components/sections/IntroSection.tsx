@@ -19,28 +19,25 @@ export default function IntroSection() {
         {/* 헤드라인 */}
         <div ref={anim1.ref} className={`fade-up ${anim1.isVisible ? "visible" : ""}`}>
           <span
-            className="text-[#d4b896] text-[11px] sm:text-xs tracking-[0.3em] uppercase"
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="lbl text-[#d4b896] uppercase"
           >
             Since 2015 &middot; Trusted Experience
           </span>
           <h2
-            className="mt-4 text-white text-xl sm:text-3xl md:text-4xl leading-snug break-keep"
-            style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+            className="t2 mt-4 text-white break-keep"
           >
             검증된 웨딩 전문 브랜드,
             <br className="sm:hidden" />
             <span className="text-[#5BB5A2]"> 이너스뮤직</span>입니다.
           </h2>
           <p
-            className="mt-5 text-white text-[14px] sm:text-lg leading-relaxed max-w-xl mx-auto break-keep"
-            style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 600 }}
+            className="t5 mt-5 text-white max-w-xl mx-auto break-keep"
           >
             사회자 한 명을 정하는 게 아니라,
             <br />
             <span className="text-[#5BB5A2]">예식에 맞는 한 명을 찾는 것.</span>
           </p>
-          <p className="mt-3 text-white/55 text-[13px] sm:text-base leading-relaxed max-w-xl mx-auto break-keep">
+          <p className="t6 mt-3 text-white/85 max-w-xl mx-auto break-keep">
             <strong className="text-white font-semibold">300회 이상</strong> 실전 경험을 갖춘
             <strong className="text-white font-semibold"> 18인</strong>의 목소리와 진행 영상을 직접 비교하고,{" "}
             <br className="hidden sm:block" />
@@ -51,14 +48,12 @@ export default function IntroSection() {
         {/* 이너스뮤직만의 이유 — 4가지 강점 카드 */}
         <div ref={anim3.ref} className={`mt-10 sm:mt-14 fade-up ${anim3.isVisible ? "visible" : ""}`}>
           <span
-            className="text-[#d4b896] text-[11px] sm:text-xs tracking-[0.3em] uppercase"
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="lbl text-[#d4b896] uppercase"
           >
             Why INUS MUSIC
           </span>
           <h3
-            className="mt-3 text-white text-lg sm:text-2xl leading-snug break-keep"
-            style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+            className="t3 mt-3 text-white break-keep"
           >
             예식마다 다른 분위기,
             <br />
@@ -94,10 +89,10 @@ export default function IntroSection() {
                 style={{ background: "linear-gradient(145deg, rgba(212,184,150,0.06) 0%, rgba(212,184,150,0.02) 100%)", border: "1px solid rgba(212,184,150,0.14)" }}
               >
                 <Icon size={22} style={{ color: "#5BB5A2" }} className="shrink-0" />
-                <p className="mt-3 text-white text-[14px] sm:text-[15px] font-semibold break-keep" style={{ fontFamily: "'Noto Serif KR', serif" }}>
+                <p className="t7 mt-3 text-white break-keep">
                   {title}
                 </p>
-                <p className="mt-1.5 text-white/65 text-[12.5px] sm:text-[13.5px] leading-relaxed break-keep">
+                <p className="t7 mt-1.5 text-white/65 break-keep">
                   {desc}
                 </p>
               </div>
@@ -115,8 +110,8 @@ export default function IntroSection() {
             {
               value: (
                 <>
-                  <CountUpNumber targetNumber={PROOF_TOTAL_ROUNDED} duration={2000} className="text-[#d4b896]" style={{ fontFamily: "'Cormorant Garamond', serif" }} />
-                  <span className="text-base sm:text-xl text-white/40 ml-0.5">+</span>
+                  <CountUpNumber targetNumber={PROOF_TOTAL_ROUNDED} duration={2000} className="text-[#d4b896]" style={{ fontFamily: "var(--font-serif-kr)" }} />
+                  <span className="t5 text-white/85 ml-0.5">+</span>
                 </>
               ),
               en: "Reviews",
@@ -125,8 +120,8 @@ export default function IntroSection() {
             {
               value: (
                 <>
-                  <CountUpNumber targetNumber={40000} duration={2000} className="text-[#d4b896]" style={{ fontFamily: "'Cormorant Garamond', serif" }} />
-                  <span className="text-base sm:text-xl text-white/40 ml-0.5">+</span>
+                  <CountUpNumber targetNumber={40000} duration={2000} className="text-[#d4b896]" style={{ fontFamily: "var(--font-serif-kr)" }} />
+                  <span className="t5 text-white/85 ml-0.5">+</span>
                 </>
               ),
               en: "Couples",
@@ -139,15 +134,14 @@ export default function IntroSection() {
               style={{ borderLeft: i === 0 ? "none" : "1px solid rgba(212,184,150,0.14)" }}
             >
               <p
-                className="text-[#d4b896] text-[26px] sm:text-4xl font-bold tracking-tight leading-none"
-                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                className="n1 text-[#d4b896]"
               >
                 {s.value}
               </p>
-              <p className="text-white/30 text-[9px] sm:text-[11px] tracking-[0.2em] uppercase mt-2" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+              <p className="lbl text-white/65 uppercase mt-2">
                 {s.en}
               </p>
-              <p className="text-white text-[11px] sm:text-sm font-medium mt-1 break-keep" style={{ fontFamily: "'Noto Serif KR', serif" }}>
+              <p className="t7 text-white mt-1 break-keep">
                 {s.label}
               </p>
             </div>
@@ -168,7 +162,7 @@ export default function IntroSection() {
                 style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)" }}
               >
                 <Icon size={16} style={{ color: GOLD }} className="shrink-0" />
-                <span className="text-white/85 text-[12.5px] sm:text-sm" style={{ fontFamily: "'Noto Serif KR', serif" }}>
+                <span className="t7 text-white/85">
                   {label}
                 </span>
               </div>

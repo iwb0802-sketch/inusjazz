@@ -48,14 +48,12 @@ export default function RecommendSection() {
         {/* Header */}
         <div ref={anim1.ref} className={`text-center mb-14 sm:mb-18 fade-up ${anim1.isVisible ? "visible" : ""}`}>
           <span
-            className="text-[#d4b896] text-xs sm:text-sm tracking-[0.3em] uppercase"
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="lbl text-[#d4b896] uppercase"
           >
             WHO WE RECOMMEND
           </span>
           <h2
-            className="mt-4 text-white text-2xl sm:text-3xl md:text-4xl leading-snug"
-            style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+            className="t2 mt-4 text-white"
           >
             이런 분들께<br className="sm:hidden" /> <span className="text-[#d4b896]">전문 사회자</span>를 추천드립니다
           </h2>
@@ -87,18 +85,17 @@ export default function RecommendSection() {
                       style={{ background: "rgba(212,184,150,0.1)", border: "1px solid rgba(212,184,150,0.25)" }}>
                       <item.icon size={19} className="text-[#d4b896]" />
                     </div>
-                    <span className="text-[#d4b896]/60 text-[10px] tracking-widest" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                    <span className="t7 text-[#d4b896]/60">
                       0{i + 1}
                     </span>
                   </div>
                   <div className="pt-1">
                     <h3
-                      className="text-white text-sm sm:text-base font-semibold leading-snug"
-                      style={{ fontFamily: "'Noto Serif KR', serif" }}
+                      className="t3 en text-white"
                     >
                       {item.title}
                     </h3>
-                    <p className="text-white/45 text-xs sm:text-sm mt-2 leading-relaxed">
+                    <p className="t7 text-white/65 mt-2">
                       {item.sub}
                     </p>
                   </div>
@@ -112,7 +109,7 @@ export default function RecommendSection() {
         <div ref={anim3.ref} className={`fade-up ${anim3.isVisible ? "visible" : ""}`}>
           <div className="mt-14 sm:mt-18 text-center">
             <div className="w-12 h-px bg-[#d4b896]/40 mx-auto mb-8" />
-            <p className="text-white/70 text-sm sm:text-base leading-[1.9] max-w-xl mx-auto break-keep">
+            <p className="t6 text-white/85 max-w-xl mx-auto break-keep">
               이너스뮤직은 <strong className="text-white">친한 지인의 예식이라 생각하는 마음</strong>으로,
               <br className="hidden sm:block" />
               합리적인 예산과 체계적인 설계를 통해

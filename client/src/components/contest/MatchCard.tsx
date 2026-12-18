@@ -89,7 +89,7 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
         {!blind && (
           <span
-            className={`absolute top-3 left-3 text-[10px] tracking-wider px-2 py-1 rounded-full font-medium ${
+            className={`t8 absolute top-3 left-3 px-2 py-1 rounded-full ${
               contestant.tier === "SIGNATURE"
                 ? "bg-[#c9a961] text-black"
                 : contestant.tier === "PREMIUM"
@@ -101,7 +101,7 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
           </span>
         )}
         {blind && (
-          <span className="absolute top-3 left-3 text-[10px] tracking-wider px-2 py-1 rounded-full font-medium bg-white/10 text-white/60">
+          <span className="t8 absolute top-3 left-3 px-2 py-1 rounded-full bg-white/10 text-white/65">
             BLIND
           </span>
         )}
@@ -162,18 +162,18 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
                 <Play size={22} className="text-white fill-white ml-0.5" />
               )}
             </motion.span>
-            <span className="text-[10px] font-semibold text-white/90 tracking-wide bg-black/55 px-2.5 py-1 rounded-full whitespace-nowrap">
+            <span className="t8 text-white/90 bg-black/55 px-2.5 py-1 rounded-full whitespace-nowrap">
               음성 듣기
             </span>
           </button>
         )}
         {loading && (
-          <span className="absolute bottom-16 left-1/2 -translate-x-1/2 text-[10px] text-white/70 bg-black/40 px-2 py-0.5 rounded-full">
+          <span className="t8 absolute bottom-16 left-1/2 -translate-x-1/2 text-white/70 bg-black/40 px-2 py-0.5 rounded-full">
             불러오는 중...
           </span>
         )}
         {playing && !loading && (
-          <span className="absolute bottom-16 left-1/2 -translate-x-1/2 text-[10px] text-white/70 bg-black/40 px-2 py-0.5 rounded-full">
+          <span className="t8 absolute bottom-16 left-1/2 -translate-x-1/2 text-white/70 bg-black/40 px-2 py-0.5 rounded-full">
             목소리 재생중...
           </span>
         )}
@@ -181,8 +181,7 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
         <div className="absolute bottom-0 left-0 right-0 p-4 flex items-end justify-between gap-2">
           {blind ? (
             <h3
-              className="text-2xl text-white/85 font-semibold tracking-widest pointer-events-none"
-              style={{ fontFamily: "'Noto Serif KR', serif" }}
+              className="t3 en text-white/85 pointer-events-none"
             >
               {side === "left" ? "사회자 A" : "사회자 B"}
             </h3>
@@ -190,12 +189,11 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
             <>
               <div className="min-w-0 pointer-events-none">
                 <h3
-                  className="text-2xl text-white font-semibold truncate"
-                  style={{ fontFamily: "'Noto Serif KR', serif" }}
+                  className="t3 en text-white truncate"
                 >
                   {contestant.name}
                 </h3>
-                <p className="text-xs text-white/60 mt-0.5 truncate">{contestant.desc}</p>
+                <p className="t7 text-white/65 mt-0.5 truncate">{contestant.desc}</p>
               </div>
               <button
                 onClick={togglePlay}
@@ -215,7 +213,7 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
                     <Play size={18} className="text-white fill-white ml-0.5" />
                   )}
                 </motion.span>
-                <span className="text-[10px] font-semibold text-white/85 tracking-wide whitespace-nowrap">
+                <span className="t8 text-white/85 whitespace-nowrap">
                   음성 듣기
                 </span>
               </button>
@@ -226,7 +224,7 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
 
       <div className="p-4 flex flex-col gap-3 flex-1">
         {!blind && (
-          <p className="text-xs text-white/75 leading-relaxed line-clamp-2" style={{ fontFamily: "'Noto Sans KR', sans-serif" }}>
+          <p className="t7 text-white/75 line-clamp-2">
             {contestant.highlight}
           </p>
         )}
@@ -234,7 +232,7 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
           <button
             onClick={onSelectWinner}
             disabled={disabled}
-            className="flex-1 py-2.5 rounded-full bg-[#5BB5A2] text-black text-sm font-medium tracking-wide hover:bg-[#6fc5b2] transition-colors disabled:opacity-40"
+            className="b1 flex-1 py-2.5 rounded-full bg-[#5BB5A2] text-black hover:bg-[#6fc5b2] transition-colors disabled:opacity-40"
           >
             사회자 선택
           </button>

@@ -588,14 +588,13 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
         >
           <div>
             <p
-              className="text-[10px] tracking-[0.3em] uppercase"
-              style={{ fontFamily: "'Cormorant Garamond', serif", color: "#d6b16b" }}
+              className="lbl uppercase"
+              style={{ color: "#d6b16b" }}
             >
               MC MATCHING
             </p>
             <h3
-              className="text-white text-base font-bold mt-0.5"
-              style={{ fontFamily: "'Noto Serif KR', serif" }}
+              className="t3 text-white mt-0.5"
             >
               내 조건에 어울리는 사회자 찾기
             </h3>
@@ -632,21 +631,19 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
           >
             {/* 단계 표시 */}
             <p
-              className="text-xs mb-3"
-              style={{ fontFamily: "'Noto Sans KR', sans-serif", color: "rgba(214,177,107,0.6)", letterSpacing: "0.1em" }}
+              className="t7 mb-3"
+              style={{ color: "rgba(214,177,107,0.6)" }}
             >
               {step + 1} / {totalSteps}
             </p>
 
             <h4
-              className="text-white text-lg font-bold mb-2"
-              style={{ fontFamily: "'Noto Serif KR', serif", lineHeight: 1.5 }}
+              className="t3 en text-white mb-2"
             >
               {QUESTIONS[step].question}
             </h4>
             <p
-              className="text-white/40 text-sm mb-7"
-              style={{ fontFamily: "'Noto Sans KR', sans-serif" }}
+              className="t7 text-white/65 mb-7"
             >
               {QUESTIONS[step].sub}
             </p>
@@ -681,9 +678,8 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                     )}
                   </div>
                   <span
-                    className="text-sm font-medium"
+                    className="t7"
                     style={{
-                      fontFamily: "'Noto Sans KR', sans-serif",
                       color: selected === i ? "#fff" : "rgba(255,255,255,0.65)",
                     }}
                   >
@@ -697,19 +693,11 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
             <button
               onClick={handleNext}
               disabled={selected === null}
-              className="w-full mt-6 py-4 flex items-center justify-center gap-2 font-semibold transition-all duration-300"
+              className="b1 w-full mt-6 py-4 flex items-center justify-center gap-2 transition-all duration-300"
               style={{
-                fontFamily: "'Noto Sans KR', sans-serif",
-                fontSize: "14px",
-                letterSpacing: "0.05em",
                 background: selected !== null
                   ? "linear-gradient(135deg, #d6b16b 0%, #c9a55a 100%)"
-                  : "rgba(255,255,255,0.05)",
-                color: selected !== null ? "#0d0d0d" : "rgba(255,255,255,0.2)",
-                borderRadius: "8px",
-                border: "none",
-                cursor: selected !== null ? "pointer" : "not-allowed",
-                boxShadow: selected !== null ? "0 4px 20px rgba(214,177,107,0.3)" : "none",
+                  : "rgba(255,255,255,0.05)", color: selected !== null ? "#0d0d0d" : "rgba(255,255,255,0.2)", borderRadius: "8px", border: "none", cursor: selected !== null ? "pointer" : "not-allowed", boxShadow: selected !== null ? "0 4px 20px rgba(214,177,107,0.3)" : "none",
               }}
             >
               {step < totalSteps - 1 ? "다음" : "결과 보기"}
@@ -732,26 +720,21 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
             <div ref={resultCardRef} style={{ background: "#0d0d0d", padding: "4px" }}>
               <div className="text-center mb-6">
                 <p
-                  className="text-[10px] tracking-[0.3em] uppercase mb-2"
-                  style={{ fontFamily: "'Cormorant Garamond', serif", color: "#d6b16b" }}
+                  className="lbl uppercase mb-2"
+                  style={{ color: "#d6b16b" }}
                 >
                   RESULT
                 </p>
                 <h4
-                  className="text-white text-xl font-bold"
-                  style={{ fontFamily: "'Noto Serif KR', serif" }}
+                  className="t3 text-white"
                 >
                   이런 사회자가 잘 맞을 것 같아요
                 </h4>
                 {reason && (
                   <p
-                    className="mt-3 mx-auto text-sm leading-relaxed px-4 py-3 rounded-lg"
+                    className="t7 mt-3 mx-auto px-4 py-3 rounded-lg"
                     style={{
-                      fontFamily: "'Noto Sans KR', sans-serif",
-                      color: "rgba(214,177,107,0.9)",
-                      background: "rgba(214,177,107,0.08)",
-                      border: "1px solid rgba(214,177,107,0.2)",
-                      maxWidth: "360px",
+                      color: "rgba(214,177,107,0.9)", background: "rgba(214,177,107,0.08)", border: "1px solid rgba(214,177,107,0.2)", maxWidth: "360px",
                     }}
                   >
                     {reason}
@@ -776,14 +759,11 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                   >
                     {/* 순위 */}
                     <div
-                      className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold"
+                      className="t7 w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0"
                       style={{
                         background: i === 0
                           ? "linear-gradient(135deg, #d6b16b, #c9a55a)"
-                          : "rgba(255,255,255,0.08)",
-                        color: i === 0 ? "#0d0d0d" : "rgba(255,255,255,0.4)",
-                        fontFamily: "'Cormorant Garamond', serif",
-                        fontSize: "13px",
+                          : "rgba(255,255,255,0.08)", color: i === 0 ? "#0d0d0d" : "rgba(255,255,255,0.4)",
                       }}
                     >
                       {i + 1}
@@ -801,19 +781,15 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-0.5">
                         <span
-                          className="text-white font-bold"
-                          style={{ fontFamily: "'Noto Serif KR', serif", fontSize: "15px" }}
+                          className="t7 text-white"
                         >
                           {mc.name}
                         </span>
                         {mc.tier === "SIGNATURE" && (
                           <span
-                            className="text-[9px] px-1.5 py-0.5 tracking-widest"
+                            className="t8 px-1.5 py-0.5"
                             style={{
-                              fontFamily: "'Cormorant Garamond', serif",
-                              background: "linear-gradient(135deg, rgba(201,169,97,0.95), rgba(160,130,70,0.95))",
-                              color: "#1a1a1a",
-                              fontWeight: 700,
+                              background: "linear-gradient(135deg, rgba(201,169,97,0.95), rgba(160,130,70,0.95))", color: "#1a1a1a",
                             }}
                           >
                             SIGNATURE
@@ -821,12 +797,9 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                         )}
                         {mc.tier === "PREMIUM" && (
                           <span
-                            className="text-[9px] px-1.5 py-0.5 tracking-widest"
+                            className="t8 px-1.5 py-0.5"
                             style={{
-                              fontFamily: "'Cormorant Garamond', serif",
-                              background: "linear-gradient(135deg, rgba(212,184,150,0.9), rgba(190,155,110,0.9))",
-                              color: "#1a1a1a",
-                              fontWeight: 700,
+                              background: "linear-gradient(135deg, rgba(212,184,150,0.9), rgba(190,155,110,0.9))", color: "#1a1a1a",
                             }}
                           >
                             PREMIUM
@@ -834,8 +807,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                         )}
                       </div>
                       <p
-                        className="text-white/40 text-xs truncate"
-                        style={{ fontFamily: "'Noto Sans KR', sans-serif" }}
+                        className="t7 text-white/65 truncate"
                       >
                         {mc.highlight}
                       </p>
@@ -862,11 +834,9 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
             <div className="flex gap-2 mt-5">
               <button
                 onClick={handleKakaoShare}
-                className="flex items-center justify-center gap-2 w-full py-3 rounded-lg text-sm font-semibold transition-all duration-200 hover:opacity-90"
+                className="b1 flex items-center justify-center gap-2 w-full py-3 rounded-lg transition-all duration-200 hover:opacity-90"
                 style={{
-                  fontFamily: "'Noto Sans KR', sans-serif",
-                  background: "#FEE500",
-                  color: "#3C1E1E",
+                  background: "#FEE500", color: "#3C1E1E",
                 }}
               >
                 <Copy size={13} />
@@ -878,12 +848,9 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
             <div className="flex gap-3 mt-3">
               <button
                 onClick={handleReset}
-                className="flex items-center justify-center gap-2 flex-1 py-3 rounded-lg text-sm transition-all duration-200 hover:opacity-80"
+                className="b1 flex items-center justify-center gap-2 flex-1 py-3 rounded-lg transition-all duration-200 hover:opacity-80"
                 style={{
-                  fontFamily: "'Noto Sans KR', sans-serif",
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(255,255,255,0.1)",
-                  color: "rgba(255,255,255,0.5)",
+                  background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.5)",
                 }}
               >
                 <RotateCcw size={13} />
@@ -893,11 +860,9 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                 href="https://pf.kakao.com/_wxovaM/chat"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 flex-1 py-3 rounded-lg text-sm font-semibold transition-all duration-200 hover:opacity-90"
+                className="b1 flex items-center justify-center gap-2 flex-1 py-3 rounded-lg transition-all duration-200 hover:opacity-90"
                 style={{
-                  fontFamily: "'Noto Sans KR', sans-serif",
-                  background: "#5BB5A2",
-                  color: "#fff",
+                  background: "#5BB5A2", color: "#fff",
                 }}
               >
                 💬 카카오 상담하기
@@ -909,14 +874,9 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
         {/* 토스트 알림 */}
         {toast && (
           <div
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 rounded-full text-sm font-semibold z-[300] pointer-events-none"
+            className="t7 fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 rounded-full z-[300] pointer-events-none"
             style={{
-              fontFamily: "'Noto Sans KR', sans-serif",
-              background: "rgba(214,177,107,0.95)",
-              color: "#0d0d0d",
-              boxShadow: "0 4px 20px rgba(0,0,0,0.4)",
-              animation: "fadeInUp 0.3s ease",
-              whiteSpace: "nowrap",
+              background: "rgba(214,177,107,0.95)", color: "#0d0d0d", boxShadow: "0 4px 20px rgba(0,0,0,0.4)", animation: "fadeInUp 0.3s ease", whiteSpace: "nowrap",
             }}
           >
             {toast}

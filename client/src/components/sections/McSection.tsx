@@ -261,8 +261,8 @@ function IframeModal({ url, onClose }: { url: string; onClose: () => void }) {
         style={{ borderBottom: "1px solid rgba(214,177,107,0.2)", background: "rgba(11,11,11,0.98)" }}
       >
         <span
-          className="text-sm tracking-widest"
-          style={{ fontFamily: "'Cormorant Garamond', serif", color: "#d6b16b" }}
+          className="t7"
+          style={{ color: "#d6b16b" }}
         >
           INUS MUSIC PROFILE
         </span>
@@ -288,7 +288,7 @@ function IframeModal({ url, onClose }: { url: string; onClose: () => void }) {
                 margin: "0 auto 16px",
               }}
             />
-            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 13, letterSpacing: "0.3em", color: "rgba(214,177,107,0.6)" }}>LOADING</p>
+            <p className="t7" style={{ color: "rgba(214,177,107,0.6)" }}>LOADING</p>
           </div>
         </div>
       )}
@@ -431,7 +431,7 @@ function ProfileModal({ mc, onClose, onOpenIframe }: { mc: MC; onClose: () => vo
             }}
           >
             <div
-              className="flex items-center gap-1 text-[11px] sm:text-xs"
+              className="t7 flex items-center gap-1"
               style={{ color: "#d6b16b", animation: "mcScrollBounce 1.4s ease-in-out infinite" }}
             >
               <span>스크롤해서 더보기</span>
@@ -449,7 +449,7 @@ function ProfileModal({ mc, onClose, onOpenIframe }: { mc: MC; onClose: () => vo
             {mc.reviewKeywords.map((kw, i) => (
               <span
                 key={i}
-                className="text-[11px] sm:text-xs font-medium px-2.5 py-1 rounded-full"
+                className="t8 px-2.5 py-1 rounded-full"
                 style={{ color: "#d6b16b", background: "rgba(214,177,107,0.1)", border: "1px solid rgba(214,177,107,0.3)" }}
               >
                 #{kw}
@@ -463,18 +463,13 @@ function ProfileModal({ mc, onClose, onOpenIframe }: { mc: MC; onClose: () => vo
           {mc.name === "이우영" ? (
             <button
               onClick={() => onOpenIframe("/profile-wooyoung.html")}
-              className="relative flex items-center justify-center gap-2 flex-1 py-3.5 overflow-hidden group transition-all duration-300"
+              className="b1 relative flex items-center justify-center gap-2 flex-1 py-3.5 overflow-hidden group transition-all duration-300"
               style={{
-                fontFamily: "'Cormorant Garamond', serif",
-                fontSize: "13px",
-                letterSpacing: "0.2em",
-                background: "linear-gradient(135deg, rgba(214,177,107,0.15) 0%, rgba(214,177,107,0.05) 100%)",
-                border: "1px solid rgba(214,177,107,0.5)",
-                color: "#d6b16b",
+                background: "linear-gradient(135deg, rgba(214,177,107,0.15) 0%, rgba(214,177,107,0.05) 100%)", border: "1px solid rgba(214,177,107,0.5)", color: "#d6b16b",
               }}
             >
               <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: "linear-gradient(135deg, rgba(214,177,107,0.3) 0%, rgba(214,177,107,0.1) 100%)" }} />
-              <span className="relative" style={{ fontFamily: "'Noto Sans KR', sans-serif", fontSize: "13px", letterSpacing: "0.05em", fontWeight: 500 }}>사회자 프로필 자세히 보기</span>
+              <span className="t7 relative">사회자 프로필 자세히 보기</span>
               <ExternalLink size={13} className="relative" />
             </button>
           ) : (
@@ -482,15 +477,9 @@ function ProfileModal({ mc, onClose, onOpenIframe }: { mc: MC; onClose: () => vo
               href={mc.profileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative flex items-center justify-center gap-2 flex-1 py-3.5 overflow-hidden group transition-all duration-300"
+              className="b1 relative flex items-center justify-center gap-2 flex-1 py-3.5 overflow-hidden group transition-all duration-300"
               style={{
-                fontFamily: "'Noto Sans KR', sans-serif",
-                fontSize: "13px",
-                letterSpacing: "0.05em",
-                fontWeight: 500,
-                background: "linear-gradient(135deg, rgba(214,177,107,0.15) 0%, rgba(214,177,107,0.05) 100%)",
-                border: "1px solid rgba(214,177,107,0.5)",
-                color: "#d6b16b",
+                background: "linear-gradient(135deg, rgba(214,177,107,0.15) 0%, rgba(214,177,107,0.05) 100%)", border: "1px solid rgba(214,177,107,0.5)", color: "#d6b16b",
               }}
             >
               <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: "linear-gradient(135deg, rgba(214,177,107,0.3) 0%, rgba(214,177,107,0.1) 100%)" }} />
@@ -502,8 +491,8 @@ function ProfileModal({ mc, onClose, onOpenIframe }: { mc: MC; onClose: () => vo
             href="https://pf.kakao.com/_wxovaM/chat"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-1.5 flex-1 py-3 text-white text-sm font-semibold tracking-wide transition-all duration-300 hover:opacity-90 rounded-sm"
-            style={{ background: "#5BB5A2", fontFamily: "'Noto Sans KR', sans-serif" }}
+            className="b1 flex items-center justify-center gap-1.5 flex-1 py-3 text-white transition-all duration-300 hover:opacity-90 rounded-sm"
+            style={{ background: "#5BB5A2" }}
           >
             💬 카카오 상담하기
           </a>
@@ -620,7 +609,7 @@ export default function McSection() {
               >
                 <span className="vov-cta-inner relative flex items-center gap-2 px-4 py-2.5 sm:px-5 rounded-full overflow-hidden">
                   <Crown size={15} className="shrink-0 vov-crown" style={{ color: "#d4b896" }} />
-                  <span className="relative z-10 text-white/80 text-xs sm:text-sm leading-snug break-keep text-left">
+                  <span className="t6 relative z-10 text-white/85 break-keep text-left">
                     사회자의 영상·음성을 확인하기 전,
                     <br className="sm:hidden" />
                     {" "}<span className="vov-word">VOTE ON VOICE</span>에 먼저 참여해 보세요.
@@ -635,18 +624,16 @@ export default function McSection() {
             </div>
 
             <span
-              className="text-[#d4b896] text-xs sm:text-sm tracking-[0.3em] uppercase"
-              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              className="lbl text-[#d4b896] uppercase"
             >
               INUS MUSIC MCs
             </span>
             <h2
-              className="mt-4 text-white text-2xl sm:text-3xl md:text-4xl"
-              style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+              className="t2 mt-4 text-white"
             >
               전문 사회자를 <span className="text-[#5BB5A2]">직접 선택</span>하세요
             </h2>
-            <p className="mt-4 text-white/50 text-sm sm:text-base">
+            <p className="t6 mt-4 text-white/85">
               고객님들이 가장 많이 선택한 TOP 사회자들입니다
             </p>
 
@@ -656,12 +643,11 @@ export default function McSection() {
                   <button
                     key={filter}
                     onClick={() => handleFilterChange(filter)}
-                    className={`flex-shrink-0 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm tracking-wider transition-all duration-300 border ${
+                    className={`b2 flex-shrink-0 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full transition-all duration-300 border ${
                       activeFilter === filter
                         ? "bg-[#5BB5A2] border-[#5BB5A2] text-white shadow-lg shadow-[#5BB5A2]/20"
-                        : "bg-transparent border-white/20 text-white/60 hover:border-[#5BB5A2]/50 hover:text-white/90"
+                        : "bg-transparent border-white/20 text-white/85 hover:border-[#5BB5A2]/50 hover:text-white/90"
                     }`}
-                    style={{ fontFamily: "'Noto Sans KR', sans-serif" }}
                   >
                     {filter}
                   </button>
@@ -682,11 +668,9 @@ export default function McSection() {
               }`}
             >
               <p
-                className="text-white/80 text-[13px] sm:text-sm leading-relaxed max-w-md px-5 py-2.5 rounded-2xl text-center break-keep"
+                className="t7 text-white/80 max-w-md px-5 py-2.5 rounded-2xl text-center break-keep"
                 style={{
-                  fontFamily: "'Noto Sans KR', sans-serif",
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(91,181,162,0.25)",
+                  background: "rgba(255,255,255,0.05)", border: "1px solid rgba(91,181,162,0.25)",
                 }}
               >
                 {STYLE_DESCRIPTIONS[activeFilter] || ""}
@@ -797,7 +781,7 @@ export default function McSection() {
                             <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
                           </svg>
                         </div>
-                        <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "11px", letterSpacing: "0.25em", color: "rgba(212,184,150,0.4)" }}>PROFILE</span>
+                        <span className="t7" style={{ color: "rgba(212,184,150,0.4)" }}>PROFILE</span>
                       </div>
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#161616] via-[#161616]/30 to-transparent" />
@@ -808,14 +792,9 @@ export default function McSection() {
                   <div className="absolute top-3 left-3 max-w-[62%]">
                     {mc.tier === "SIGNATURE" ? (
                       <span
-                        className="inline-flex items-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 text-[8.5px] sm:text-[10px] tracking-[0.08em] sm:tracking-[0.2em] uppercase whitespace-nowrap"
+                        className="lbl inline-flex items-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 uppercase whitespace-nowrap"
                         style={{
-                          fontFamily: "'Cormorant Garamond', serif",
-                          background: "linear-gradient(135deg, #0a0a0a 0%, #000000 100%)",
-                          border: "1px solid #c9a961",
-                          color: "#c9a961",
-                          fontWeight: 700,
-                          boxShadow: "0 2px 14px rgba(201,169,97,0.3), inset 0 1px 0 rgba(201,169,97,0.15)",
+                          background: "linear-gradient(135deg, #0a0a0a 0%, #000000 100%)", border: "1px solid #c9a961", color: "#c9a961", boxShadow: "0 2px 14px rgba(201,169,97,0.3), inset 0 1px 0 rgba(201,169,97,0.15)",
                         }}
                       >
                         <Crown size={10} className="shrink-0" style={{ color: "#c9a961" }} />
@@ -823,26 +802,18 @@ export default function McSection() {
                       </span>
                     ) : mc.tier === "PREMIUM" ? (
                       <span
-                        className="inline-flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 text-[8.5px] sm:text-[10px] tracking-[0.05em] sm:tracking-[0.25em] uppercase whitespace-nowrap"
+                        className="t8 caps inline-flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 uppercase whitespace-nowrap"
                         style={{
-                          fontFamily: "'Cormorant Garamond', serif",
-                          background: "linear-gradient(135deg, rgba(212,184,150,0.95) 0%, rgba(190,155,110,0.95) 100%)",
-                          color: "#1a1a1a",
-                          fontWeight: 700,
-                          boxShadow: "0 2px 12px rgba(212,184,150,0.35)",
+                          background: "linear-gradient(135deg, rgba(212,184,150,0.95) 0%, rgba(190,155,110,0.95) 100%)", color: "#1a1a1a", boxShadow: "0 2px 12px rgba(212,184,150,0.35)",
                         }}
                       >
                         ✦ PREMIUM
                       </span>
                     ) : (
                       <span
-                        className="inline-flex items-center gap-1 px-3 py-1.5 text-[10px] tracking-[0.25em] uppercase"
+                        className="lbl inline-flex items-center gap-1 px-3 py-1.5 uppercase"
                         style={{
-                          fontFamily: "'Cormorant Garamond', serif",
-                          background: "rgba(11,11,11,0.80)",
-                          border: "1px solid rgba(212,184,150,0.45)",
-                          color: "#d4b896",
-                          backdropFilter: "blur(8px)",
+                          background: "rgba(11,11,11,0.80)", border: "1px solid rgba(212,184,150,0.45)", color: "#d4b896", backdropFilter: "blur(8px)",
                         }}
                       >
                         BEST
@@ -880,7 +851,8 @@ export default function McSection() {
                             WebkitBackdropFilter: "blur(20px)",
                             borderRadius: "6px",
                             padding: "7px 12px",
-                            whiteSpace: "nowrap",
+                            width: "max-content",
+                            maxWidth: "min(260px, 45vw)",
                             border: "1px solid rgba(212,184,150,0.25)",
                             boxShadow: "0 8px 24px rgba(0,0,0,0.5)",
                             pointerEvents: "none",
@@ -891,8 +863,8 @@ export default function McSection() {
                             gap: "6px",
                           }}
                         >
-                          <span style={{ color: "#d4b896", fontSize: "10px" }}>▶</span>
-                          <span style={{ fontFamily: "'Noto Sans KR', sans-serif", fontSize: "11px", color: "rgba(255,255,255,0.80)", letterSpacing: "0.02em" }}>클릭하면 목소리를 들을 수 있어요</span>
+                          <span className="t7" style={{ color: "#d4b896" }}>▶</span>
+                          <span className="t7" style={{ color: "rgba(255,255,255,0.80)" }}>클릭하면 목소리를 들을 수 있어요</span>
                           {/* 말풍선 꼬리 */}
                           <div style={{
                             position: "absolute",
@@ -936,16 +908,9 @@ export default function McSection() {
                       {mc.styles.slice(0, 3).map((style) => (
                         <span
                           key={style}
-                          className="inline-flex items-center flex-shrink-0 px-1.5 py-0.5"
+                          className="t7 inline-flex items-center flex-shrink-0 px-1.5 py-0.5"
                           style={{
-                            fontFamily: "'Noto Sans KR', sans-serif",
-                            fontSize: "9px",
-                            letterSpacing: "0.02em",
-                            background: "rgba(11,11,11,0.75)",
-                            border: "1px solid rgba(214,177,107,0.4)",
-                            color: "#d4b896",
-                            backdropFilter: "blur(4px)",
-                            whiteSpace: "nowrap",
+                            background: "rgba(11,11,11,0.75)", border: "1px solid rgba(214,177,107,0.4)", color: "#d4b896", backdropFilter: "blur(4px)", whiteSpace: "nowrap",
                           }}
                         >
                           {style}
@@ -953,24 +918,23 @@ export default function McSection() {
                       ))}
                     </div>
                     <h3
-                      className="text-white text-lg sm:text-xl font-bold"
-                      style={{ fontFamily: "'Noto Serif KR', serif" }}
+                      className="t3 en text-white"
                     >
                       {mc.name}
                     </h3>
-                    <p className="text-white/50 text-xs sm:text-sm mt-0.5">{mc.desc}</p>
+                    <p className="t7 text-white/65 mt-0.5">{mc.desc}</p>
                   </div>
                 </div>
 
                 {/* Info */}
                 <div className="p-3 sm:p-4 flex flex-col flex-1">
-                  <p className="text-white/60 text-xs sm:text-sm leading-relaxed mb-3">
+                  <p className="t7 text-white/65 mb-3">
                     {mc.highlight}
                   </p>
 
                   <div className="space-y-1.5 mb-4 flex-1">
                     {mc.tags.slice(0, 2).map((tag, j) => (
-                      <div key={j} className="flex items-center gap-2 text-white/50 text-xs">
+                      <div key={j} className="t7 flex items-center gap-2 text-white/65">
                         <span className="w-0.5 h-0.5 rounded-full bg-[#5BB5A2] flex-shrink-0" />
                         {tag}
                       </div>
@@ -998,15 +962,9 @@ export default function McSection() {
                       if (profileMap[mc.name]) setIframeUrl(profileMap[mc.name]);
                       else setSelectedMc(mc);
                     }}
-                    className="mt-auto relative flex items-center justify-center gap-2 w-full py-3 overflow-hidden group transition-all duration-300 hover:-translate-y-0.5"
+                    className="t8 mt-auto relative flex items-center justify-center gap-2 w-full py-3 overflow-hidden group transition-all duration-300 hover:-translate-y-0.5"
                     style={{
-                      fontFamily: "'Noto Sans KR', sans-serif",
-                      fontSize: "12px",
-                      letterSpacing: "0.05em",
-                      fontWeight: 500,
-                      background: "linear-gradient(135deg, rgba(212,184,150,0.12) 0%, rgba(212,184,150,0.04) 100%)",
-                      border: "1px solid rgba(212,184,150,0.40)",
-                      color: "#d4b896",
+                      background: "linear-gradient(135deg, rgba(212,184,150,0.12) 0%, rgba(212,184,150,0.04) 100%)", border: "1px solid rgba(212,184,150,0.40)", color: "#d4b896",
                     }}
                     onMouseEnter={e => {
                       (e.currentTarget as HTMLButtonElement).style.background = "linear-gradient(135deg, rgba(212,184,150,0.28) 0%, rgba(212,184,150,0.12) 100%)";
@@ -1035,12 +993,9 @@ export default function McSection() {
                 type="button"
                 onClick={() => setExpanded((v) => !v)}
                 aria-expanded={expanded}
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 text-[13px] sm:text-sm transition-colors duration-300 hover:bg-[#d4b896]/10"
+                className="b1 inline-flex items-center justify-center gap-2 min-h-[48px] px-7 transition-colors duration-300 hover:bg-[#d4b896]/10"
                 style={{
-                  fontFamily: "'Noto Sans KR', sans-serif",
-                  border: "1px solid rgba(212,184,150,0.45)",
-                  color: "#d4b896",
-                  letterSpacing: "0.04em",
+                  border: "1px solid rgba(212,184,150,0.45)", color: "#d4b896",
                 }}
               >
                 {expanded
@@ -1104,8 +1059,8 @@ export default function McSection() {
           background: linear-gradient(135deg, #e0c188 0%, #cba55f 100%);
           color: #14100a;
           font-size: 14px;
-          font-weight: 800;
-          font-family: 'Noto Sans KR', sans-serif;
+          font-weight: 600;
+          font-family: var(--font-sans);
           letter-spacing: 0.01em;
           text-decoration: none;
           border: 1px solid rgba(255,255,255,0.18);
@@ -1142,7 +1097,7 @@ export default function McSection() {
 
         .vov-word {
           color: #5BB5A2;
-          font-weight: 700;
+          font-weight: 600;
           letter-spacing: 0.04em;
         }
 

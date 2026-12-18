@@ -44,7 +44,7 @@ export default function FloatingKakao() {
             showKakaoTooltip ? "opacity-100 translate-x-0" : "opacity-0 translate-x-2 pointer-events-none"
           }`}
         >
-          <div className="relative bg-[#0d0d0d] text-white text-xs sm:text-sm px-4 py-2.5 rounded-sm whitespace-nowrap shadow-lg">
+          <div className="t7 relative bg-[#0d0d0d] text-white px-4 py-2.5 rounded-sm whitespace-nowrap shadow-lg">
             실시간 문의하기
             <div className="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2 rotate-45 w-2 h-2 bg-[#0d0d0d]" />
           </div>
@@ -80,7 +80,7 @@ export default function FloatingKakao() {
               showMcTooltip ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2 pointer-events-none"
             }`}
           >
-            <div className="relative bg-[#0d0d0d] text-white text-xs sm:text-sm px-4 py-2.5 rounded-sm whitespace-nowrap shadow-lg">
+            <div className="t7 relative bg-[#0d0d0d] text-white px-4 py-2.5 rounded-sm whitespace-nowrap shadow-lg">
               사회자 프로필 보러가기
               <div className="absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 rotate-45 w-2 h-2 bg-[#0d0d0d]" />
             </div>

@@ -37,6 +37,15 @@ export interface ShareCardData {
 }
 
 export async function buildShareCard(data: ShareCardData): Promise<Blob | null> {
+  try {
+    const sample = `${data.championName} ${data.highlight} ${data.monthLabel} 이번 회차 챔피언 사회자 0123456789`;
+    await Promise.all([
+      document.fonts.load("500 20px 'Pretendard Variable'", sample),
+      document.fonts.load("600 22px 'Pretendard Variable'", sample),
+      document.fonts.load("400 26px 'Pretendard Variable'", sample),
+      document.fonts.load("500 56px 'Noto Serif KR'", sample),
+    ]);
+  } catch {}
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;
@@ -60,7 +69,7 @@ export async function buildShareCard(data: ShareCardData): Promise<Blob | null> 
   // 상단 로고 텍스트
   ctx.textAlign = "center";
   ctx.fillStyle = "#d4b896";
-  ctx.font = "600 22px 'Noto Sans KR', sans-serif";
+  ctx.font = "600 22px 'Pretendard Variable', Pretendard, sans-serif";
   ctx.fillText("INUSMUSIC · VOTE ON VOICE", W / 2, 92);
 
   ctx.font = "600 64px 'Cormorant Garamond', serif";
@@ -106,17 +115,17 @@ export async function buildShareCard(data: ShareCardData): Promise<Blob | null> 
   ctx.stroke();
 
   // 라벨
-  ctx.font = "500 20px 'Noto Sans KR', sans-serif";
+  ctx.font = "500 20px 'Pretendard Variable', Pretendard, sans-serif";
   ctx.fillStyle = "#d4b896";
   ctx.fillText("이번 회차 챔피언", cx, cy + r + 66);
 
   // 이름
-  ctx.font = "700 56px 'Noto Serif KR', serif";
+  ctx.font = "500 56px 'Noto Serif KR', serif";
   ctx.fillStyle = "#ffffff";
   ctx.fillText(`${data.championName} 사회자`, cx, cy + r + 132);
 
   // highlight (2줄 래핑)
-  ctx.font = "400 26px 'Noto Sans KR', sans-serif";
+  ctx.font = "400 26px 'Pretendard Variable', Pretendard, sans-serif";
   ctx.fillStyle = "rgba(255,255,255,0.75)";
   const wrapLines = (text: string, maxWidth: number) => {
     const words = text.split(" ");
@@ -150,20 +159,20 @@ export async function buildShareCard(data: ShareCardData): Promise<Blob | null> 
   roundedRect(ctx, 90, cardY, W - 180, cardH, 24);
   ctx.stroke();
 
-  ctx.font = "600 22px 'Noto Sans KR', sans-serif";
+  ctx.font = "600 22px 'Pretendard Variable', Pretendard, sans-serif";
   ctx.fillStyle = "rgba(255,255,255,0.65)";
   ctx.fillText(`${data.monthLabel} 누적 하트`, cx, cardY + 48);
 
-  ctx.font = "700 44px 'Noto Sans KR', sans-serif";
+  ctx.font = "600 44px 'Pretendard Variable', Pretendard, sans-serif";
   ctx.fillStyle = "#5BB5A2";
   ctx.fillText(`♥ ${data.monthHearts.toLocaleString()}개`, cx, cardY + 100);
 
   // 하단 안내
-  ctx.font = "500 24px 'Noto Sans KR', sans-serif";
+  ctx.font = "500 24px 'Pretendard Variable', Pretendard, sans-serif";
   ctx.fillStyle = "rgba(255,255,255,0.55)";
   ctx.fillText("나도 내 결혼식 사회자 목소리 찾으러 가기", cx, H - 130);
 
-  ctx.font = "700 30px 'Noto Sans KR', sans-serif";
+  ctx.font = "600 30px 'Pretendard Variable', Pretendard, sans-serif";
   ctx.fillStyle = "#d4b896";
   ctx.fillText("inusmc.co.kr/contest", cx, H - 82);
 

@@ -31,20 +31,17 @@ export default function PricingSection() {
         {/* Header */}
         <div ref={anim1.ref} className={`text-center mb-10 sm:mb-12 fade-up ${anim1.isVisible ? "visible" : ""}`}>
           <span
-            className="text-[#a8814f] text-[11px] sm:text-[13px] font-semibold tracking-[0.22em] uppercase"
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="lbl text-[#a8814f] uppercase"
           >
             WEDDING MC PRICING
           </span>
           <h2
-            className="mt-4 text-[#1a1a1a] text-2xl sm:text-3xl md:text-4xl"
-            style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+            className="t2 mt-4 text-[#1a1a1a]"
           >
             사회자 <span className="text-[#a8814f]">가격 안내</span>
           </h2>
           <p
-            className="mt-3 text-[#6b6358] text-[13px] sm:text-[15px] break-keep"
-            style={{ fontFamily: "'Noto Sans KR', sans-serif" }}
+            className="t6 mt-3 text-[#6b6358] break-keep"
           >
             구성과 금액을 투명하게 안내드립니다.
           </p>
@@ -60,8 +57,7 @@ export default function PricingSection() {
               <div className="bg-[#1a1a1a] py-4 px-6 flex items-center justify-center gap-3">
                 <UserCheck size={20} className="text-[#d4b896]" />
                 <span
-                  className="text-white text-lg sm:text-xl tracking-wider"
-                  style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+                  className="t3 text-white"
                 >
                   사회자 지정 배정
                 </span>
@@ -70,17 +66,17 @@ export default function PricingSection() {
               <div className="p-6 sm:p-8">
                 {/* Price Range */}
                 <div className="text-center mb-6">
-                  <p className="text-[#1a1a1a] text-2xl sm:text-3xl font-bold tracking-tight break-keep">
-                    <span className="whitespace-nowrap">160,000<span className="text-base font-normal text-[#666]">원</span></span>
-                    <span className="text-[#ccc] font-normal mx-1.5">~</span>
-                    <span className="whitespace-nowrap">250,000<span className="text-base font-normal text-[#666]">원</span></span>
+                  <p className="n2 text-[#1a1a1a] break-keep">
+                    <span className="whitespace-nowrap">160,000<span className="text-[#666]"><span className="won">원</span></span></span>
+                    <span className="text-[#ccc] mx-1.5">~</span>
+                    <span className="whitespace-nowrap">250,000<span className="text-[#666]"><span className="won">원</span></span></span>
                   </p>
                 </div>
 
                 {/* Tier List */}
                 <div className="flex items-center justify-between px-1 mb-1.5">
-                  <span className="text-[#999] text-[11.5px] font-semibold tracking-wide">등급</span>
-                  <span className="text-[#999] text-[11.5px] font-semibold tracking-wide">금액</span>
+                  <span className="t8 text-[#999]">등급</span>
+                  <span className="t8 text-[#999]">금액</span>
                 </div>
                 <div className="space-y-3 mb-8">
                   {PRICE_TIERS.filter((t) => t.designated).map((t) => (
@@ -91,10 +87,10 @@ export default function PricingSection() {
                         ) : (
                           <Diamond size={14} className="text-[#d4b896]" />
                         )}
-                        <span className="text-[#333] text-base font-semibold">{t.name}</span>
+                        <span className="t4 text-[#333]">{t.name}</span>
                       </div>
                       <span className="flex items-baseline gap-1.5">
-                        <span className="text-[#1a1a1a] text-base font-bold">{won(t.list)}</span>
+                        <span className="n3 text-[#1a1a1a]">{won(t.list)}</span>
                       </span>
                     </div>
                   ))}
@@ -104,15 +100,15 @@ export default function PricingSection() {
                 <div className="space-y-3">
                   <div className="flex items-start gap-3">
                     <Check size={16} className="text-[#a8814f] flex-shrink-0 mt-0.5" />
-                    <span className="text-[#555] text-sm">원하는 사회자 직접 선택</span>
+                    <span className="t7 text-[#555]">원하는 사회자 직접 선택</span>
                   </div>
                   <div className="flex items-start gap-3">
                     <Check size={16} className="text-[#a8814f] flex-shrink-0 mt-0.5" />
-                    <span className="text-[#555] text-sm">진행 스타일 & 영상 사전 확인</span>
+                    <span className="t7 text-[#555]">진행 스타일 & 영상 사전 확인</span>
                   </div>
                   <div className="flex items-start gap-3">
                     <Check size={16} className="text-[#a8814f] flex-shrink-0 mt-0.5" />
-                    <span className="text-[#555] text-sm">예식에 최적화된 맞춤형 설계</span>
+                    <span className="t7 text-[#555]">예식에 최적화된 맞춤형 설계</span>
                   </div>
                 </div>
               </div>
@@ -124,8 +120,7 @@ export default function PricingSection() {
               <div className="bg-[#efe8dd] py-4 px-6 flex items-center justify-center gap-3">
                 <Shuffle size={20} className="text-[#a8814f]" />
                 <span
-                  className="text-[#1a1a1a] text-lg sm:text-xl tracking-wider"
-                  style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+                  className="t3 text-[#1a1a1a]"
                 >
                   사회자 랜덤 배정
                 </span>
@@ -134,8 +129,8 @@ export default function PricingSection() {
               <div className="p-6 sm:p-8">
                 {/* Price */}
                 <div className="text-center mb-6">
-                  <p className="text-[#1a1a1a] text-3xl sm:text-4xl font-bold tracking-tight whitespace-nowrap">
-                    {RANDOM_TIER.list.toLocaleString("ko-KR")}<span className="text-base font-normal text-[#666]">원</span>
+                  <p className="n2 text-[#1a1a1a] whitespace-nowrap">
+                    {RANDOM_TIER.list.toLocaleString("ko-KR")}<span className="text-[#666]"><span className="won">원</span></span>
                   </p>
                 </div>
 
@@ -143,19 +138,19 @@ export default function PricingSection() {
                 <div className="space-y-4 mb-8">
                   <div className="flex items-start gap-3 py-3 border-b border-[#f0ece7]">
                     <Check size={16} className="text-[#a8814f] flex-shrink-0 mt-0.5" />
-                    <span className="text-[#555] text-sm">3가지 등급의 사회자 중 1인 자동 배정</span>
+                    <span className="t7 text-[#555]">3가지 등급의 사회자 중 1인 자동 배정</span>
                   </div>
                   <div className="flex items-start gap-3 py-3 border-b border-[#f0ece7]">
                     <Check size={16} className="text-[#a8814f] flex-shrink-0 mt-0.5" />
-                    <span className="text-[#555] text-sm">예식 전주 금요일 배정</span>
+                    <span className="t7 text-[#555]">예식 전주 금요일 배정</span>
                   </div>
                   <div className="flex items-start gap-3 py-3 border-b border-[#f0ece7]">
                     <Check size={16} className="text-[#a8814f] flex-shrink-0 mt-0.5" />
-                    <span className="text-[#555] text-sm">안정적인 진행</span>
+                    <span className="t7 text-[#555]">안정적인 진행</span>
                   </div>
                   <div className="flex items-start gap-3 py-3 border-b border-[#f0ece7]">
                     <Check size={16} className="text-[#d4b896] flex-shrink-0 mt-0.5" />
-                    <span className="text-[#888] text-xs italic">사전 질문지·정보체크지 및 맞춤형 대본제작은 지정 사회자 선택시 제공</span>
+                    <span className="t7 text-[#888] italic">사전 질문지·정보체크지 및 맞춤형 대본제작은 지정 사회자 선택시 제공</span>
                   </div>
                 </div>
 
@@ -164,7 +159,7 @@ export default function PricingSection() {
             </div>
           </div>
 
-          <p className="mt-6 sm:mt-7 text-center text-[#888] text-[12px] sm:text-[13px] break-keep leading-relaxed">
+          <p className="t7 mt-6 sm:mt-7 text-center text-[#888] break-keep">
             후기 작성·지인 코드 등 추가 혜택은 아래 '우리 예식 예상 금액 계산'에서 확인하실 수 있습니다.
           </p>
 
@@ -181,18 +176,16 @@ export default function PricingSection() {
           >
             <div className="text-center">
               <span
-                className="block text-[#d4b896] text-[10.5px] sm:text-[11.5px] tracking-[0.3em]"
-                style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 600 }}
+                className="t8 block text-[#d4b896]"
               >
                 INUS ASSURANCE
               </span>
               <p
-                className="mt-3 text-white text-[21px] sm:text-[26px] break-keep"
-                style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700 }}
+                className="t3 mt-3 text-white break-keep"
               >
                 이 가격에 담긴 <span className="text-[#d4b896]">약속</span>
               </p>
-              <p className="mt-3 text-white/55 text-[12.5px] sm:text-[13.5px] leading-relaxed break-keep">
+              <p className="t7 mt-3 text-white/65 break-keep">
                 계약부터 예식 당일까지, 이너스뮤직이 책임으로 약속드립니다
               </p>
               <div className="mx-auto mt-5 h-px w-10 bg-[#d4b896]/70" />
@@ -206,32 +199,30 @@ export default function PricingSection() {
                 >
                   <div className="w-[92px] md:w-auto flex-shrink-0">
                     <p
-                      className={`text-[#e6cfa6] leading-none whitespace-nowrap ${/[가-힣]/.test(p.fig) ? "text-[32px] md:text-[48px] md:pt-[10px]" : "text-[42px] md:text-[64px]"}`}
-                      style={{ fontFamily: /[가-힣]/.test(p.fig) ? "'Noto Serif KR', serif" : "'Cormorant Garamond', serif", fontWeight: 600 }}
+                      className={`n1 text-[#e6cfa6] whitespace-nowrap ${/[가-힣]/.test(p.fig) ? "md:pt-[10px]" : ""}`}
                     >
                       {p.fig}
                       {p.unit && (
                         <span
-                          className="ml-0.5 text-[0.42em] align-baseline"
-                          style={{ fontFamily: p.unit === "%" ? "'Cormorant Garamond', serif" : "'Noto Serif KR', serif" }}
+                          className="t7 ml-0.5 align-baseline"
                         >
                           {p.unit}
                         </span>
                       )}
                     </p>
-                    <p className="mt-2.5 text-white/45 text-[11px] tracking-[0.12em] break-keep">{p.cap}</p>
+                    <p className="t7 mt-2.5 text-white/65 break-keep">{p.cap}</p>
                   </div>
                   <div className="min-w-0 flex-1 md:mt-7">
-                    <p className="text-white text-[15px] sm:text-[16px] font-bold break-keep leading-snug">{p.t}</p>
-                    <p className="mt-2 text-white/60 text-[12.5px] sm:text-[13px] leading-[1.8] break-keep">{p.d}</p>
-                    {p.note && <p className="mt-2.5 text-[#d4b896]/85 text-[11.5px] sm:text-[12px] break-keep">{p.note}</p>}
+                    <p className="t4 text-white break-keep">{p.t}</p>
+                    <p className="t7 mt-2 text-white/65 break-keep">{p.d}</p>
+                    {p.note && <p className="t7 mt-2.5 text-[#d4b896]/85 break-keep">{p.note}</p>}
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          <p className="text-center text-[#999] text-xs mt-8">
+          <p className="t7 text-center text-[#999] mt-8">
             ※ 모든 가격은 부가세 포함 금액입니다. 자세한 내용은 카카오톡 상담을 통해 확인해주세요.
           </p>
         </div>
@@ -240,21 +231,21 @@ export default function PricingSection() {
         <div ref={anim3.ref} className={`mt-12 sm:mt-16 fade-up ${anim3.isVisible ? "visible" : ""}`}>
           {/* Notes */}
           <div className="space-y-3 max-w-3xl mx-auto">
-            <p className="text-center text-[#777] text-xs sm:text-sm break-keep">
+            <p className="t7 text-center text-[#777] break-keep">
               ※ 랜덤 배정 / 지정 배정 모두 명시된 사항을 제외한 모든 혜택은 동일하게 제공됩니다.
             </p>
           </div>
 
           {/* 출장비 안내 */}
           <div className="mt-10 sm:mt-12 mx-auto max-w-md">
-            <div className="flex items-center justify-center gap-2 text-[#1a1a1a] text-sm sm:text-[15px] font-bold">
+            <div className="t4 flex items-center justify-center gap-2 text-[#1a1a1a]">
               <MapPin size={15} className="text-[#a8814f] flex-shrink-0" />
               출장비 안내
             </div>
-            <p className="mt-1.5 text-center text-[#999] text-[11.5px] sm:text-xs">사회자 1인 기준 · 부가세 포함</p>
+            <p className="t7 mt-1.5 text-center text-[#999]">사회자 1인 기준 · 부가세 포함</p>
             <ul className="mt-4 rounded-lg bg-white border border-[#ece7e0] divide-y divide-[#f0ece7]">
               {TRAVEL_AREAS.filter((a) => a.fee !== null).map((a) => (
-                <li key={a.id} className="flex items-center justify-between gap-4 px-4 sm:px-5 py-3 text-[13px] sm:text-sm">
+                <li key={a.id} className="n3 flex items-center justify-between gap-4 px-4 sm:px-5 py-3">
                   <span className="text-[#555] break-keep">{a.label}</span>
                   <span className="text-[#1a1a1a] font-semibold whitespace-nowrap">
                     {a.fee === 0 ? "추가 비용 없음" : won(a.fee as number)}
@@ -262,7 +253,7 @@ export default function PricingSection() {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-center text-[#888] text-[11.5px] sm:text-xs break-keep leading-relaxed">
+            <p className="t7 mt-3 text-center text-[#888] break-keep">
               서울·경기·인천 외 지역은 진행하지 않습니다.
             </p>
           </div>

@@ -219,6 +219,11 @@ p.t6 + p.t6 { margin-top: 1em; }
   .stat--jz  { --stat-size: 26px; }
 }
 @media (min-width: 768px) {
+  .stat--hub { --stat-size: 38px; }
+  .stat--sg  { --stat-size: 38px; }
+  .stat--jz  { --stat-size: 38px; }
+}
+@media (min-width: 1024px) {
   .stat--hub { --stat-size: 48px; }
   .stat--sg  { --stat-size: 44px; }
   .stat--jz  { --stat-size: 48px; }

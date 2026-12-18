@@ -60,14 +60,15 @@ export default function HeroSection() {
           }`}
         >
           <span
-            className="t1 block text-white"
+            className="t1 block text-white max-[767px]:!text-[32px]"
           >
             사회자 18인 중,
           </span>
           <span
-            className="t1 block mt-2"
+            className="t1 block mt-2 max-[767px]:!text-[32px]"
           >
-            <span className="text-white">당신의 예식에 맞는 </span>
+            <span className="text-white" style={{ whiteSpace: "nowrap" }}>당신의 예식에 맞는</span>{" "}
+            <br className="md:hidden" />
             <span className="text-[#5BB5A2] whitespace-nowrap">한 사람.</span>
           </span>
         </h1>

@@ -6,7 +6,7 @@ const PACKAGE_LINK = "https://www.inusmusic.com/package";
 
 // 완성형 웨딩 패키지 (허브 /package 상품명 기준 · 등급 라벨 없음)
 // 주의: "SIGNATURE"는 사회자 최상위 등급명(McSection)으로 별도 사용 중이므로 패키지 쪽엔 쓰지 않음
-const PACKAGE_TIERS: { key: string; icon: any; name?: string; rows: { n: string; p: string }[]; color: string; featured: boolean }[] = [
+const PACKAGE_TIERS: { key: string; icon: any; name?: string; title?: string; rows: { n: string; p: string }[]; color: string; featured: boolean }[] = [
   {
     key: "GRAND",
     icon: Crown,
@@ -18,6 +18,7 @@ const PACKAGE_TIERS: { key: string; icon: any; name?: string; rows: { n: string;
   {
     key: "PRESTIGE",
     icon: Sparkles,
+    title: "뮤지컬 4인",
     rows: [{ n: "뮤지컬 4인 실속형(3곡) + 주례 없는 사회", p: "680,000원" }],
     color: "#a8814f",
     featured: false,
@@ -25,6 +26,7 @@ const PACKAGE_TIERS: { key: string; icon: any; name?: string; rows: { n: string;
   {
     key: "CLASSIC",
     icon: Music4,
+    title: "뮤지컬 2인 · 연주",
     rows: [
       { n: "뮤지컬 2인 실속형(3곡) + 주례 없는 사회", p: "450,000원" },
       { n: "피아노 3중주 + 축가 + 주례 없는 사회", p: "480,000원" },
@@ -36,6 +38,7 @@ const PACKAGE_TIERS: { key: string; icon: any; name?: string; rows: { n: string;
   {
     key: "ESSENTIAL",
     icon: Gem,
+    title: "축가",
     rows: [{ n: "축가 + 주례 없는 사회", p: "260,000원" }],
     color: "#999",
     featured: false,
@@ -122,11 +125,12 @@ export default function PackageSection() {
                       >
                         <tier.icon size={16} style={{ color: tier.featured ? "#e0c188" : tier.color }} />
                       </div>
+                      {!tier.featured && tier.title && (
+                        <h4 className="pk-title break-keep">{tier.title}</h4>
+                      )}
                     </div>
                     {tier.name && (
-                      <h4
-                        className={`t3 en${tier.featured ? "text-white" : "text-[#1a1a1a]"} break-keep`}
-                      >
+                      <h4 className="pk-name break-keep">
                         {tier.name}
                       </h4>
                     )}
@@ -145,12 +149,12 @@ export default function PackageSection() {
                         }}
                       >
                         <span
-                          className={`t7${tier.featured ? "text-[#e8e8e8]" : "text-[#3a3a3a]"} break-keep text-balance`}
+                          className={`pk-desc ${tier.featured ? "pk-desc-dk" : "text-[#3a3a3a]"} break-keep`}
                         >
                           {r.n}
                         </span>
                         <span
-                          className="t4 whitespace-nowrap flex-shrink-0"
+                          className="t4 pk-price"
                           style={{ color: tier.featured ? "#e0c188" : "#a8814f" }}
                         >
                           {r.p}

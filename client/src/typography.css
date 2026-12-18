@@ -161,3 +161,113 @@ p.t6 + p.t6 { margin-top: 1em; }
   .n2 { font-size: 32px; }
   .n3 { font-size: 15px; }
 }
+
+/* ---------- 실적 숫자 (stat) ----------
+   숫자: display-en 500 / lining+tabular / nowrap
+   한글 단위: sans 500, 숫자의 45%   기호(+ %): display-en, 숫자의 70%
+   크기는 --stat-size 로 받는다. */
+.stat {
+  --stat-size: 44px;
+  display: inline-block;
+  font-family: var(--font-display-en);
+  font-weight: 500;
+  font-size: var(--stat-size);
+  line-height: 1;
+  letter-spacing: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-style: normal;
+  white-space: nowrap;
+  word-break: keep-all;
+}
+/* .mc-page p / .svc-page p 의 text-wrap:pretty 가 nowrap 을 덮지 않도록 */
+.stat, .mc-page .stat, .svc-page .stat { white-space: nowrap; text-wrap: nowrap; }
+.stat .stat-unit {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.45em;
+  letter-spacing: 0;
+  margin-left: 0.14em;
+  font-variant-numeric: normal;
+}
+.stat .stat-sym {
+  font-family: var(--font-display-en);
+  font-weight: 500;
+  font-size: 0.7em;
+  letter-spacing: 0;
+  margin-left: 0.04em;
+}
+.stat .stat-unit + .stat-sym { margin-left: 0.08em; }
+.stat-lbl {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  font-style: normal;
+  word-break: keep-all;
+}
+@media (min-width: 768px) {
+  .stat-lbl { font-size: 14px; }
+}
+/* 크기 프리셋 */
+.stat--hub   { --stat-size: 22px; }
+.stat--sg    { --stat-size: 26px; }
+.stat--jz    { --stat-size: 30px; }
+@media (max-width: 359px) {
+  .stat--hub { --stat-size: 19px; }
+  .stat--sg  { --stat-size: 22px; }
+  .stat--jz  { --stat-size: 26px; }
+}
+@media (min-width: 768px) {
+  .stat--hub { --stat-size: 48px; }
+  .stat--sg  { --stat-size: 44px; }
+  .stat--jz  { --stat-size: 48px; }
+}
+.stat--n1 { --stat-size: 44px; }
+@media (min-width: 768px) { .stat--n1 { --stat-size: 64px; } }
+.stat-since {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  font-style: normal;
+}
+
+/* ---------- 사회자 스페셜리스트 카드 '이런 예식에' ---------- */
+.mc-fit { display: flex; flex-direction: column; row-gap: 4px; }
+.mc-fit-l {
+  font-family: var(--font-sans); font-weight: 500; font-size: 12px; line-height: 1.5;
+  letter-spacing: 0; color: rgba(255,255,255,.6); font-style: normal;
+}
+.mc-fit-d {
+  font-family: var(--font-sans); font-weight: 600; font-size: 14px; line-height: 1.5;
+  letter-spacing: 0; color: rgba(255,255,255,.8); font-style: normal;
+}
+@media (min-width: 768px) {
+  .mc-fit { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 0; align-items: baseline; }
+  .mc-fit-l { font-size: 13px; }
+}
+
+/* ---------- 사회자 완성형 웨딩 패키지 ---------- */
+.pk-name {
+  font-family: var(--font-serif-kr); font-weight: 500; font-size: 20px; line-height: 1.4;
+  letter-spacing: -0.015em; color: #F5EFE6; font-style: normal;
+}
+.pk-title {
+  font-family: var(--font-serif-kr); font-weight: 500; font-size: 18px; line-height: 1.4;
+  letter-spacing: -0.015em; color: #1A1A1A; font-style: normal;
+}
+.pk-desc {
+  flex: 1; min-width: 0;
+  font-family: var(--font-sans); font-weight: 500; font-size: 15px; line-height: 1.5;
+  letter-spacing: 0; font-style: normal;
+}
+.pk-desc-dk { font-weight: 400; color: rgba(245,239,230,.85); }
+.pk-price { white-space: nowrap; flex: 0 0 auto; text-align: right; margin-left: auto; }
+@media (min-width: 768px) {
+  .pk-name { font-size: 24px; }
+  .pk-title { font-size: 20px; }
+}

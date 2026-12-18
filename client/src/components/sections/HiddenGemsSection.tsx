@@ -324,13 +324,13 @@ export default function HiddenGemsSection() {
                   <p className="t7 text-white/65 break-keep">{mc.highlight}</p>
 
                   {/* 이런 예식에 잘 맞아요 */}
-                  <div className="flex items-start gap-1.5 mt-2 mb-2.5">
-                    <span className="t7 text-white/65 flex-shrink-0 mt-[1px]">이런 예식에</span>
-                    <span className="t8 text-white/80 break-keep">{mc.fit}</span>
+                  <div className="mc-fit mt-auto pt-2 mb-2.5">
+                    <span className="mc-fit-l">이런 예식에</span>
+                    <span className="mc-fit-d break-keep">{mc.fit}</span>
                   </div>
 
                   {/* 액션 */}
-                  <div className="mt-auto flex items-center gap-1.5">
+                  <div className="flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => togglePlay(mc.name, mc.audioFile)}

@@ -6,7 +6,7 @@ import { PROOF_TOTAL, PROOF_AS_OF } from "@/data/reviewStats";
 
 const PROOFS = [
   { value: PROOF_TOTAL.toLocaleString(), unit: "건", label: "누적 후기", sub: "6개 채널", href: "#review" },
-  { value: "18", unit: "인", label: "사회자 전원", sub: "목소리·영상 공개", href: "#mc" },
+  { value: "18", unit: "인", label: "사회자 전원", sub: "영상 공개", href: "#mc" },
   { value: "100", unit: "%", label: "계약금 환불", sub: "예식 전주까지", href: "#promise" },
   { value: "4만", unit: "쌍+", label: "누적 진행 예식", sub: "2015년부터", href: "#intro" },
 ];
@@ -128,7 +128,7 @@ export default function HeroSection() {
               const el = document.getElementById('mc');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="b1 group w-full sm:w-auto flex items-center justify-center gap-2 px-8 sm:px-10 py-3.5 sm:py-5 bg-[#5BB5A2] text-white hover:bg-[#4da393] transition-all duration-300 rounded-sm"
+            className="b1 group w-full sm:w-auto flex items-center justify-center gap-2 px-8 sm:px-10 py-3.5 sm:py-5 bg-[#5BB5A2] text-[#0d0e12] hover:bg-[#4da393] transition-all duration-300 rounded-sm"
             style={{ boxShadow: "0 12px 34px -10px rgba(91,181,162,0.75)" }}
           >
             사회자 선택하기

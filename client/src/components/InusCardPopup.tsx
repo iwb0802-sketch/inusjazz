@@ -55,7 +55,7 @@ export default function InusCardPopup() {
 
   return (
     <div
-      className={`fixed top-20 left-4 sm:left-6 z-[100] transition-all duration-300 ${
+      className={`inus-card-pop fixed top-20 left-4 sm:left-6 z-[100] transition-all duration-300 ${
         pastHero ? "opacity-0 -translate-y-2 pointer-events-none" : "opacity-100 translate-y-0"
       }`}
       aria-hidden={pastHero}

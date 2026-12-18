@@ -137,7 +137,7 @@ export default function Navbar() {
               href="https://pf.kakao.com/_wxovaM/chat"
               target="_blank"
               rel="noopener noreferrer"
-              className="b1 ml-4 px-5 py-2.5 bg-[#5BB5A2] text-white rounded-sm hover:bg-[#4da393] transition-colors duration-300"
+              className="b1 ml-4 px-5 py-2.5 bg-[#5BB5A2] text-[#0d0e12] rounded-sm hover:bg-[#4da393] transition-colors duration-300"
             >
               상담하기
             </a>
@@ -222,7 +222,7 @@ export default function Navbar() {
             href="https://pf.kakao.com/_wxovaM/chat"
             target="_blank"
             rel="noopener noreferrer"
-            className="b1 block mt-4 text-center py-3 bg-[#5BB5A2] text-white rounded-sm"
+            className="b1 block mt-4 text-center py-3 bg-[#5BB5A2] text-[#0d0e12] rounded-sm"
           >
             카카오톡 상담
           </a>

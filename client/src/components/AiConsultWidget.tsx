@@ -102,7 +102,7 @@ export default function AiConsultWidget({ bottomOffset = 92, showAfterScroll = f
         aria-label="AI 챗봇"
       >
         {open ? <X size={16} style={{ color: C.gold }} /> : <Bot size={17} style={{ color: C.gold }} />}
-        <span className="b4 whitespace-nowrap" style={{ color: C.gold }}>
+        <span className="ai-fab-label b4 whitespace-nowrap" style={{ color: C.gold }}>
           AI 챗봇
         </span>
       </button>
@@ -118,7 +118,7 @@ export default function AiConsultWidget({ bottomOffset = 92, showAfterScroll = f
       {/* 챗 패널 */}
       {open && (
         <div
-          className="fixed z-[70] flex flex-col overflow-hidden rounded-2xl shadow-2xl"
+          className="ai-fab-panel fixed z-[70] flex flex-col overflow-hidden rounded-2xl shadow-2xl"
           style={{
             bottom: `${bottomOffset + 56}px`,
             right: "16px",

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { cleanRegion, cleanArrangement } from "@/lib/performanceDisplay";
 
 const API_URL = "/api/performance-schedule";
 
@@ -140,7 +141,7 @@ function Loading() {
 }
 
 function ErrorView({ message, retry }: { message: string; retry: () => void }) {
-  return <div style={{ padding: "28px 18px", textAlign: "center", borderRadius: 14, border: "1px solid rgba(248,113,113,.35)", background: "rgba(239,68,68,.08)" }}><div className="t7" style={{ color: "#FCA5A5", marginBottom: 13 }}>{message}</div><button onClick={retry} style={{ padding: "9px 18px", border: 0, borderRadius: 8, background: C.mint, color: "#fff", fontWeight: 600, cursor: "pointer", fontFamily: "var(--font-sans)" }}>다시 시도</button></div>;
+  return <div style={{ padding: "28px 18px", textAlign: "center", borderRadius: 14, border: "1px solid rgba(248,113,113,.35)", background: "rgba(239,68,68,.08)" }}><div className="t7" style={{ color: "#FCA5A5", marginBottom: 13 }}>{message}</div><button onClick={retry} style={{ padding: "9px 18px", border: 0, borderRadius: 8, background: C.mint, color: "#0d0e12", fontWeight: 600, cursor: "pointer", fontFamily: "var(--font-sans)" }}>다시 시도</button></div>;
 }
 
 function DayCard({ day }: { day: DayItem }) {
@@ -156,13 +157,15 @@ function DayCard({ day }: { day: DayItem }) {
 }
 
 function EventRow({ event }: { event: EventItem }) {
+  const region = cleanRegion(event.region);
+  const arrangement = cleanArrangement(event.arrangement);
   return <div style={{ display: "grid", gridTemplateColumns: "64px minmax(0,1fr)", gap: 10, padding: "13px 14px", borderBottom: `1px solid rgba(255,255,255,.06)` }}>
     <div className="t8" style={{ alignSelf: "start", textAlign: "center", padding: "7px 4px", color: C.mint, background: C.mintLight, border: `1px solid ${C.mintBorder}`, borderRadius: 8 }}>{event.time}</div>
     <div style={{ minWidth: 0 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, marginBottom: 7 }}>
-        <span className="t7" style={{ color: C.text }}>📍 {event.region}</span>
-      </div>
-      <div className="t7" style={{ color: C.textSub, wordBreak: "keep-all" }}><b style={{ color: C.mint, marginRight: 5 }}>연주편성</b>{event.arrangement || "연주편성 확인 중"}</div>
+      {region && <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, marginBottom: 7 }}>
+        <span className="t7" style={{ color: C.text }}>📍 {region}</span>
+      </div>}
+      <div className="t7" style={{ color: C.textSub, wordBreak: "keep-all" }}><b style={{ color: C.mint, marginRight: 5 }}>연주편성</b>{arrangement || "연주편성 확인 중"}</div>
     </div>
   </div>;
 }

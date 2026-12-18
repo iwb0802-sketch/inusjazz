@@ -40,6 +40,7 @@ export default function BottomCTA() {
 
   return (
     <div
+      data-bottom-bar
       className={`fixed bottom-0 left-0 right-0 z-[60] transition-all duration-500 ${
         show && !mobileMenuOpen
           ? "opacity-100 translate-y-0"
@@ -66,7 +67,7 @@ export default function BottomCTA() {
             <a
               href="#mc"
               onClick={scrollToMc}
-              className="flex items-center justify-center gap-1.5 px-3 py-3 sm:px-4 sm:py-2.5 bg-[#5BB5A2] rounded-sm text-white hover:bg-[#4da393] transition-all duration-300 flex-1 sm:flex-none font-medium whitespace-nowrap"
+              className="flex items-center justify-center gap-1.5 px-3 py-3 sm:px-4 sm:py-2.5 bg-[#5BB5A2] rounded-sm text-[#0d0e12] hover:bg-[#4da393] transition-all duration-300 flex-1 sm:flex-none font-medium whitespace-nowrap"
             >
               <Users size={15} />
               <span className="t7">사회자 프로필 보기</span>

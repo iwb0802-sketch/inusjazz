@@ -23,6 +23,7 @@ export default function FloatingButtons() {
 
   return (
     <div
+      data-bottom-bar
       className={`fixed bottom-0 left-0 right-0 z-50 transition-all duration-500 pointer-events-none ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
       }`}
@@ -51,7 +52,7 @@ export default function FloatingButtons() {
           href="https://pf.kakao.com/_wxovaM/chat"
           target="_blank"
           rel="noopener noreferrer"
-          className={`${enable} ${base} bg-[#5BB5A2] text-white hover:bg-[#4da393]`}
+          className={`${enable} ${base} bg-[#5BB5A2] text-[#0d0e12] hover:bg-[#4da393]`}
         >
           <MessageCircle className="max-[379px]:hidden w-4 h-4" strokeWidth={1.5} />
           <span className="whitespace-nowrap">카카오톡 상담</span>

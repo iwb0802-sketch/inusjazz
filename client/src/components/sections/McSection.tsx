@@ -491,7 +491,7 @@ function ProfileModal({ mc, onClose, onOpenIframe }: { mc: MC; onClose: () => vo
             href="https://pf.kakao.com/_wxovaM/chat"
             target="_blank"
             rel="noopener noreferrer"
-            className="b1 flex items-center justify-center gap-1.5 flex-1 py-3 text-white transition-all duration-300 hover:opacity-90 rounded-sm"
+            className="b1 flex items-center justify-center gap-1.5 flex-1 py-3 text-[#0d0e12] transition-all duration-300 hover:opacity-90 rounded-sm"
             style={{ background: "#5BB5A2" }}
           >
             💬 카카오 상담하기
@@ -645,7 +645,7 @@ export default function McSection() {
                     onClick={() => handleFilterChange(filter)}
                     className={`b2 flex-shrink-0 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full transition-all duration-300 border ${
                       activeFilter === filter
-                        ? "bg-[#5BB5A2] border-[#5BB5A2] text-white shadow-lg shadow-[#5BB5A2]/20"
+                        ? "bg-[#5BB5A2] border-[#5BB5A2] text-[#0d0e12] shadow-lg shadow-[#5BB5A2]/20"
                         : "bg-transparent border-white/20 text-white/85 hover:border-[#5BB5A2]/50 hover:text-white/90"
                     }`}
                   >
@@ -789,10 +789,10 @@ export default function McSection() {
 
 
 
-                  <div className="absolute top-3 left-3 max-w-[62%]">
+                  <div className="mc-tier-wrap absolute top-3 left-3 max-w-[62%]">
                     {mc.tier === "SIGNATURE" ? (
                       <span
-                        className="lbl inline-flex items-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 uppercase whitespace-nowrap"
+                        className="mc-tier lbl inline-flex items-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 uppercase whitespace-nowrap"
                         style={{
                           background: "linear-gradient(135deg, #0a0a0a 0%, #000000 100%)", border: "1px solid #c9a961", color: "#c9a961", boxShadow: "0 2px 14px rgba(201,169,97,0.3), inset 0 1px 0 rgba(201,169,97,0.15)",
                         }}
@@ -802,7 +802,7 @@ export default function McSection() {
                       </span>
                     ) : mc.tier === "PREMIUM" ? (
                       <span
-                        className="t8 caps inline-flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 uppercase whitespace-nowrap"
+                        className="mc-tier t8 caps inline-flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 uppercase whitespace-nowrap"
                         style={{
                           background: "linear-gradient(135deg, rgba(212,184,150,0.95) 0%, rgba(190,155,110,0.95) 100%)", color: "#1a1a1a", boxShadow: "0 2px 12px rgba(212,184,150,0.35)",
                         }}
@@ -811,7 +811,7 @@ export default function McSection() {
                       </span>
                     ) : (
                       <span
-                        className="lbl inline-flex items-center gap-1 px-3 py-1.5 uppercase"
+                        className="mc-tier lbl inline-flex items-center gap-1 px-3 py-1.5 uppercase"
                         style={{
                           background: "rgba(11,11,11,0.80)", border: "1px solid rgba(212,184,150,0.45)", color: "#d4b896", backdropFilter: "blur(8px)",
                         }}

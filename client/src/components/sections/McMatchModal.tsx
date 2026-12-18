@@ -862,7 +862,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                 rel="noopener noreferrer"
                 className="b1 flex items-center justify-center gap-2 flex-1 py-3 rounded-lg transition-all duration-200 hover:opacity-90"
                 style={{
-                  background: "#5BB5A2", color: "#fff",
+                  background: "#5BB5A2", color: "#0d0e12",
                 }}
               >
                 💬 카카오 상담하기

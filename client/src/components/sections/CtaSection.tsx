@@ -54,7 +54,7 @@ export default function CtaSection() {
             />
             <button
               type="submit"
-              className="b1 inline-flex items-center justify-center gap-2 px-7 py-4 bg-[#5BB5A2] text-white hover:bg-[#4da393] transition-colors rounded-sm whitespace-nowrap"
+              className="b1 inline-flex items-center justify-center gap-2 px-7 py-4 bg-[#5BB5A2] text-[#0d0e12] hover:bg-[#4da393] transition-colors rounded-sm whitespace-nowrap"
               style={{ boxShadow: "0 12px 34px -10px rgba(91,181,162,0.75)" }}
             >
               <CalendarCheck size={18} />

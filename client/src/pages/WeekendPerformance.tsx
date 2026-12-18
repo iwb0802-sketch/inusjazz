@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { cleanRegion, cleanArrangement } from "@/lib/performanceDisplay";
 
 const API_URL = "/api/performance-schedule";
 
@@ -222,12 +223,14 @@ function DayBlock({ day }: { day: DayItem }) {
 }
 
 function EventRow({ event }: { event: EventItem }) {
+  const region = cleanRegion(event.region);
+  const arrangement = cleanArrangement(event.arrangement);
   return (
     <div style={{ display: "grid", gridTemplateColumns: "72px minmax(0,1fr)", gap: 16, padding: "18px 0", borderBottom: `1px solid ${C.lineSoft}` }}>
       <div className="t7" style={{ color: C.gold, fontVariantNumeric: "tabular-nums" }}>{event.time}</div>
       <div style={{ minWidth: 0 }}>
-        <div className="t7" style={{ color: C.text }}>{event.region}</div>
-        <div className="t7" style={{ marginTop: 4, color: C.textSub, wordBreak: "keep-all" }}>{event.arrangement || "연주 편성 확인 중"}</div>
+        {region && <div className="t7" style={{ color: C.text }}>{region}</div>}
+        <div className="t7" style={{ marginTop: region ? 4 : 0, color: region ? C.textSub : C.text, wordBreak: "keep-all" }}>{arrangement || "연주 편성 확인 중"}</div>
       </div>
     </div>
   );

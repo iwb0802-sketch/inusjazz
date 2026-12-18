@@ -80,7 +80,7 @@ export default function Footer() {
                     href={l.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-white/40 hover:text-[#d4b896] transition-colors"
+                    className="text-white/65 hover:text-[#d4b896] transition-colors"
                   >
                     {l.label}
                   </a>

@@ -48,7 +48,7 @@ export default function ServiceSection() {
                   {item.isNew && (
                     <span
                       className="t8 absolute top-2 right-2 px-1.5 py-[3px] rounded-full"
-                      style={{ background: "#5BB5A2", color: "#fff", boxShadow: "0 2px 6px rgba(91,181,162,0.35)" }}
+                      style={{ background: "#5BB5A2", color: "#0d0e12", boxShadow: "0 2px 6px rgba(91,181,162,0.35)" }}
                     >
                       NEW
                     </span>

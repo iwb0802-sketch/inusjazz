@@ -85,7 +85,7 @@ export default function VoteOnVoiceSection() {
             animation: "voteGlowPulse 2.2s ease-in-out infinite",
           }}
         >
-          <span style={{ color: MINT }}>V</span>OTE <span style={{ color: MINT }}>O</span>N <span style={{ color: MINT }}>V</span>OICE 투표하러 가기
+          <span><span style={{ color: MINT }}>V</span>OTE <span style={{ color: MINT }}>O</span>N <span style={{ color: MINT }}>V</span>OICE 투표하러 가기</span>
           <ChevronRight size={18} className="shrink-0" />
         </a>
 

@@ -277,10 +277,17 @@ p.t6 + p.t6 { margin-top: 1em; }
   .pk-title { font-size: 20px; }
 }
 
-/* ---------- 사회자 카드 등급 배지 (모바일: 재생 버튼과 6px 이상 간격, 12px 규칙의 예외 10px) ---------- */
-@media (max-width: 767px) {
-  .mc-tier-wrap { max-width: calc(100% - 66px) !important; }
-  .mc-tier { font-size: 10px !important; letter-spacing: 1px !important; white-space: nowrap; max-width: 100%; }
+/* ---------- 사회자 카드 등급 배지 (12px / 600 / 자간 1px 고정, 재생 버튼과 8px 이상 간격 확보) ---------- */
+.mc-tier { padding: 0 10px; gap: 4px; }
+@media (max-width: 639px) {
+  /* 2열 카드(약 160px)에서 SIGNATURE+왕관이 잘리지 않도록 여백만 압축 */
+  .mc-tier-wrap { top: 8px !important; left: 8px !important; max-width: none; }
+  .mc-tier { padding: 0 8px; gap: 3px; max-width: 100%; }
+  .mc-tier-crown { width: 10px; height: 10px; }
+  .mc-play { top: 8px !important; right: 8px !important; width: 32px !important; height: 32px !important; }
+}
+@media (max-width: 374px) {
+  .mc-tier-crown { display: none; }
 }
 
 /* ---------- 모바일 플로팅 정리 (768px 미만) ---------- */

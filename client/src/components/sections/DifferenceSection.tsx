@@ -34,14 +34,14 @@ export default function DifferenceSection() {
         {/* Header */}
         <div ref={anim1.ref} className={`text-center mb-16 sm:mb-20 fade-up ${anim1.isVisible ? "visible" : ""}`}>
           <span
-            className="lbl text-[#C9A96E] uppercase"
+            className="lbl text-[#8A6F3E] uppercase"
           >
             INUS MUSIC DIFFERENCE
           </span>
           <h2
             className="t2 mt-4 text-[#1C1B19]"
           >
-            합리적인 선택, <span className="text-[#5BBCB4]">확실한 차이</span>
+            합리적인 선택, <span className="text-[#2F6E68]">확실한 차이</span>
           </h2>
         </div>
 
@@ -83,13 +83,13 @@ export default function DifferenceSection() {
                         background: "none",
                         border: "1px solid rgb(222,217,206)",
                       }}>
-                      <item.icon size={20} style={{ color: "#C9A96E" }} />
+                      <item.icon size={20} style={{ color: "#8A6F3E" }} />
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
                         {/* 번호 — 더 크고 강조 */}
                         <span
-                          className="t3 en text-[#C9A96E]"
+                          className="t3 en text-[#8A6F3E]"
                         >
                           {item.num}
                         </span>
@@ -98,7 +98,7 @@ export default function DifferenceSection() {
                       <h3 className="t3 en text-[#1C1B19]">
                         {item.title}
                       </h3>
-                      <p className="t7 text-[#666] mt-1.5">
+                      <p className="t7 text-[#5E5D59] mt-1.5">
                         {item.desc}
                       </p>
                     </div>

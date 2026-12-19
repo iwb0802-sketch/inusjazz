@@ -54,7 +54,7 @@ export default function WhyUsSection() {
             <h3
               className="t3 text-[#1C1B19]"
             >
-              이런 분들께 <span className="text-[#5BBCB4]">전문 사회자</span>를 추천드립니다
+              이런 분들께 <span className="text-[#2F6E68]">전문 사회자</span>를 추천드립니다
             </h3>
           </div>
 
@@ -65,8 +65,8 @@ export default function WhyUsSection() {
                   key={i}
                   className="flex items-start gap-5 p-6 sm:p-8 bg-[#F7F5F0] border border-[#eee] rounded-sm hover:border-[#5BBCB4]/30 transition-all duration-400"
                 >
-                  <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#5BBCB4]/10 flex items-center justify-center">
-                    <span className="t4 text-[#5BBCB4]">{i + 1}</span>
+                  <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#2F6E68]/10 flex items-center justify-center">
+                    <span className="t4 text-[#2F6E68]">{i + 1}</span>
                   </span>
                   <p className="t5 text-[#333] pt-1.5">{reason}</p>
                 </div>

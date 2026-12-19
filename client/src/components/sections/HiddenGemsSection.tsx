@@ -4,6 +4,7 @@
  * Brand: Mint (#5BBCB4) + Gold (#C9A96E)
  */
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import TierBadge from "./TierBadge";
 import { Sparkles, ChevronRight, Play, Pause, Volume2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -94,13 +95,6 @@ const HIDDEN_GEMS = [
     url: "https://blog.naver.com/inusmusics/224393408893",
   },
 ];
-
-const tierStyle = (tier: string) =>
-  tier === "PREMIUM"
-    ? { background: "rgba(240,239,233,0.06)", color: "#C9A96E", border: "1px solid rgba(240,239,233,0.10)" }
-    : tier === "BEST"
-    ? { background: "rgba(91,188,180,0.18)", color: "#5BBCB4", border: "1px solid rgba(91,188,180,0.5)" }
-    : { background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.75)", border: "1px solid rgba(255,255,255,0.18)" };
 
 // 스페셜리스트 6인 → 각자 전용 풀페이지 프로필(HTML)로 연결
 // 메인 12인의 profileMap과 완전히 동일한 방식: 이름별 전용 HTML 페이지를 IframeModal로 풀스크린 표시
@@ -283,12 +277,7 @@ export default function HiddenGemsSection() {
                     className="absolute inset-0 pointer-events-none"
                     style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 38%, rgba(13,13,13,0.85) 100%)" }}
                   />
-                  <span
-                    className="t8 absolute top-2 left-2 px-2 py-[3px] rounded-full "
-                    style={tierStyle(mc.tier)}
-                  >
-                    {mc.tier}
-                  </span>
+                  <TierBadge tier={mc.tier} className="mc-tier-gem absolute top-2 left-2" />
                 </div>
 
                 {/* 정보 */}

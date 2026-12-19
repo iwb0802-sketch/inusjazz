@@ -22,14 +22,14 @@ export default function ServiceSection() {
         {/* Header */}
         <div ref={anim1.ref} className={`text-center mb-16 fade-up ${anim1.isVisible ? "visible" : ""}`}>
           <span
-            className="lbl text-[#C9A96E] uppercase"
+            className="lbl text-[#8A6F3E] uppercase"
           >
             EXTRA OPTIONS
           </span>
           <h2
             className="t2 mt-4 text-[#1C1B19]"
           >
-            추가 <span className="text-[#5BBCB4]">옵션 서비스</span>
+            추가 <span className="text-[#2F6E68]">옵션 서비스</span>
           </h2>
         </div>
 
@@ -60,7 +60,7 @@ export default function ServiceSection() {
                         : "#F7F5F0",
                       border: item.isNew ? "1px solid rgb(222,217,206)" : "1px solid rgb(222,217,206)",
                     }}>
-                    <Icon size={18} style={{ color: item.isNew ? "#5BBCB4" : "#C9A96E" }} />
+                    <Icon size={18} style={{ color: item.isNew ? "#2F6E68" : "#8A6F3E" }} />
                   </div>
                   <p className="t7 text-[#333] break-keep">{item.label}</p>
                 </>

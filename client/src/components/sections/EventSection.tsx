@@ -1,7 +1,7 @@
 /**
  * EventSection - 이너스뮤직 특별 이벤트 총정리
  * 허브(inusmusic.com) '이벤트 총정리' 내용을 사회자 사이트 기준으로 재구성
- * Design: Light premium (white / #faf9f7) + Gold(#a8814f / #C9A96E) · 민트는 버튼·링크에만
+ * Design: Light premium (white / #faf9f7) + Gold(#8A6F3E / #C9A96E) · 민트는 버튼·링크에만
  */
 import { useState } from "react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
@@ -30,7 +30,7 @@ const BENEFIT_GROUPS = [
     icon: Smartphone,
     label: "INVITATION & MEDIA",
     title: "청첩장 · 음원 · 영상",
-    color: "#C9A96E",
+    color: "#8A6F3E",
     items: [
       {
         t: "모바일 청첩장 제작",
@@ -56,7 +56,7 @@ const BENEFIT_GROUPS = [
     icon: Mic2,
     label: "SCRIPT & DOCS",
     title: "대본 · 진행 자료",
-    color: "#a8814f",
+    color: "#8A6F3E",
     items: [
       { t: "두 사람만의 스토리를 담은 감성 맞춤 대본 제작", d: "상담 내용을 대표가 직접 반영", w: "5만원 상당" },
       { t: "지정 사회자와 사전 통화 & 식순 협의", d: "예식 전 사회자와 직접 소통", w: "3만원 상당" },
@@ -70,7 +70,7 @@ const BENEFIT_GROUPS = [
     icon: Music4,
     label: "MUSIC",
     title: "음악",
-    color: "#C9A96E",
+    color: "#8A6F3E",
     items: [
       { t: "편집된 트렌드 BGM 제공", d: "지속적인 업데이트로 최신 곡까지 반영", w: "포함" },
       { t: "예식 분위기에 맞는 식순별 BGM 100여 곡", d: "식순별로 정리된 큐레이션 제공", w: "3만원 상당" },
@@ -82,7 +82,7 @@ const BENEFIT_GROUPS = [
     icon: Headset,
     label: "CARE & PROOF",
     title: "케어 · 증빙",
-    color: "#a8814f",
+    color: "#8A6F3E",
     items: [
       { t: "대표 · 전문 코디네이터 전담 관리", d: "예약부터 예식 당일까지 담당자가 끝까지 함께합니다", w: "포함" },
       { t: "세금계산서 · 현금영수증 발행", d: "요청 시 정식 증빙 발행", w: "포함" },
@@ -93,7 +93,7 @@ const BENEFIT_GROUPS = [
     icon: ShieldCheck,
     label: "GUARANTEE",
     title: "책임 진행",
-    color: "#C9A96E",
+    color: "#8A6F3E",
     items: [
       { t: "전속 계약 100% 책임 진행", d: "No-show 걱정 없는 전속 사회자만 배정", w: "포함" },
       { t: "예식 2시간 전 · 1시간 전 현장 도착 이중 체크", d: "담당자가 직접 확인", w: "포함" },
@@ -167,7 +167,7 @@ export default function EventSection() {
         {/* 가격표에 이어지는 혜택 — 구분선 */}
         <div className="mx-auto mb-10 sm:mb-12 flex items-center justify-center gap-3">
           <span className="h-px w-16 bg-[rgba(240,239,233,0.10)]" />
-          <span className="w-1.5 h-1.5 rotate-45 bg-[#C9A96E]" />
+          <span className="w-1.5 h-1.5 rotate-45 bg-[#8A6F3E]" />
           <span className="h-px w-16 bg-[rgba(240,239,233,0.10)]" />
         </div>
 
@@ -262,7 +262,7 @@ export default function EventSection() {
                   </div>
                 )}
                 <span
-                  className="t7 rf-w block text-[#a8814f]"
+                  className="t7 rf-w block text-[#8A6F3E]"
                 >
                   {it.w}
                 </span>
@@ -271,13 +271,13 @@ export default function EventSection() {
                 >
                   {it.t}
                 </p>
-                <p className="t7 mt-1.5 text-[#777] break-keep">{it.d}</p>
+                <p className="t7 mt-1.5 text-[#5E5D59] break-keep">{it.d}</p>
                 {(it as { href?: string }).href && (
                   <a
                     href={(it as { href?: string }).href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="b2 group inline-flex items-center gap-1 mt-2 text-[#2f8b78] hover:text-[#23705f] transition-colors"
+                    className="b2 group inline-flex items-center gap-1 mt-2 text-[#2F6E68] hover:text-[#234F4A] transition-colors"
                   >
                     미리 사용해보기
                     <ExternalLink size={11} className="transition-transform duration-300 group-hover:translate-x-[2px]" />
@@ -291,7 +291,7 @@ export default function EventSection() {
           <div className="mt-8 sm:mt-10 flex items-center justify-center gap-3">
             <span className="h-px w-8 sm:w-14 bg-[rgba(240,239,233,0.10)]" />
             <p className="t3 text-[#1C1B19] break-keep text-center">
-              그 밖에 함께 준비되는 <span className="text-[#a8814f]">{REST_COUNT}가지</span>
+              그 밖에 함께 준비되는 <span className="text-[#8A6F3E]">{REST_COUNT}가지</span>
             </p>
             <span className="h-px w-8 sm:w-14 bg-[rgba(240,239,233,0.10)]" />
           </div>
@@ -306,24 +306,24 @@ export default function EventSection() {
                   <h3 className="t7 text-[#1C1B19] break-keep flex-1">
                     {g.title}
                   </h3>
-                  <span className="t8 text-[#aaa]">{g.items.length}가지</span>
+                  <span className="t8 text-[#5E5D59]">{g.items.length}가지</span>
                 </div>
                 <div className={showDesc ? "space-y-2.5" : "space-y-1.5"}>
                   {g.items.map((it) => (
                     <div key={it.t} data-rf="row" className="rf-row flex items-start gap-2">
-                      <Check size={14} className="rf-chk text-[#c09a7e] flex-shrink-0 mt-[3px]" />
+                      <Check size={14} className="rf-chk text-[#8A6F3E] flex-shrink-0 mt-[3px]" />
                       <div className="min-w-0 flex-1">
                         <p className="t7 rf-t text-[#1C1B19] break-keep">
                           {it.t}
-                          {it.w !== "포함" && <span className="t8 ml-1.5 text-[#a8814f] whitespace-nowrap">{it.w}</span>}
+                          {it.w !== "포함" && <span className="t8 ml-1.5 text-[#8A6F3E] whitespace-nowrap">{it.w}</span>}
                         </p>
-                        {showDesc && <p className="t7 text-[#888] mt-0.5 break-keep">{it.d}</p>}
+                        {showDesc && <p className="t7 text-[#5E5D59] mt-0.5 break-keep">{it.d}</p>}
                         {(it as { href?: string }).href && (
                           <a
                             href={(it as { href?: string }).href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="b2 inline-flex items-center gap-1 mt-1 text-[#2f8b78] hover:text-[#23705f]"
+                            className="b2 inline-flex items-center gap-1 mt-1 text-[#2F6E68] hover:text-[#234F4A]"
                           >
                             미리 사용해보기 <ExternalLink size={11} />
                           </a>
@@ -353,7 +353,7 @@ export default function EventSection() {
         <div ref={anim4.ref} className={`fade-up ${anim4.isVisible ? "visible" : ""} mt-14 sm:mt-20`}>
           <div className="mx-auto flex items-center justify-center gap-3">
             <span className="h-px w-12 bg-[rgba(240,239,233,0.10)]" />
-            <span className="w-1.5 h-1.5 rotate-45 bg-[#C9A96E]" />
+            <span className="w-1.5 h-1.5 rotate-45 bg-[#8A6F3E]" />
             <span className="h-px w-12 bg-[rgba(240,239,233,0.10)]" />
           </div>
           <p
@@ -369,7 +369,7 @@ export default function EventSection() {
               <div key={c.unit} className={`text-center px-3 ${i === 1 ? "border-l border-[#DED9CE]" : ""}`}>
                 <p className="flex items-baseline justify-center gap-1 leading-none">
                   <span
-                    className="n1 relative inline-block text-[#a8814f]"
+                    className="n1 relative inline-block text-[#8A6F3E]"
                     style={{ fontVariantNumeric: "lining-nums tabular-nums" }}
                   >
                     <span className="invisible">{c.final}</span>
@@ -379,11 +379,11 @@ export default function EventSection() {
                     {c.unit}
                   </span>
                 </p>
-                <p className="t7 mt-3 text-[#888] break-keep">{c.cap}</p>
+                <p className="t7 mt-3 text-[#5E5D59] break-keep">{c.cap}</p>
               </div>
             ))}
           </div>
-          <p className="t7 mt-7 text-center text-[#777] break-keep">
+          <p className="t7 mt-7 text-center text-[#5E5D59] break-keep">
             청첩장 · 대본 · 음악 · 케어 · 책임 진행까지,
             <br className="sm:hidden" /> 사회자 예약과 함께 모두 준비됩니다
           </p>
@@ -393,9 +393,9 @@ export default function EventSection() {
         <div ref={anim3.ref} className={`fade-up ${anim3.isVisible ? "visible" : ""} mt-12 sm:mt-16`}>
           <div className="text-center mb-5">
             <h3 className="t3 text-[#1C1B19] break-keep">
-              추가 <span className="text-[#a8814f]">혜택</span>
+              추가 <span className="text-[#8A6F3E]">혜택</span>
             </h3>
-            <p className="t7 mt-2 text-[#777] break-keep">조건에 해당하면 중복 적용됩니다</p>
+            <p className="t7 mt-2 text-[#5E5D59] break-keep">조건에 해당하면 중복 적용됩니다</p>
           </div>
 
           <div className="mx-auto max-w-2xl rounded-xl overflow-hidden bg-white" style={{ border: "1px solid rgb(222,217,206)" }}>
@@ -407,17 +407,17 @@ export default function EventSection() {
               >
                 <span className="t6 min-w-0 text-[#1C1B19] break-keep">
                   {r.label}
-                  {r.note && <span className="t7 block text-[#999] mt-0.5">{r.note}</span>}
+                  {r.note && <span className="t7 block text-[#5E5D59] mt-0.5">{r.note}</span>}
                 </span>
-                <span className="t3 text-[#a8814f] whitespace-nowrap flex-shrink-0">
+                <span className="t3 text-[#8A6F3E] whitespace-nowrap flex-shrink-0">
                   -{r.value}
                 </span>
               </div>
             ))}
             <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4" style={{ borderBottom: "1px solid #DED9CE" }}>
               <span className="t6 text-[#1C1B19] break-keep">후기 작성 시 네이버 포인트 지급</span>
-              <span className="n3 text-[#a8814f] whitespace-nowrap flex-shrink-0 text-right">
-                <span className="t8 block text-[#a8814f]/80">적립금</span>2,000~15,000원
+              <span className="n3 text-[#8A6F3E] whitespace-nowrap flex-shrink-0 text-right">
+                <span className="t8 block text-[#8A6F3E]/80">적립금</span>2,000~15,000원
               </span>
             </div>
             <div className="px-4 sm:px-6 py-4" style={{ background: "#181512" }}>
@@ -429,7 +429,7 @@ export default function EventSection() {
               </p>
             </div>
           </div>
-          <p className="t7 mt-4 text-center text-[#999] break-keep">
+          <p className="t7 mt-4 text-center text-[#5E5D59] break-keep">
             지인을 소개해 주신 분께는 감사금 1만원을 드리며 잔금에서 차감됩니다
           </p>
         </div>

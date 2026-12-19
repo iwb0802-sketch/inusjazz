@@ -365,8 +365,8 @@ h1, h2, h3, h4 { text-wrap: balance; }
 }
 [data-rf-on] .rf-row[data-state="active"]::before { opacity: 1; }
 .rf-row .rf-chk { transition: color 0.5s ease, transform 0.5s ease; }
-[data-rf-on] .rf-row:not([data-state]) .rf-chk { color: #d9d1c6; }
-[data-rf-on] .rf-row[data-state="active"] .rf-chk { color: #a8814f; transform: scale(1.18); }
+[data-rf-on] .rf-row:not([data-state]) .rf-chk { color: #8A8B93; }
+[data-rf-on] .rf-row[data-state="active"] .rf-chk { color: #8A6F3E; transform: scale(1.18); }
 .rf-row .rf-t { transition: color 0.5s ease; }
 [data-rf-on] .rf-row[data-state="active"] .rf-t { color: #111; }
 

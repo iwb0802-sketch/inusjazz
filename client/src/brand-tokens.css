@@ -3,5 +3,6 @@
   --ink-950:#0D0E12; --ink-900:#16171C; --ink-850:#1E2026;
   --mint:#5BBCB4; --gold:#C9A96E;
   --text:#F0EFE9; --text-2:rgba(240,239,233,0.70); --text-3:#8A8B93; --line:rgba(240,239,233,0.10);
+  --gold-ink:#8A6F3E; --mint-ink:#2F6E68; /* light-section only: gold #C9A96E and mint #5BBCB4 text */
   --paper:#F7F5F0; --paper-card:#FFFFFF; --paper-ink:#1C1B19; --paper-ink-2:#5E5D59; --paper-line:#DED9CE;
 }

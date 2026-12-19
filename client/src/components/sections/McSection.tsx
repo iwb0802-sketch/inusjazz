@@ -7,6 +7,7 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import useEmblaCarousel from "embla-carousel-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X, ExternalLink, ChevronDown, Crown, ArrowRight } from "lucide-react";
+import TierBadge from "./TierBadge";
 
 const MCS = [
   {
@@ -204,6 +205,25 @@ const STYLE_DESCRIPTIONS: Record<string, string> = {
   "감성형": "따뜻하고 포근한 톤으로 예식 전체에 감동을 더하는 사회자입니다.",
   "아나운서형": "정확한 발성과 안정적인 톤으로, 어떤 예식장에서도 흔들림 없이 깔끔한 식순 진행을 보여주는 사회자입니다.",
 };
+
+const GRADE_DOTS: { label: string; dot: React.CSSProperties }[] = [
+  { label: "시그니처", dot: { background: "#C9A96E", border: "1px solid #C9A96E" } },
+  { label: "프리미엄", dot: { background: "rgba(13,14,18,0.75)", border: "1px solid #C9A96E" } },
+  { label: "베스트", dot: { background: "rgba(13,14,18,0.75)", border: "1px solid rgba(240,239,233,0.6)" } },
+  { label: "스탠다드", dot: { background: "rgba(240,239,233,0.7)", border: "1px solid transparent" } },
+];
+
+// 등급별 가격 보기 → 가격 안내 섹션(#pricing)으로 이동 (고정 헤더 높이만큼 보정)
+function scrollToPricing(e: React.MouseEvent<HTMLAnchorElement>) {
+  const el = document.getElementById("pricing");
+  if (!el) return;
+  e.preventDefault();
+  const header = document.querySelector("header, nav") as HTMLElement | null;
+  const hh = header ? header.getBoundingClientRect().height : 64;
+  const top = el.getBoundingClientRect().top + window.scrollY - hh;
+  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  history.replaceState(null, "", "#pricing");
+}
 
 type MC = typeof MCS[0];
 
@@ -637,28 +657,33 @@ export default function McSection() {
               고객님들이 가장 많이 선택한 TOP 사회자들입니다
             </p>
 
-            <div className="relative mt-8 -mx-4 px-4 sm:mx-0 sm:px-0">
-              <div className="flex overflow-x-auto no-scrollbar justify-start sm:justify-center gap-2 sm:gap-3 pb-2">
+            <div className="relative mt-8">
+              <div className="mc-filter-chips flex flex-wrap justify-center gap-2">
                 {STYLE_FILTERS.map((filter) => (
                   <button
                     key={filter}
+                    type="button"
                     onClick={() => handleFilterChange(filter)}
-                    className={`b2 flex-shrink-0 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full transition-all duration-300 border ${
+                    aria-pressed={activeFilter === filter}
+                    className={`b2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full transition-all duration-300 border ${
                       activeFilter === filter
                         ? "bg-[#5BBCB4] border-[#5BBCB4] text-[#0D0E12]"
-                        : "bg-transparent border-white/20 text-[#0D0E12] hover:border-[#5BBCB4] hover:text-[#0D0E12]"
+                        : "bg-transparent border-[rgba(240,239,233,0.25)] text-[#F0EFE9] hover:border-[#5BBCB4] hover:text-[#F0EFE9]"
                     }`}
                   >
                     {filter}
                   </button>
                 ))}
               </div>
-              {/* 모바일 가로 스크롤 힌트 - 오른쪽 끝 페이드 */}
-              <div
-                className="sm:hidden pointer-events-none absolute top-0 right-0 h-full w-10"
-                style={{ background: "linear-gradient(90deg, transparent 0%, #0D0E12 90%)" }}
-              />
             </div>
+
+            {/* 필터 결과 인원 */}
+            <p
+              className="mc-filter-count mt-3 text-center text-[13px] leading-[1.5] text-[#8A8B93]"
+              aria-live="polite"
+            >
+              {activeFilter === "전체" ? "전체" : activeFilter} 사회자 {filteredMcs.length}명
+            </p>
 
             <div
               className={`mt-4 flex justify-center transition-all duration-400 ${
@@ -710,6 +735,28 @@ export default function McSection() {
                 >
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
+              </a>
+            </div>
+
+            {/* 등급 안내 */}
+            <div className="mc-grade-note flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-x-3 gap-y-1.5 mt-6 sm:mt-7 text-center text-[13px] leading-[1.6] text-[#8A8B93]">
+              <span className="break-keep">등급은 진행 실력이 아닌 경력 연차 기준입니다.</span>
+              <span aria-hidden="true" className="hidden sm:inline text-[rgba(240,239,233,0.25)]">·</span>
+              <span className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                {GRADE_DOTS.map((g) => (
+                  <span key={g.label} className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <span aria-hidden="true" className="inline-block w-2 h-2 rounded-full box-border" style={g.dot} />
+                    {g.label}
+                  </span>
+                ))}
+              </span>
+              <span aria-hidden="true" className="hidden sm:inline text-[rgba(240,239,233,0.25)]">·</span>
+              <a
+                href="#pricing"
+                onClick={scrollToPricing}
+                className="whitespace-nowrap text-[#5BBCB4] hover:underline underline-offset-4"
+              >
+                등급별 가격 보기 →
               </a>
             </div>
           </div>
@@ -789,39 +836,9 @@ export default function McSection() {
 
 
 
-                  <div className="mc-tier-wrap absolute top-3 left-3 max-w-[62%]">
-                    {mc.tier === "SIGNATURE" ? (
-                      <span
-                        className="mc-tier lbl inline-flex items-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 uppercase whitespace-nowrap"
-                        style={{
-                          background: "#0D0E12", border: "1px solid rgba(240,239,233,0.10)", color: "#C9A96E", boxShadow: "none",
-                        }}
-                      >
-                        <Crown size={10} className="shrink-0" style={{ color: "#C9A96E" }} />
-                        SIGNATURE
-                      </span>
-                    ) : mc.tier === "PREMIUM" ? (
-                      <span
-                        className="mc-tier t8 caps inline-flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 uppercase whitespace-nowrap"
-                        style={{
-                          background: "none", color: "#1C1B19", boxShadow: "none",
-                        }}
-                      >
-                        ✦ PREMIUM
-                      </span>
-                    ) : (
-                      <span
-                        className="mc-tier lbl inline-flex items-center gap-1 px-3 py-1.5 uppercase"
-                        style={{
-                          background: "rgba(11,11,11,0.80)", border: "1px solid rgba(240,239,233,0.10)", color: "#C9A96E", backdropFilter: "none",
-                        }}
-                      >
-                        BEST
-                      </span>
-                    )}
+                  <div className="mc-tier-wrap absolute top-3 left-3 z-10">
+                    <TierBadge tier={mc.tier} />
                   </div>
-
-
 
                   {/* 소리 재생 버튼 - audioFile 있는 경우만 표시 */}
                   {mc.audioFile && (
@@ -830,7 +847,7 @@ export default function McSection() {
                         e.stopPropagation();
                         toggleAudio(mc);
                       }}
-                      className="absolute top-3 right-3 z-20 flex items-center justify-center w-9 h-9 rounded-full transition-all duration-300"
+                      className="mc-play absolute top-3 right-3 z-20 flex items-center justify-center w-9 h-9 rounded-full transition-all duration-300"
                       style={{
                         overflow: "visible",
                         background: playingAudio === mc.name ? "rgba(91,188,180,0.9)" : "rgba(11,11,11,0.75)",
@@ -908,9 +925,9 @@ export default function McSection() {
                       {mc.styles.slice(0, 3).map((style) => (
                         <span
                           key={style}
-                          className="t7 inline-flex items-center flex-shrink-0 px-1.5 py-0.5"
+                          className="mc-style-tag inline-flex items-center flex-shrink-0"
                           style={{
-                            background: "rgba(11,11,11,0.75)", border: "1px solid rgba(240,239,233,0.10)", color: "#C9A96E", backdropFilter: "none", whiteSpace: "nowrap",
+                            background: "rgba(13,14,18,0.6)", border: "none", color: "#F0EFE9", fontSize: 12, fontWeight: 500, lineHeight: 1.4, padding: "2px 7px", borderRadius: 2, whiteSpace: "nowrap",
                           }}
                         >
                           {style}

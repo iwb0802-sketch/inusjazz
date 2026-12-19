@@ -28,7 +28,7 @@ interface QnaItem {
 }
 
 const P = ({ children }: { children: React.ReactNode }) => (
-  <p className="t6 text-[#555] break-keep">{children}</p>
+  <p className="t6 text-[#5E5D59] break-keep">{children}</p>
 );
 const B = ({ children }: { children: React.ReactNode }) => (
   <strong className="text-[#1C1B19]">{children}</strong>
@@ -49,7 +49,7 @@ const QNA_DATA: QnaItem[] = [
     content: (
       <div className="space-y-3">
         <P>
-          <Link href="/schedule" className="text-[#2f8b78] underline underline-offset-2 font-semibold">날짜 조회 페이지</Link>에서
+          <Link href="/schedule" className="text-[#2F6E68] underline underline-offset-2 font-semibold">날짜 조회 페이지</Link>에서
           <B> 예식 날짜만 입력</B>하시면 됩니다. 연락처를 남기지 않아도 해당 날짜에 가능한 사회자가 바로 나옵니다.
         </P>
       </div>
@@ -60,7 +60,7 @@ const QNA_DATA: QnaItem[] = [
     content: (
       <div className="space-y-3">
         <P>아래 혜택은 모두 <B>중복 적용</B>됩니다.</P>
-        <ul className="t6 space-y-1.5 text-[#555] break-keep">
+        <ul className="t6 space-y-1.5 text-[#5E5D59] break-keep">
           <li>상담 후기 작성 <B>-2만원</B></li>
           <li>SNS에 이너스뮤직 선택 이유 남기기 <B>-1~3만원</B> (결제 금액 10만원대 1만원 · 20만원대 2만원 · 30만원 이상 3만원)</li>
           <li>지인 코드번호 사용 <B>-1만원</B></li>
@@ -92,7 +92,7 @@ const QNA_DATA: QnaItem[] = [
     ),
     content: (
       <div className="space-y-6">
-        <p className="t6 text-[#555] break-keep">
+        <p className="t6 text-[#5E5D59] break-keep">
           <strong className="text-[#1C1B19]">
             대본 품질을 고르게 유지하면서
             <br className="sm:hidden" />{" "}
@@ -103,40 +103,40 @@ const QNA_DATA: QnaItem[] = [
         <div className="space-y-3">
           <div className="flex items-start gap-4 bg-[#F7F5F0] rounded-sm p-4">
             <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#C9A96E]/15 flex items-center justify-center">
-              <Users size={18} className="text-[#C9A96E]" />
+              <Users size={18} className="text-[#8A6F3E]" />
             </div>
-            <p className="t7 text-[#555] pt-2 break-keep">
+            <p className="t7 text-[#5E5D59] pt-2 break-keep">
               사회자마다 각자 <strong className="text-[#1C1B19]">고유의 개성과 진행 스타일</strong>이 있습니다
             </p>
           </div>
           <div className="flex items-start gap-4 bg-[#F7F5F0] rounded-sm p-4">
             <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#C9A96E]/15 flex items-center justify-center">
-              <ClipboardCheck size={18} className="text-[#C9A96E]" />
+              <ClipboardCheck size={18} className="text-[#8A6F3E]" />
             </div>
-            <p className="t7 text-[#555] pt-2 break-keep">
+            <p className="t7 text-[#5E5D59] pt-2 break-keep">
               지정된 사회자가 처음부터 바로 대본을 작성하면 <strong className="text-[#1C1B19]">대본의 편차</strong>가 발생할 수 있습니다
             </p>
           </div>
         </div>
 
         <div className="border-t border-[#e8e4df] pt-5">
-          <p className="t8 caps text-[#999] uppercase mb-4">
+          <p className="t8 caps text-[#5E5D59] uppercase mb-4">
             그래서 이너스뮤직은
           </p>
           <div className="space-y-3">
             <div className="flex items-start gap-4 bg-[#F7F5F0] rounded-sm p-4">
-              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#a8814f]/10 flex items-center justify-center">
-                <FileText size={18} className="text-[#a8814f]" />
+              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#8A6F3E]/10 flex items-center justify-center">
+                <FileText size={18} className="text-[#8A6F3E]" />
               </div>
-              <p className="t7 text-[#555] pt-2 break-keep">
+              <p className="t7 text-[#5E5D59] pt-2 break-keep">
                 <strong className="text-[#1C1B19]">1차, 본사</strong>에서 대본의 뼈대를 먼저 세우고
               </p>
             </div>
             <div className="flex items-start gap-4 bg-[#F7F5F0] rounded-sm p-4">
-              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#a8814f]/10 flex items-center justify-center">
-                <Sparkles size={18} className="text-[#a8814f]" />
+              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#8A6F3E]/10 flex items-center justify-center">
+                <Sparkles size={18} className="text-[#8A6F3E]" />
               </div>
-              <p className="t7 text-[#555] pt-2 break-keep">
+              <p className="t7 text-[#5E5D59] pt-2 break-keep">
                 <strong className="text-[#1C1B19]">2차, 지정된 사회자</strong>가 자신만의 개성과 노하우를 더해 완성합니다
               </p>
             </div>
@@ -175,37 +175,37 @@ const QNA_DATA: QnaItem[] = [
     question: "예식 당일 펑크가 걱정돼요.",
     content: (
       <div className="space-y-6">
-        <p className="t6 text-[#555]">
+        <p className="t6 text-[#5E5D59]">
           <strong className="text-[#1C1B19]">예식 당일까지 세 단계로 확인합니다.</strong>
         </p>
 
         <div className="space-y-3">
           <div className="flex items-start gap-4 bg-[#F7F5F0] rounded-sm p-4">
             <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#C9A96E]/15 flex items-center justify-center">
-              <Clock size={18} className="text-[#C9A96E]" />
+              <Clock size={18} className="text-[#8A6F3E]" />
             </div>
             <div className="pt-1">
-              <p className="t7 text-[#555]">
+              <p className="t7 text-[#5E5D59]">
                 예식 당일 <strong className="text-[#1C1B19]">2시간 전</strong>, 사회자 준비 상태 <strong className="text-[#1C1B19]">1차 체크</strong>
               </p>
             </div>
           </div>
           <div className="flex items-start gap-4 bg-[#F7F5F0] rounded-sm p-4">
             <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#C9A96E]/15 flex items-center justify-center">
-              <MapPin size={18} className="text-[#C9A96E]" />
+              <MapPin size={18} className="text-[#8A6F3E]" />
             </div>
             <div className="pt-1">
-              <p className="t7 text-[#555] text-balance">
+              <p className="t7 text-[#5E5D59] text-balance">
                 예식 <strong className="text-[#1C1B19]">1시간 전</strong>, 현장 도착 여부 <strong className="text-[#1C1B19]">2차 확인</strong>
               </p>
             </div>
           </div>
           <div className="flex items-start gap-4 bg-[#F7F5F0] rounded-sm p-4">
             <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#C9A96E]/15 flex items-center justify-center">
-              <Users size={18} className="text-[#C9A96E]" />
+              <Users size={18} className="text-[#8A6F3E]" />
             </div>
             <div className="pt-1">
-              <p className="t7 text-[#555]">
+              <p className="t7 text-[#5E5D59]">
                 만일의 상황 대비, <strong className="text-[#1C1B19]">예비 사회자 · 대표 대기</strong>
               </p>
             </div>
@@ -213,23 +213,23 @@ const QNA_DATA: QnaItem[] = [
         </div>
 
         <div className="border-t border-[#e8e4df] pt-5">
-          <p className="t8 caps text-[#999] uppercase mb-4">
+          <p className="t8 caps text-[#5E5D59] uppercase mb-4">
             또한 모든 사회자는
           </p>
           <div className="space-y-3">
             <div className="flex items-start gap-4 bg-[#F7F5F0] rounded-sm p-4">
-              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#a8814f]/10 flex items-center justify-center">
-                <Handshake size={18} className="text-[#a8814f]" />
+              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#8A6F3E]/10 flex items-center justify-center">
+                <Handshake size={18} className="text-[#8A6F3E]" />
               </div>
-              <p className="t7 text-[#555] pt-2">
+              <p className="t7 text-[#5E5D59] pt-2">
                 업체와 <strong className="text-[#1C1B19]">전속 계약 체결</strong> 후 진행되며
               </p>
             </div>
             <div className="flex items-start gap-4 bg-[#F7F5F0] rounded-sm p-4">
-              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#a8814f]/10 flex items-center justify-center">
-                <ShieldCheck size={18} className="text-[#a8814f]" />
+              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#8A6F3E]/10 flex items-center justify-center">
+                <ShieldCheck size={18} className="text-[#8A6F3E]" />
               </div>
-              <p className="t7 text-[#555] pt-2">
+              <p className="t7 text-[#5E5D59] pt-2">
                 <strong className="text-[#1C1B19]">사전 관리 시스템</strong>을 통해 철저히 관리됩니다
               </p>
             </div>
@@ -282,7 +282,7 @@ function QnaCard({ item, index }: { item: QnaItem; index: number }) {
         </div>
         <ChevronDown
           size={20}
-          className={`text-[#999] flex-shrink-0 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          className={`text-[#5E5D59] flex-shrink-0 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
         />
       </button>
 
@@ -315,14 +315,14 @@ export default function QnaSection() {
         {/* Header */}
         <div ref={anim1.ref} className={`text-center mb-10 sm:mb-12 fade-up ${anim1.isVisible ? "visible" : ""}`}>
           <span
-            className="lbl text-[#a8814f] uppercase"
+            className="lbl text-[#8A6F3E] uppercase"
           >
             Q & A
           </span>
           <h2
             className="t2 mt-4 text-[#1C1B19]"
           >
-            자주 묻는 <span className="text-[#a8814f]">질문</span>
+            자주 묻는 <span className="text-[#8A6F3E]">질문</span>
           </h2>
         </div>
 

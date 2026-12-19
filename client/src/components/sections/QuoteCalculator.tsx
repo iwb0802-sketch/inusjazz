@@ -60,16 +60,16 @@ export default function QuoteCalculator() {
     <div className="mt-14 sm:mt-20">
       <div className="text-center mb-6 sm:mb-8">
         <span
-          className="lbl text-[#a8814f] uppercase"
+          className="lbl text-[#8A6F3E] uppercase"
         >
           MY QUOTE
         </span>
         <h3
           className="t3 mt-3 text-[#1C1B19] break-keep"
         >
-          우리 예식 <span className="text-[#a8814f]">예상 금액</span> 계산
+          우리 예식 <span className="text-[#8A6F3E]">예상 금액</span> 계산
         </h3>
-        <p className="t7 mt-2 text-[#777] break-keep">
+        <p className="t7 mt-2 text-[#5E5D59] break-keep">
           등급과 혜택을 고르면 최종 금액을 바로 보여드립니다
         </p>
       </div>
@@ -80,7 +80,7 @@ export default function QuoteCalculator() {
       >
         {/* 1. 등급 */}
         <p className="t7 text-[#1C1B19] mb-2.5">
-          <span className="text-[#a8814f] mr-1.5" style={{ fontFamily: "var(--font-display-en)" }}>1</span>
+          <span className="text-[#8A6F3E] mr-1.5" style={{ fontFamily: "var(--font-display-en)" }}>1</span>
           사회자 등급
         </p>
         <div role="radiogroup" aria-label="사회자 등급" className="grid grid-cols-2 gap-2 sm:gap-2.5">
@@ -106,7 +106,7 @@ export default function QuoteCalculator() {
                   {t.name}
                 </span>
                 <span
-                  className={`n3 mt-0.5 ${on ? "text-[#5BBCB4]" : "text-[#a8814f]"}`}
+                  className={`n3 mt-0.5 ${on ? "text-[#5BBCB4]" : "text-[#8A6F3E]"}`}
                 >
                   {won(t.list)}
                 </span>
@@ -117,9 +117,9 @@ export default function QuoteCalculator() {
 
         {/* 2. 예식 지역 */}
         <p className="t7 text-[#1C1B19] mt-6 mb-2.5">
-          <span className="text-[#a8814f] mr-1.5" style={{ fontFamily: "var(--font-display-en)" }}>2</span>
+          <span className="text-[#8A6F3E] mr-1.5" style={{ fontFamily: "var(--font-display-en)" }}>2</span>
           예식 지역
-          <span className="t7 ml-1.5 text-[#999]">출장비 · 사회자 1인 기준</span>
+          <span className="t7 ml-1.5 text-[#5E5D59]">출장비 · 사회자 1인 기준</span>
         </p>
         <div role="radiogroup" aria-label="예식 지역" className="grid grid-cols-2 gap-2 sm:gap-2.5">
           {TRAVEL_AREAS.map((a) => {
@@ -141,7 +141,7 @@ export default function QuoteCalculator() {
                 <span className={`t7 break-keep ${on ? "text-[#F0EFE9]" : "text-[#333]"}`}>
                   {a.label}
                 </span>
-                <span className={`n3 mt-0.5 ${on ? "text-[#5BBCB4]" : "text-[#a8814f]"}`}>
+                <span className={`n3 mt-0.5 ${on ? "text-[#5BBCB4]" : "text-[#8A6F3E]"}`}>
                   {a.fee === null ? "상담 후 안내" : won(a.fee)}
                 </span>
               </button>
@@ -151,7 +151,7 @@ export default function QuoteCalculator() {
 
         {/* 3. 혜택 */}
         <p className="t7 text-[#1C1B19] mt-6 mb-2.5">
-          <span className="text-[#a8814f] mr-1.5" style={{ fontFamily: "var(--font-display-en)" }}>3</span>
+          <span className="text-[#8A6F3E] mr-1.5" style={{ fontFamily: "var(--font-display-en)" }}>3</span>
           적용할 혜택
         </p>
         <div className="rounded-lg overflow-hidden" style={{ border: "1px solid #DED9CE" }}>
@@ -176,7 +176,7 @@ export default function QuoteCalculator() {
                   className="flex h-[22px] w-[22px] flex-shrink-0 items-center justify-center rounded-[5px]"
                   style={
                     on
-                      ? { background: "#a8814f", border: "1px solid #a8814f" }
+                      ? { background: "#8A6F3E", border: "1px solid #8A6F3E" }
                       : { background: "#fff", border: `1px solid ${ok ? "#cfc7bc" : "#e3ded7"}` }
                   }
                 >
@@ -186,12 +186,12 @@ export default function QuoteCalculator() {
                   <span className={`t7 block break-keep ${ok ? "text-[#1C1B19]" : "text-[#aaa]"}`}>
                     {b.label}
                   </span>
-                  <span className={`t7 block mt-0.5 break-keep ${ok ? "text-[#999]" : "text-[#b5b0a8]"}`}>
+                  <span className={`t7 block mt-0.5 break-keep ${ok ? "text-[#5E5D59]" : "text-[#b5b0a8]"}`}>
                     {ok ? b.desc : "선택하신 등급에는 적용되지 않습니다"}
                   </span>
                 </span>
                 <span
-                  className={`n3 flex-shrink-0 whitespace-nowrap ${ok ? "text-[#a8814f]" : "text-[#c5c0b8]"}`}
+                  className={`n3 flex-shrink-0 whitespace-nowrap ${ok ? "text-[#8A6F3E]" : "text-[#c5c0b8]"}`}
                 >
                   -{amountFor(b, tier) / 10000}만원
                 </span>
@@ -241,7 +241,7 @@ export default function QuoteCalculator() {
           )}
         </div>
 
-        <p className="t7 mt-3 text-center text-[#999] break-keep">
+        <p className="t7 mt-3 text-center text-[#5E5D59] break-keep">
           부가세 포함 · 출장비 포함 금액
         </p>
 
@@ -259,12 +259,12 @@ export default function QuoteCalculator() {
             href="/schedule"
             className="b1 inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-sm border border-[#1a1a1a]/20 px-5 text-[#333] transition-colors hover:bg-[#F7F5F0]"
           >
-            <CalendarCheck size={16} className="text-[#a8814f]" />
+            <CalendarCheck size={16} className="text-[#8A6F3E]" />
             예식일 가능한 사회자 확인
           </a>
         </div>
         {notice && (
-          <p className="t8 mt-3 flex items-start justify-center gap-1.5 text-center text-[#2f8b78] break-keep">
+          <p className="t8 mt-3 flex items-start justify-center gap-1.5 text-center text-[#2F6E68] break-keep">
             <MessageCircle size={14} className="mt-[2px] flex-shrink-0" />
             {notice}
           </p>

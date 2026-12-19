@@ -1,17 +1,17 @@
 export default function Footer() {
   return (
-    <footer className="bg-[#0a0a0a] border-t border-white/5">
+    <footer className="bg-[#0D0E12] border-t border-[rgba(240,239,233,0.10)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {/* Brand */}
           <div>
             <span
-              className="text-xl tracking-[0.2em] text-white"
+              className="text-xl tracking-[0.2em] text-[#F0EFE9]"
               style={{ fontFamily: "var(--font-display-en)", fontWeight: 600 }}
             >
               INUS MUSIC
             </span>
-            <p className="t7 mt-3 text-white/65">
+            <p className="t7 mt-3 text-[rgba(240,239,233,0.70)]">
               이너스뮤직 | 웨딩 전문 브랜드
               <br />
               사회자를 비교하고, 직접 선택하실 수 있습니다.
@@ -20,7 +20,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="t8 caps text-white/65 uppercase mb-4">Quick Links</h4>
+            <h4 className="t8 caps text-[rgba(240,239,233,0.70)] uppercase mb-4">Quick Links</h4>
             <div className="space-y-2">
               {[
                 { label: "메인", href: "#hero" },
@@ -32,7 +32,7 @@ export default function Footer() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="b2 block text-white/85 hover:text-[#5BB5A2] transition-colors"
+                  className="b2 block text-[#F0EFE9] hover:text-[#5BBCB4] transition-colors"
                 >
                   {link.label}
                 </a>
@@ -47,7 +47,7 @@ export default function Footer() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="b2 block text-white/85 hover:text-[#5BB5A2] transition-colors"
+                  className="b2 block text-[#F0EFE9] hover:text-[#5BBCB4] transition-colors"
                 >
                   {link.label}
                 </a>
@@ -57,15 +57,15 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="t8 caps text-white/65 uppercase mb-4">Contact</h4>
-            <div className="t7 space-y-2 text-white/65">
+            <h4 className="t8 caps text-[rgba(240,239,233,0.70)] uppercase mb-4">Contact</h4>
+            <div className="t7 space-y-2 text-[rgba(240,239,233,0.70)]">
               <p>이메일: inusmusics@naver.com</p>
               <p>TEL: 02-423-2772</p>
               <a
                 href="https://pf.kakao.com/_wxovaM/chat"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block mt-3 text-[#5BB5A2] hover:text-[#4da393] transition-colors"
+                className="inline-block mt-3 text-[#5BBCB4] hover:text-[#4da393] transition-colors"
               >
                 카카오톡 상담 →
               </a>
@@ -80,7 +80,7 @@ export default function Footer() {
                     href={l.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-white/65 hover:text-[#d4b896] transition-colors"
+                    className="text-[rgba(240,239,233,0.70)] hover:text-[#5BBCB4] transition-colors"
                   >
                     {l.label}
                   </a>
@@ -91,8 +91,8 @@ export default function Footer() {
         </div>
 
         {/* 사업자 정보 */}
-        <div className="mt-10 pt-8 border-t border-white/5">
-          <div className="t7 text-white/65 space-y-1">
+        <div className="mt-10 pt-8 border-t border-[rgba(240,239,233,0.10)]">
+          <div className="t7 text-[rgba(240,239,233,0.70)] space-y-1">
             <p>대표자: 신유진 | 사업자등록번호: 299-90-00178</p>
             <p>사무실 주소: 서울 광진구 자양로 165 4층</p>
             <p>TEL: 02-423-2772</p>
@@ -100,11 +100,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="mt-8 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="t7 text-white/65">
+        <div className="mt-8 pt-8 border-t border-[rgba(240,239,233,0.10)] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="t7 text-[rgba(240,239,233,0.70)]">
             © 2015-2026 INUS MUSIC. All rights reserved.
           </p>
-          <p className="t7 text-white/65">
+          <p className="t7 text-[rgba(240,239,233,0.70)]">
             Premium Wedding Host Brand
           </p>
         </div>

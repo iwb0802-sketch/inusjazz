@@ -25,21 +25,21 @@ export default function WhyUsSection() {
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <div ref={anim1.ref} className={`fade-up ${anim1.isVisible ? "visible" : ""}`}>
-            <p className="t6 text-white/85 mb-4">
+            <p className="t6 text-[#F0EFE9] mb-4">
               여러 업체를 비교하신 고객님들께서
             </p>
             <h2
-              className="t2 text-white mb-4"
+              className="t2 text-[#F0EFE9] mb-4"
             >
-              최종적으로 <span className="text-[#5BB5A2]">선택</span>하신 이유는
+              최종적으로 <span className="text-[#5BBCB4]">선택</span>하신 이유는
             </h2>
-            <div className="t5 flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-10 mt-10 text-white/85">
+            <div className="t5 flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-10 mt-10 text-[#F0EFE9]">
               <span className="flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-[#5BB5A2]" />
+                <span className="w-2 h-2 rounded-full bg-[#5BBCB4]" />
                 실제 본식에서 확인되는 분위기
               </span>
               <span className="flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-[#5BB5A2]" />
+                <span className="w-2 h-2 rounded-full bg-[#5BBCB4]" />
                 완성도 높은 진행의 차이
               </span>
             </div>
@@ -52,7 +52,7 @@ export default function WhyUsSection() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <div ref={anim2.ref} className={`text-center mb-14 fade-up ${anim2.isVisible ? "visible" : ""}`}>
             <h3
-              className="t3 text-[#1a1a1a]"
+              className="t3 text-[#1C1B19]"
             >
               이런 분들께 <span className="text-[#5BB5A2]">전문 사회자</span>를 추천드립니다
             </h3>
@@ -63,7 +63,7 @@ export default function WhyUsSection() {
               {REASONS.map((reason, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-5 p-6 sm:p-8 bg-[#faf9f7] border border-[#eee] rounded-sm hover:border-[#5BB5A2]/30 transition-all duration-400"
+                  className="flex items-start gap-5 p-6 sm:p-8 bg-[#F7F5F0] border border-[#eee] rounded-sm hover:border-[#5BBCB4]/30 transition-all duration-400"
                 >
                   <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#5BB5A2]/10 flex items-center justify-center">
                     <span className="t4 text-[#5BB5A2]">{i + 1}</span>
@@ -74,11 +74,11 @@ export default function WhyUsSection() {
             </div>
 
             {/* Bottom message */}
-            <div className="mt-14 text-center bg-[#0d0d0d] rounded-sm p-8 sm:p-10">
-              <p className="t7 text-[#5BB5A2] mb-3">
+            <div className="mt-14 text-center bg-[#0D0E12] rounded-sm p-8 sm:p-10">
+              <p className="t7 text-[#5BBCB4] mb-3">
                 INUS MUSIC PROMISE
               </p>
-              <p className="t6 text-white">
+              <p className="t6 text-[#F0EFE9]">
                 친한 지인의 예식이라 생각하는 마음으로,
                 <br />
                 합리적인 예산과 체계적인 설계를 통해

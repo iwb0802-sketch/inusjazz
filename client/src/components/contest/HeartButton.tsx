@@ -47,10 +47,10 @@ export default function HeartButton({ count, onHeart, size = "sm", active, locke
       }}
       className={`relative flex items-center gap-1.5 select-none rounded-full px-3 py-1.5 transition-colors ${
         locked
-          ? "bg-[#5BB5A2]/15 text-[#5BB5A2] cursor-not-allowed opacity-80"
+          ? "bg-[#5BBCB4]/15 text-[#5BBCB4] cursor-not-allowed opacity-80"
           : active
-          ? "bg-[#5BB5A2]/15 text-[#5BB5A2]"
-          : "bg-black/30 text-white/80 hover:bg-black/45"
+          ? "bg-[#5BBCB4]/15 text-[#5BBCB4]"
+          : "bg-black/30 text-[rgba(240,239,233,0.70)] hover:bg-black/45"
       }`}
       aria-label={locked ? "이미 응원했어요" : "하트 적립"}
     >
@@ -60,7 +60,7 @@ export default function HeartButton({ count, onHeart, size = "sm", active, locke
       >
         <Heart
           size={iconSize}
-          className={locked || active ? "fill-[#5BB5A2] text-[#5BB5A2]" : "fill-[#ff5c7a] text-[#ff5c7a]"}
+          className={locked || active ? "fill-[#5BBCB4] text-[#5BBCB4]" : "fill-[#ff5c7a] text-[#ff5c7a]"}
         />
       </motion.span>
       <span className="t8 tabular-nums">

@@ -14,9 +14,9 @@ const KAKAO_URL = "https://pf.kakao.com/_wxovaM/chat";
 const C = {
   bg:"linear-gradient(135deg,#0a0f1e 0%,#0d1a2e 50%,#0a1628 100%)",
   card:"rgba(255,255,255,0.05)", cardBorder:"rgba(255,255,255,0.08)",
-  mint:"#5BB5A2", mintLight:"rgba(91,181,162,0.15)", mintBorder:"rgba(91,181,162,0.3)",
-  gold:"#d4b896", goldLight:"rgba(212,184,150,0.15)", goldBorder:"rgba(212,184,150,0.3)",
-  signature:"#c9a961", signatureLight:"rgba(201,169,97,0.15)", signatureBorder:"rgba(201,169,97,0.4)",
+  mint:"#5BBCB4", mintLight:"rgba(91,188,180,0.15)", mintBorder:"rgba(91,188,180,0.5)",
+  gold:"#C9A96E", goldLight:"rgba(240,239,233,0.06)", goldBorder:"rgba(240,239,233,0.10)",
+  signature:"#C9A96E", signatureLight:"rgba(201,169,97,0.15)", signatureBorder:"rgba(201,169,97,0.4)",
   text:"#e2e8f0", textMuted:"#64748b", textSub:"#94a3b8",
 };
 
@@ -44,13 +44,13 @@ function McProfileModal({ profile, onClose }: { profile: McProfile; onClose: () 
       aria-modal="true"
       aria-label={`${profile.name} 사회자 프로필`}
       onClick={onClose}
-      style={{ position:"fixed", inset:0, zIndex:500, display:"flex", alignItems:"center", justifyContent:"center", padding:16, background:"rgba(2,6,23,0.82)", backdropFilter:"blur(7px)" }}
+      style={{ position:"fixed", inset:0, zIndex:500, display:"flex", alignItems:"center", justifyContent:"center", padding:16, background:"rgba(2,6,23,0.82)", backdropFilter:"none" }}
     >
       <div
         onClick={(event) => event.stopPropagation()}
-        style={{ width:"100%", maxWidth:720, height:"min(86dvh,760px)", display:"flex", flexDirection:"column", overflow:"hidden", borderRadius:16, background:"#0b0b0b", border:"1px solid rgba(212,184,150,0.34)", boxShadow:"0 24px 70px rgba(0,0,0,0.56)" }}
+        style={{ width:"100%", maxWidth:720, height:"min(86dvh,760px)", display:"flex", flexDirection:"column", overflow:"hidden", borderRadius:16, background:"#0D0E12", border:"1px solid rgba(240,239,233,0.10)", boxShadow:"none" }}
       >
-        <div style={{ flexShrink:0, display:"flex", alignItems:"center", justifyContent:"space-between", gap:12, padding:"12px 14px 12px 18px", background:"rgba(11,11,11,0.98)", borderBottom:"1px solid rgba(212,184,150,0.24)" }}>
+        <div style={{ flexShrink:0, display:"flex", alignItems:"center", justifyContent:"space-between", gap:12, padding:"12px 14px 12px 18px", background:"rgba(11,11,11,0.98)", borderBottom:"1px solid rgba(240,239,233,0.10)" }}>
           <div>
             <div style={{ fontSize: 12, letterSpacing:2, color:C.gold, fontWeight: 600, marginBottom:2 }}>INUS MUSIC</div>
             <div className="t7" style={{ color:"#fff" }}>{profile.name} 사회자 프로필</div>
@@ -64,10 +64,10 @@ function McProfileModal({ profile, onClose }: { profile: McProfile; onClose: () 
             ×
           </button>
         </div>
-        <div style={{ position:"relative", flex:1, minHeight:0, background:"#0b0b0b" }}>
+        <div style={{ position:"relative", flex:1, minHeight:0, background:"#0D0E12" }}>
           {!loaded && (
             <div style={{ position:"absolute", inset:0, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", gap:12, color:C.gold, zIndex:1 }}>
-              <div style={{ width:30, height:30, borderRadius:"50%", border:"2px solid rgba(212,184,150,0.2)", borderTopColor:C.gold, animation:"scheduleProfileSpin 0.8s linear infinite" }} />
+              <div style={{ width:30, height:30, borderRadius:"50%", border:"2px solid rgba(240,239,233,0.10)", borderTopColor:C.gold, animation:"scheduleProfileSpin 0.8s linear infinite" }} />
               <span className="t7">PROFILE LOADING</span>
             </div>
           )}
@@ -75,7 +75,7 @@ function McProfileModal({ profile, onClose }: { profile: McProfile; onClose: () 
             src={profile.profilePath}
             title={`${profile.name} 사회자 프로필`}
             onLoad={() => setLoaded(true)}
-            style={{ width:"100%", height:"100%", border:0, display:loaded ? "block" : "none", background:"#0b0b0b" }}
+            style={{ width:"100%", height:"100%", border:0, display:loaded ? "block" : "none", background:"#0D0E12" }}
           />
         </div>
       </div>
@@ -283,7 +283,7 @@ function useScheduleMeta() {
 
 // ───────────────────────── 작은 UI 부품 ─────────────────────────
 const SANS = "var(--font-sans)";
-const GRAD = `linear-gradient(135deg,#3d9e8c,${C.mint})`;
+const GRAD = `linear-gradient(135deg,#5BBCB4,${C.mint})`;
 const TIER_STYLE: Record<Tier, React.CSSProperties> = {
   SIGNATURE: { background: C.signatureLight, color: C.signature, border: `1px solid ${C.signatureBorder}` },
   PREMIUM:  { background: C.goldLight, color: C.gold, border: `1px solid ${C.goldBorder}` },
@@ -299,7 +299,7 @@ const btnBase: React.CSSProperties = {
   borderRadius: 10, fontSize: 13, fontWeight: 600, fontFamily: "inherit", cursor: "pointer", textDecoration: "none", boxSizing: "border-box", whiteSpace: "nowrap",
 };
 const btnGhost: React.CSSProperties = { ...btnBase, background: "rgba(255,255,255,0.06)", border: `1px solid ${C.cardBorder}`, color: C.text };
-const btnMint: React.CSSProperties = { ...btnBase, background: GRAD, border: "none", color: "#fff" };
+const btnMint: React.CSSProperties = { ...btnBase, background: GRAD, border: "none", color: "#0D0E12" };
 
 interface MediaState { kind: "voice" | "video"; name: string; where: "card" | "sheet" }
 interface MediaCtl {
@@ -357,7 +357,7 @@ function VenueField({ value, onChange, onPick }: { value: string; onChange: (v: 
       />
       {show && (
         <ul id="sch-venue-list" role="listbox" aria-label="예식장 검색 결과"
-          style={{ position: "absolute", left: 0, right: 0, top: "calc(100% + 4px)", zIndex: 30, margin: 0, padding: 4, listStyle: "none", background: "#101a2c", border: `1px solid ${C.mintBorder}`, borderRadius: 10, boxShadow: "0 12px 32px rgba(0,0,0,0.45)", maxHeight: 320, overflowY: "auto" }}>
+          style={{ position: "absolute", left: 0, right: 0, top: "calc(100% + 4px)", zIndex: 30, margin: 0, padding: 4, listStyle: "none", background: "#101a2c", border: `1px solid ${C.mintBorder}`, borderRadius: 10, boxShadow: "none", maxHeight: 320, overflowY: "auto" }}>
           {list.map((v, i) => (
             <li className="t7" key={v.name} id={`sch-venue-${i}`} role="option" aria-selected={i === hi}
               onMouseDown={e => { e.preventDefault(); pick(v); }}
@@ -414,7 +414,7 @@ function McCard({ name, picked, onToggle, ctl, onProfile, nearby }: CardProps) {
           {p.styles.length > 0 && (
             <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginTop: 7 }}>
               {p.styles.map(s => (
-                <span className="t8" key={s} style={{ padding: "2px 7px", borderRadius: 4, background: "rgba(91,181,162,0.12)", color: "#a7d9d0", border: `1px solid ${C.mintBorder}` }}>{s}</span>
+                <span className="t8" key={s} style={{ padding: "2px 7px", borderRadius: 4, background: "rgba(91,188,180,0.12)", color: "#5BBCB4", border: `1px solid ${C.mintBorder}` }}>{s}</span>
               ))}
             </div>
           )}
@@ -448,7 +448,7 @@ function McCard({ name, picked, onToggle, ctl, onProfile, nearby }: CardProps) {
           <EyeIcon /> 프로필 보기
         </button>
         <button type="button" onClick={() => onToggle(name)} aria-pressed={picked} aria-label={`${name} 사회자 후보 ${picked ? "해제" : "담기"}`}
-          style={{ ...btnGhost, ...(picked ? { background: C.mintLight, borderColor: C.mint, color: C.mint } : { borderColor: C.mintBorder, color: "#a7d9d0" }) }}>
+          style={{ ...btnGhost, ...(picked ? { background: C.mintLight, borderColor: C.mint, color: C.mint } : { borderColor: C.mintBorder, color: "#5BBCB4" }) }}>
           {picked ? "후보 담김 ✓" : "후보 담기"}
         </button>
       </div>
@@ -500,7 +500,7 @@ function CompareSheet({ names, ctl, onRemove, onClose, kakaoHref, onKakao }: {
             {hasStyles && ps.map(p => (
               <div key={`st-${p.name}`} className="sch-cmp-cell" style={{ flexDirection: "row", flexWrap: "wrap", gap: 4, justifyContent: "center", alignContent: "flex-start" }}>
                 {p.styles.map(s => (
-                  <span className="t8" key={s} style={{ padding: "2px 7px", borderRadius: 4, background: "rgba(91,181,162,0.12)", color: "#a7d9d0", border: `1px solid ${C.mintBorder}` }}>{s}</span>
+                  <span className="t8" key={s} style={{ padding: "2px 7px", borderRadius: 4, background: "rgba(91,188,180,0.12)", color: "#5BBCB4", border: `1px solid ${C.mintBorder}` }}>{s}</span>
                 ))}
               </div>
             ))}
@@ -574,8 +574,8 @@ const PAGE_CSS = `
 .sch-cmp{display:grid;grid-template-columns:repeat(var(--n),140px);justify-content:center;gap:12px 10px;width:max-content;margin:0 auto;align-items:start}
 .sch-cmp-cell{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;min-width:0}
 @media(min-width:768px){.sch-cmp{grid-template-columns:repeat(var(--n),200px);gap:14px 16px}}
-.sch-page button:focus-visible,.sch-page a:focus-visible,.sch-page select:focus-visible,.sch-page input:focus-visible,.sch-sheet button:focus-visible,.sch-sheet a:focus-visible{outline:2px solid #5BB5A2;outline-offset:2px}
-.sch-page select:focus,.sch-page input[type=text]:focus{border-color:#5BB5A2 !important}
+.sch-page button:focus-visible,.sch-page a:focus-visible,.sch-page select:focus-visible,.sch-page input:focus-visible,.sch-sheet button:focus-visible,.sch-sheet a:focus-visible{outline:2px solid #5BBCB4;outline-offset:2px}
+.sch-page select:focus,.sch-page input[type=text]:focus{border-color:#5BBCB4 !important}
 body.sch-bar-on .sch-kakao-fab{display:none !important}
 body.sch-bar-on .ai-fab-btn{bottom:calc(var(--sch-bar-h,76px) + 16px) !important}
 body.sch-bar-on div.z-\\[70\\]:not(.ai-fab-btn){bottom:calc(var(--sch-bar-h,76px) + 72px) !important}
@@ -766,7 +766,7 @@ export default function Schedule() {
       <style>{PAGE_CSS}</style>
 
       {/* 상단 네비 */}
-      <div style={{ display: "flex", alignItems: "center", padding: "16px 20px", borderBottom: `1px solid ${C.cardBorder}`, background: "rgba(0,0,0,0.3)", backdropFilter: "blur(10px)", position: "sticky", top: 0, zIndex: 10 }}>
+      <div style={{ display: "flex", alignItems: "center", padding: "16px 20px", borderBottom: `1px solid ${C.cardBorder}`, background: "rgba(0,0,0,0.3)", backdropFilter: "none", position: "sticky", top: 0, zIndex: 10 }}>
         <a className="b2" href="/" style={{ display: "flex", alignItems: "center", gap: 6, color: C.mint, textDecoration: "none", padding: "6px 12px", minHeight: 44, boxSizing: "border-box", background: C.mintLight, border: `1px solid ${C.mintBorder}`, borderRadius: 8, whiteSpace: "nowrap" }}>
           ← 메인으로
         </a>
@@ -828,7 +828,7 @@ export default function Schedule() {
                   const on = form.region === r.key;
                   return (
                     <button className="b1" key={r.key} type="button" role="radio" aria-checked={on} onClick={() => setForm(f => ({ ...f, region: r.key }))}
-                      style={{ ...btnBase, padding: 0, background: on ? GRAD : "rgba(255,255,255,0.06)", border: on ? "none" : `1.5px solid ${C.cardBorder}`, color: on ? "#fff" : C.textSub }}>
+                      style={{ ...btnBase, padding: 0, background: on ? GRAD : "rgba(255,255,255,0.06)", border: on ? "none" : `1.5px solid ${C.cardBorder}`, color: on ? "#0D0E12" : C.textSub }}>
                       {r.label}
                     </button>
                   );
@@ -837,10 +837,10 @@ export default function Schedule() {
             </div>
           </div>
           <button className="b1" type="submit" disabled={busy || !form.date}
-            style={{ ...btnBase, width: "100%", minHeight: 46, marginTop: 10, background: GRAD, border: "none", color: "#fff", boxShadow: "0 4px 15px rgba(91,181,162,0.3)", opacity: busy || !form.date ? 0.6 : 1, cursor: busy ? "default" : "pointer" }}>
+            style={{ ...btnBase, width: "100%", minHeight: 46, marginTop: 10, background: GRAD, border: "none", color: "#0D0E12", boxShadow: "none", opacity: busy || !form.date ? 0.6 : 1, cursor: busy ? "default" : "pointer" }}>
             {busy ? "확인 중" : "가능한 사회자 확인"}
           </button>
-          <div className="t7" style={{ textAlign: "center", color: "#8492a6", marginTop: 8 }}>이름·연락처 입력 없이 바로 확인할 수 있습니다</div>
+          <div className="t7" style={{ textAlign: "center", color: "#8A8B93", marginTop: 8 }}>이름·연락처 입력 없이 바로 확인할 수 있습니다</div>
         </form>
 
         {/* 로딩 */}
@@ -883,7 +883,7 @@ export default function Schedule() {
                 const cnt = (result.available[key] || []).length;
                 return (
                   <button className="t8" key={key} type="button" role="tab" aria-selected={on} onClick={() => changeTab(key)}
-                    style={{ flex: "1 0 auto", minWidth: 0, minHeight: 52, background: on ? GRAD : C.card, border: on ? "none" : `1.5px solid ${C.cardBorder}`, borderRadius: 12, color: on ? "#fff" : C.textSub, cursor: "pointer", boxShadow: on ? "0 4px 15px rgba(91,181,162,0.25)" : "none", padding: "0 8px" }}>
+                    style={{ flex: "1 0 auto", minWidth: 0, minHeight: 52, background: on ? GRAD : C.card, border: on ? "none" : `1.5px solid ${C.cardBorder}`, borderRadius: 12, color: on ? "#0D0E12" : C.textSub, cursor: "pointer", boxShadow: on ? "none" : "none", padding: "0 8px" }}>
                     {result.labels[key]}<br />
                     <span className="t7" style={{ background: "rgba(255,255,255,0.2)", borderRadius: 10, padding: "1px 6px" }}>가능 {cnt}명</span>
                   </button>
@@ -899,7 +899,7 @@ export default function Schedule() {
 
             {/* E-2 지역 안내 */}
             {applied.region !== "seoul" && (
-              <div className="t7" style={{ background: "rgba(91,181,162,0.08)", border: `1px solid ${C.mintBorder}`, borderRadius: 10, padding: "10px 14px", marginBottom: 12, color: "#a7d9d0" }}>
+              <div className="t7" style={{ background: "rgba(91,188,180,0.08)", border: `1px solid ${C.mintBorder}`, borderRadius: 10, padding: "10px 14px", marginBottom: 12, color: "#5BBCB4" }}>
                 선택하신 지역은 이동 시간을 반영해 상담 시 최종 확인해 드립니다.
               </div>
             )}
@@ -941,7 +941,7 @@ export default function Schedule() {
 
             {/* E-6 마감 현황 */}
             {result.assignedCount > 0 && (
-              <div className="t7" style={{ textAlign: "center", color: "#8492a6", marginTop: 18 }}>
+              <div className="t7" style={{ textAlign: "center", color: "#8A8B93", marginTop: 18 }}>
                 이 날 이미 {result.assignedCount}건의 예식 진행이 확정되었습니다.
               </div>
             )}
@@ -951,25 +951,25 @@ export default function Schedule() {
 
       {/* 하단 고정 상담 바 (조회 후에만) */}
       {barOn && (
-        <div ref={barRef} style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 90, background: "rgba(10,15,30,0.97)", backdropFilter: "blur(12px)", borderTop: `1px solid ${C.cardBorder}`, padding: "10px 12px calc(8px + env(safe-area-inset-bottom))" }}>
+        <div ref={barRef} style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 90, background: "rgba(10,15,30,0.97)", backdropFilter: "none", borderTop: `1px solid ${C.cardBorder}`, padding: "10px 12px calc(8px + env(safe-area-inset-bottom))" }}>
           <div style={{ maxWidth: 640, margin: "0 auto", display: "flex", alignItems: "center", gap: 8 }}>
             {shortlist.length > 0 && <span className="t8" style={{ color: C.mint, whiteSpace: "nowrap", flexShrink: 0 }}>후보 {shortlist.length}명 ·</span>}
             {shortlist.length >= 2 && (
-              <button type="button" onClick={openCompare} style={{ ...btnGhost, padding: "0 10px", flexShrink: 0, borderColor: C.mintBorder, color: "#a7d9d0" }}>비교하기</button>
+              <button type="button" onClick={openCompare} style={{ ...btnGhost, padding: "0 10px", flexShrink: 0, borderColor: C.mintBorder, color: "#5BBCB4" }}>비교하기</button>
             )}
             <a className="b2" href={barHref} onClick={() => kakaoTrack("bar")} {...linkTarget}
               style={{ ...btnBase, flex: 1, minWidth: 0, minHeight: 46, padding: "0 10px", background: "#FEE500", color: "#3A1D1D" }}>
               이 조건으로 상담 신청
             </a>
           </div>
-          <div className="t7" style={{ textAlign: "center", color: "#8492a6", marginTop: 6 }}>카카오톡으로 연결됩니다 · 상담 시간 오전 10시~오후 7시 (점심 1~2시)</div>
+          <div className="t7" style={{ textAlign: "center", color: "#8A8B93", marginTop: 6 }}>카카오톡으로 연결됩니다 · 상담 시간 오전 10시~오후 7시 (점심 1~2시)</div>
         </div>
       )}
 
       {/* 토스트 */}
       {toast && (
         <div role="status" aria-live="polite" className="t7 sch-fade"
-          style={{ position: "fixed", left: "50%", transform: "translateX(-50%)", bottom: "calc(var(--sch-bar-h,0px) + 24px)", zIndex: 450, maxWidth: "calc(100vw - 32px)", padding: "11px 18px", background: "#1e293b", border: `1px solid ${C.mintBorder}`, borderRadius: 10, color: "#fff", boxShadow: "0 8px 24px rgba(0,0,0,0.4)", textAlign: "center" }}>
+          style={{ position: "fixed", left: "50%", transform: "translateX(-50%)", bottom: "calc(var(--sch-bar-h,0px) + 24px)", zIndex: 450, maxWidth: "calc(100vw - 32px)", padding: "11px 18px", background: "#1e293b", border: `1px solid ${C.mintBorder}`, borderRadius: 10, color: "#fff", boxShadow: "none", textAlign: "center" }}>
           {toast}
         </div>
       )}
@@ -984,7 +984,7 @@ export default function Schedule() {
 
       {/* 카카오톡 플로팅 버튼 */}
       <a className="b2 sch-kakao-fab" href={KAKAO_URL} target="_blank" rel="noopener noreferrer"
-        style={{ position: "fixed", bottom: 24, right: 20, display: "flex", alignItems: "center", gap: 8, padding: "12px 18px", minHeight: 44, boxSizing: "border-box", background: "#FEE500", borderRadius: 28, color: "#3A1D1D", textDecoration: "none", boxShadow: "0 4px 16px rgba(0,0,0,0.3)", zIndex: 100, whiteSpace: "nowrap" }}>
+        style={{ position: "fixed", bottom: 24, right: 20, display: "flex", alignItems: "center", gap: 8, padding: "12px 18px", minHeight: 44, boxSizing: "border-box", background: "#FEE500", borderRadius: 28, color: "#3A1D1D", textDecoration: "none", boxShadow: "none", zIndex: 100, whiteSpace: "nowrap" }}>
         💬 카카오 상담
       </a>
     </div>

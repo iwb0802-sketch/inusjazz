@@ -65,7 +65,7 @@ export default function QuoteCalculator() {
           MY QUOTE
         </span>
         <h3
-          className="t3 mt-3 text-[#1a1a1a] break-keep"
+          className="t3 mt-3 text-[#1C1B19] break-keep"
         >
           우리 예식 <span className="text-[#a8814f]">예상 금액</span> 계산
         </h3>
@@ -76,10 +76,10 @@ export default function QuoteCalculator() {
 
       <div
         className="mx-auto max-w-2xl rounded-xl bg-white p-4 sm:p-7"
-        style={{ border: "1px solid rgba(212,184,150,0.5)", boxShadow: "0 8px 32px -12px rgba(26,26,26,0.12)" }}
+        style={{ border: "1px solid rgb(222,217,206)", boxShadow: "none" }}
       >
         {/* 1. 등급 */}
-        <p className="t7 text-[#1a1a1a] mb-2.5">
+        <p className="t7 text-[#1C1B19] mb-2.5">
           <span className="text-[#a8814f] mr-1.5" style={{ fontFamily: "var(--font-display-en)" }}>1</span>
           사회자 등급
         </p>
@@ -102,11 +102,11 @@ export default function QuoteCalculator() {
                     : { background: "#fff", border: "1px solid #e4dfd8" }
                 }
               >
-                <span className={`t7 ${on ? "text-white" : "text-[#333]"}`}>
+                <span className={`t7 ${on ? "text-[#F0EFE9]" : "text-[#333]"}`}>
                   {t.name}
                 </span>
                 <span
-                  className={`n3 mt-0.5 ${on ? "text-[#e0c188]" : "text-[#a8814f]"}`}
+                  className={`n3 mt-0.5 ${on ? "text-[#5BBCB4]" : "text-[#a8814f]"}`}
                 >
                   {won(t.list)}
                 </span>
@@ -116,7 +116,7 @@ export default function QuoteCalculator() {
         </div>
 
         {/* 2. 예식 지역 */}
-        <p className="t7 text-[#1a1a1a] mt-6 mb-2.5">
+        <p className="t7 text-[#1C1B19] mt-6 mb-2.5">
           <span className="text-[#a8814f] mr-1.5" style={{ fontFamily: "var(--font-display-en)" }}>2</span>
           예식 지역
           <span className="t7 ml-1.5 text-[#999]">출장비 · 사회자 1인 기준</span>
@@ -138,10 +138,10 @@ export default function QuoteCalculator() {
                     : { background: "#fff", border: "1px solid #e4dfd8" }
                 }
               >
-                <span className={`t7 break-keep ${on ? "text-white" : "text-[#333]"}`}>
+                <span className={`t7 break-keep ${on ? "text-[#F0EFE9]" : "text-[#333]"}`}>
                   {a.label}
                 </span>
-                <span className={`n3 mt-0.5 ${on ? "text-[#e0c188]" : "text-[#a8814f]"}`}>
+                <span className={`n3 mt-0.5 ${on ? "text-[#5BBCB4]" : "text-[#a8814f]"}`}>
                   {a.fee === null ? "상담 후 안내" : won(a.fee)}
                 </span>
               </button>
@@ -150,11 +150,11 @@ export default function QuoteCalculator() {
         </div>
 
         {/* 3. 혜택 */}
-        <p className="t7 text-[#1a1a1a] mt-6 mb-2.5">
+        <p className="t7 text-[#1C1B19] mt-6 mb-2.5">
           <span className="text-[#a8814f] mr-1.5" style={{ fontFamily: "var(--font-display-en)" }}>3</span>
           적용할 혜택
         </p>
-        <div className="rounded-lg overflow-hidden" style={{ border: "1px solid #ece7e0" }}>
+        <div className="rounded-lg overflow-hidden" style={{ border: "1px solid #DED9CE" }}>
           {BENEFIT_OPTIONS.map((b, i) => {
             const ok = isApplicable(b);
             const on = ok && !!checked[b.id];
@@ -168,7 +168,7 @@ export default function QuoteCalculator() {
                 disabled={!ok}
                 onClick={() => setChecked((c) => ({ ...c, [b.id]: !c[b.id] }))}
                 className={`flex w-full min-h-[60px] items-center gap-3 px-3.5 py-3 text-left transition-colors ${
-                  ok ? "hover:bg-[#fbf7f2] active:bg-[#f5efe6]" : "bg-[#f7f5f2] cursor-not-allowed"
+                  ok ? "hover:bg-[#F7F5F0] active:bg-[#F7F5F0]" : "bg-[#F7F5F0] cursor-not-allowed"
                 }`}
                 style={i > 0 ? { borderTop: "1px solid #f0ece7" } : undefined}
               >
@@ -180,10 +180,10 @@ export default function QuoteCalculator() {
                       : { background: "#fff", border: `1px solid ${ok ? "#cfc7bc" : "#e3ded7"}` }
                   }
                 >
-                  {on && <Check size={14} className="text-white" strokeWidth={3} />}
+                  {on && <Check size={14} className="text-[#F0EFE9]" strokeWidth={3} />}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className={`t7 block break-keep ${ok ? "text-[#2a2a2a]" : "text-[#aaa]"}`}>
+                  <span className={`t7 block break-keep ${ok ? "text-[#1C1B19]" : "text-[#aaa]"}`}>
                     {b.label}
                   </span>
                   <span className={`t7 block mt-0.5 break-keep ${ok ? "text-[#999]" : "text-[#b5b0a8]"}`}>
@@ -203,21 +203,21 @@ export default function QuoteCalculator() {
         {/* 결과 */}
         <div className="mt-6 rounded-lg px-4 py-5 sm:px-6" style={{ background: "#181512" }} aria-live="polite">
           <div className="t7 space-y-1.5">
-            <div className="flex items-center justify-between gap-3 text-white/60">
+            <div className="flex items-center justify-between gap-3 text-[rgba(240,239,233,0.70)]">
               <span>{tier.name} 정가</span>
               <span className="whitespace-nowrap">{won(tier.list)}</span>
             </div>
             {applied.map((b) => (
-              <div key={b.id} className="flex items-center justify-between gap-3 text-white/60">
+              <div key={b.id} className="flex items-center justify-between gap-3 text-[rgba(240,239,233,0.70)]">
                 <span className="break-keep">{b.label}</span>
-                <span className="whitespace-nowrap text-[#e0c188]">-{won(amountFor(b, tier))}</span>
+                <span className="whitespace-nowrap text-[#C9A96E]">-{won(amountFor(b, tier))}</span>
               </div>
             ))}
             {applied.length === 0 && (
-              <div className="t7 text-white/65">적용된 혜택이 없습니다</div>
+              <div className="t7 text-[rgba(240,239,233,0.70)]">적용된 혜택이 없습니다</div>
             )}
             {travelFee > 0 && (
-              <div className="flex items-center justify-between gap-3 text-white/60">
+              <div className="flex items-center justify-between gap-3 text-[rgba(240,239,233,0.70)]">
                 <span className="break-keep">출장비 ({area.label})</span>
                 <span className="whitespace-nowrap">+{won(travelFee)}</span>
               </div>
@@ -225,19 +225,19 @@ export default function QuoteCalculator() {
           </div>
           <div className="my-3.5 h-px bg-white/10" />
           <div className="flex items-end justify-between gap-3">
-            <span className="t7 text-white/80 pb-1">최종 예상 금액</span>
+            <span className="t7 text-[rgba(240,239,233,0.70)] pb-1">최종 예상 금액</span>
             <span
-              className="n2 text-[#e0c188] whitespace-nowrap"
+              className="n2 text-[#5BBCB4] whitespace-nowrap"
             >
               {total.toLocaleString("ko-KR")}
-              <span className="ml-0.5 text-white/85"><span className="won">원</span></span>
+              <span className="ml-0.5 text-[#F0EFE9]"><span className="won">원</span></span>
             </span>
           </div>
           {discount > 0 && (
-            <p className="t7 mt-2 text-right text-white/65">총 {won(discount)} 절약</p>
+            <p className="t7 mt-2 text-right text-[rgba(240,239,233,0.70)]">총 {won(discount)} 절약</p>
           )}
           {area.fee === null && (
-            <p className="t7 mt-2 text-right text-white/65">출장비는 상담 시 안내</p>
+            <p className="t7 mt-2 text-right text-[rgba(240,239,233,0.70)]">출장비는 상담 시 안내</p>
           )}
         </div>
 
@@ -250,14 +250,14 @@ export default function QuoteCalculator() {
           <button
             type="button"
             onClick={sendToKakao}
-            className="b1 inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-sm bg-[#5BB5A2] px-5 text-[#0d0e12] transition-colors hover:bg-[#4da393]"
+            className="b1 inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-sm bg-[#5BBCB4] px-5  transition-colors hover:bg-[#4da393] text-[#0D0E12]"
           >
             <Copy size={16} />
             견적 복사하고 카카오톡 상담
           </button>
           <a
             href="/schedule"
-            className="b1 inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-sm border border-[#1a1a1a]/20 px-5 text-[#333] transition-colors hover:bg-[#fbf7f2]"
+            className="b1 inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-sm border border-[#1a1a1a]/20 px-5 text-[#333] transition-colors hover:bg-[#F7F5F0]"
           >
             <CalendarCheck size={16} className="text-[#a8814f]" />
             예식일 가능한 사회자 확인

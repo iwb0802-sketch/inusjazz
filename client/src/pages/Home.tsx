@@ -1,7 +1,7 @@
 /**
  * INUSMUSIC 웨딩 전문 브랜드 홈페이지
  * Design: Warm Dramatic Wedding - 풀스크린 히어로, 다크/라이트 교차, 대담한 타이포그래피
- * Brand Color: Mint (#5BB5A2) + Soft Gold (#d4b896)
+ * Brand Color: Mint (#5BBCB4) + Soft Gold (#C9A96E)
  */
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/sections/HeroSection";

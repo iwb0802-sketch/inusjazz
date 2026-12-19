@@ -48,7 +48,7 @@ export default function HeroSection() {
           }`}
         >
           <p
-            className="lbl uppercase text-[#d4b896] mb-4 sm:mb-6"
+            className="lbl uppercase text-[#C9A96E] mb-4 sm:mb-6"
           >
             PREMIUM WEDDING HOST
           </p>
@@ -60,21 +60,21 @@ export default function HeroSection() {
           }`}
         >
           <span
-            className="t1 block text-white max-[767px]:!text-[32px]"
+            className="t1 block text-[#F0EFE9] max-[767px]:!text-[32px]"
           >
             사회자 18인 중,
           </span>
           <span
             className="t1 block mt-2 max-[767px]:!text-[32px]"
           >
-            <span className="text-white" style={{ whiteSpace: "nowrap" }}>당신의 예식에 맞는</span>{" "}
+            <span className="text-[#F0EFE9]" style={{ whiteSpace: "nowrap" }}>당신의 예식에 맞는</span>{" "}
             <br className="md:hidden" />
-            <span className="text-[#5BB5A2] whitespace-nowrap">한 사람.</span>
+            <span className="text-[#5BBCB4] whitespace-nowrap">한 사람.</span>
           </span>
         </h1>
 
         <p
-          className={`t6 mt-5 sm:mt-8 text-white/85 max-w-lg transition-all duration-1000 delay-700 ${
+          className={`t6 mt-5 sm:mt-8 text-[#F0EFE9] max-w-lg transition-all duration-1000 delay-700 ${
             loaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
           style={{ textShadow: "0 1px 12px rgba(0,0,0,0.85), 0 0 3px rgba(0,0,0,0.6)" }}
@@ -94,25 +94,25 @@ export default function HeroSection() {
         >
           <div
             className="grid grid-cols-4"
-            style={{ borderTop: "1px solid rgba(212,184,150,0.35)", borderBottom: "1px solid rgba(212,184,150,0.35)" }}
+            style={{ borderTop: "1px solid rgba(240,239,233,0.10)", borderBottom: "1px solid rgba(240,239,233,0.10)" }}
           >
             {PROOFS.map((p, i) => (
               <a
                 key={p.label}
                 href={p.href}
                 className="group flex flex-col items-center justify-start py-3 sm:py-4 px-0.5 hover:bg-white/5 transition-colors"
-                style={i > 0 ? { borderLeft: "1px solid rgba(212,184,150,0.2)" } : undefined}
+                style={i > 0 ? { borderLeft: "1px solid rgba(240,239,233,0.10)" } : undefined}
               >
-                <span className="flex items-baseline whitespace-nowrap" style={{ fontFamily: "var(--font-display-en)", color: "#d4b896", lineHeight: 1 }}>
+                <span className="flex items-baseline whitespace-nowrap" style={{ fontFamily: "var(--font-display-en)", color: "#5BBCB4", lineHeight: 1 }}>
                   <span className="t2 en">{p.value}</span>
                   <span className="t6 ml-0.5">{p.unit}</span>
                 </span>
-                <span className="t7 mt-1.5 text-white/85 whitespace-nowrap">{p.label}</span>
-                <span className="t7 mt-0.5 text-white/65 break-keep text-center whitespace-pre-line sm:whitespace-normal">{p.sub}</span>
+                <span className="t7 mt-1.5 text-[#F0EFE9] whitespace-nowrap">{p.label}</span>
+                <span className="t7 mt-0.5 text-[rgba(240,239,233,0.70)] break-keep text-center whitespace-pre-line sm:whitespace-normal">{p.sub}</span>
               </a>
             ))}
           </div>
-          <p className="t7 mt-2 text-white/65">
+          <p className="t7 mt-2 text-[rgba(240,239,233,0.70)]">
             후기 {PROOF_AS_OF} 기준 6개 채널 합산
           </p>
         </div>
@@ -128,8 +128,8 @@ export default function HeroSection() {
               const el = document.getElementById('mc');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="b1 group w-full sm:w-auto flex items-center justify-center gap-2 px-8 sm:px-10 py-3.5 sm:py-5 bg-[#5BB5A2] text-[#0d0e12] hover:bg-[#4da393] transition-all duration-300 rounded-sm"
-            style={{ boxShadow: "0 12px 34px -10px rgba(91,181,162,0.75)" }}
+            className="b1 group w-full sm:w-auto flex items-center justify-center gap-2 px-8 sm:px-10 py-3.5 sm:py-5 bg-[#5BBCB4]  hover:bg-[#4da393] transition-all duration-300 rounded-sm text-[#0D0E12]"
+            style={{ boxShadow: "none" }}
           >
             사회자 선택하기
             <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -137,7 +137,7 @@ export default function HeroSection() {
           <div className="grid grid-cols-2 sm:flex gap-2.5 sm:gap-4">
             <Link
               href="/schedule"
-              className="b1 flex items-center justify-center gap-1.5 text-center px-3 sm:px-8 py-3 sm:py-0 border border-white/30 text-white/90 hover:bg-white/10 transition-all duration-300 rounded-sm"
+              className="b1 flex items-center justify-center gap-1.5 text-center px-3 sm:px-8 py-3 sm:py-0 border border-[rgba(240,239,233,0.10)] text-[#F0EFE9] hover:bg-white/10 transition-all duration-300 rounded-sm"
             >
               <CalendarCheck size={16} className="shrink-0" />
               날짜로 확인
@@ -146,7 +146,7 @@ export default function HeroSection() {
               href="https://pf.kakao.com/_wxovaM/chat"
               target="_blank"
               rel="noopener noreferrer"
-              className="b1 flex items-center justify-center gap-1.5 text-center px-3 sm:px-8 py-3 sm:py-0 border border-white/30 text-white/90 hover:bg-white/10 transition-all duration-300 rounded-sm"
+              className="b1 flex items-center justify-center gap-1.5 text-center px-3 sm:px-8 py-3 sm:py-0 border border-[rgba(240,239,233,0.10)] text-[#F0EFE9] hover:bg-white/10 transition-all duration-300 rounded-sm"
             >
               <MessageCircle size={16} className="shrink-0" />
               카카오톡 상담
@@ -162,18 +162,18 @@ export default function HeroSection() {
         }`}
         style={{
           background: "linear-gradient(to top, rgba(8,8,8,0.92), rgba(8,8,8,0.55))",
-          borderTop: "1px solid rgba(212,184,150,0.18)",
-          backdropFilter: "blur(6px)",
+          borderTop: "1px solid rgba(240,239,233,0.10)",
+          backdropFilter: "none",
         }}
       >
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-3 pb-2 px-4 break-keep">
-          <span className="lbl uppercase" style={{ color: "#d4b896" }}>
+          <span className="lbl uppercase" style={{ color: "#C9A96E" }}>
             Performed Venues
           </span>
-          <span className="hidden sm:inline w-8 h-px" style={{ background: "rgba(212,184,150,0.4)" }} />
+          <span className="hidden sm:inline w-8 h-px" style={{ background: "rgba(240,239,233,0.06)" }} />
           <span className="flex items-baseline gap-1">
-            <span className="t3 en" style={{ color: "#d4b896" }}>223</span>
-            <span className="t4" style={{ color: "#5BB5A2" }}>+</span>
+            <span className="t3 en" style={{ color: "#C9A96E" }}>223</span>
+            <span className="t4" style={{ color: "#5BBCB4" }}>+</span>
             <span className="t7 ml-1 whitespace-nowrap" style={{ color: "rgba(255,255,255,0.7)" }}>
               진행 웨딩홀 · 호텔
             </span>
@@ -194,7 +194,7 @@ export default function HeroSection() {
             {[...VENUE_NAMES, ...VENUE_NAMES].map((v, i) => (
               <span key={i} className="t7 flex items-center gap-3 px-4 whitespace-nowrap" style={{ color: "rgba(255,255,255,0.42)" }}>
                 {v}
-                <span style={{ color: i % 2 === 0 ? "#d4b896" : "#5BB5A2", opacity: 0.4 }}>✦</span>
+                <span style={{ color: i % 2 === 0 ? "#C9A96E" : "#5BBCB4", opacity: 0.4 }}>✦</span>
               </span>
             ))}
           </div>

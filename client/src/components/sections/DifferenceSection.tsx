@@ -29,7 +29,7 @@ export default function DifferenceSection() {
   const anim2 = useScrollAnimation();
 
   return (
-    <section className="relative bg-[#f8f6f3] py-24 sm:py-32 lg:py-40 overflow-hidden">
+    <section className="relative bg-[#F7F5F0] py-24 sm:py-32 lg:py-40 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div ref={anim1.ref} className={`text-center mb-16 sm:mb-20 fade-up ${anim1.isVisible ? "visible" : ""}`}>
@@ -39,7 +39,7 @@ export default function DifferenceSection() {
             INUS MUSIC DIFFERENCE
           </span>
           <h2
-            className="t2 mt-4 text-[#1a1a1a]"
+            className="t2 mt-4 text-[#1C1B19]"
           >
             합리적인 선택, <span className="text-[#d4b896]">확실한 차이</span>
           </h2>
@@ -63,27 +63,27 @@ export default function DifferenceSection() {
               {DIFFERENCES.map((item, i) => (
                 <div
                   key={i}
-                  className="group relative overflow-hidden bg-white rounded-sm p-6 sm:p-8 hover:shadow-xl transition-all duration-500 hover:-translate-y-0.5"
+                  className="group relative overflow-hidden bg-white rounded-sm p-6 sm:p-8  transition-all duration-500 hover:-translate-y-0.5"
                   style={{
-                    border: "1px solid rgba(212,184,150,0.22)",
-                    boxShadow: "0 2px 12px rgba(212,184,150,0.08)",
+                    border: "1px solid rgb(222,217,206)",
+                    boxShadow: "none",
                   }}
                 >
                   {/* 왼쪽 컬러 라인 */}
                   <div className="absolute left-0 top-0 bottom-0 w-0.5 transition-all duration-500 group-hover:w-1"
-                    style={{ background: "linear-gradient(to bottom, #d4b896, #c9a87a)" }} />
+                    style={{ background: "none" }} />
                   {/* hover 배경 */}
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    style={{ background: "linear-gradient(135deg, rgba(212,184,150,0.06) 0%, transparent 60%)" }} />
+                    style={{ background: "none" }} />
 
                   <div className="relative flex items-start gap-5">
                     {/* 아이콘 원 — 골드 */}
                     <div className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-500 group-hover:scale-110"
                       style={{
-                        background: "linear-gradient(145deg, rgba(212,184,150,0.18), rgba(212,184,150,0.08))",
-                        border: "1px solid rgba(212,184,150,0.35)",
+                        background: "none",
+                        border: "1px solid rgb(222,217,206)",
                       }}>
-                      <item.icon size={20} style={{ color: "#d4b896" }} />
+                      <item.icon size={20} style={{ color: "#C9A96E" }} />
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
@@ -95,7 +95,7 @@ export default function DifferenceSection() {
                         </span>
                         <div className="flex-1 h-px bg-[#e8e4df]" />
                       </div>
-                      <h3 className="t3 en text-[#1a1a1a]">
+                      <h3 className="t3 en text-[#1C1B19]">
                         {item.title}
                       </h3>
                       <p className="t7 text-[#666] mt-1.5">

@@ -76,12 +76,12 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
       initial={{ opacity: 0, x: side === "left" ? -24 : 24 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.35 }}
-      className="flex flex-col rounded-2xl overflow-hidden border border-white/10 bg-[#111]/70 backdrop-blur-sm"
+      className="flex flex-col rounded-2xl overflow-hidden border border-[rgba(240,239,233,0.10)] bg-[#111]/70 "
     >
       <div className="relative aspect-[4/5] overflow-hidden">
         {blind ? (
-          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1c1c1c] to-[#0a0a0a]">
-            <HelpCircle size={44} className="text-white/15" strokeWidth={1.4} />
+          <div className="w-full h-full flex items-center justify-center    bg-[#16171C]">
+            <HelpCircle size={44} className="text-[#8A8B93]" strokeWidth={1.4} />
           </div>
         ) : (
           <img src={contestant.image} alt={contestant.name} className="w-full h-full object-cover object-top" />
@@ -91,9 +91,9 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
           <span
             className={`t8 absolute top-3 left-3 px-2 py-1 rounded-full ${
               contestant.tier === "SIGNATURE"
-                ? "bg-[#c9a961] text-black"
+                ? "bg-[#C9A96E] text-black"
                 : contestant.tier === "PREMIUM"
-                ? "bg-[#d4b896] text-black"
+                ? "bg-[#C9A96E] text-black"
                 : "bg-[#5BB5A2] text-black"
             }`}
           >
@@ -101,7 +101,7 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
           </span>
         )}
         {blind && (
-          <span className="t8 absolute top-3 left-3 px-2 py-1 rounded-full bg-white/10 text-white/65">
+          <span className="t8 absolute top-3 left-3 px-2 py-1 rounded-full bg-white/10 text-[rgba(240,239,233,0.70)]">
             BLIND
           </span>
         )}
@@ -152,28 +152,28 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
             <motion.span
               animate={playing ? { scale: [1, 1.12, 1] } : { scale: 1 }}
               transition={{ duration: 1, repeat: playing ? Infinity : 0 }}
-              className="flex items-center justify-center w-14 h-14 rounded-full bg-black/50 border border-white/40 backdrop-blur-sm hover:bg-black/65 transition-colors"
+              className="flex items-center justify-center w-14 h-14 rounded-full bg-black/50 border border-[rgba(240,239,233,0.10)]  hover:bg-black/65 transition-colors"
             >
               {loading ? (
-                <div className="w-5 h-5 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+                <div className="w-5 h-5 rounded-full border-2 border-[rgba(240,239,233,0.10)] border-t-[rgba(240,239,233,0.10)] animate-spin" />
               ) : playing ? (
-                <Pause size={22} className="text-white fill-white" />
+                <Pause size={22} className="text-[#F0EFE9] fill-white" />
               ) : (
-                <Play size={22} className="text-white fill-white ml-0.5" />
+                <Play size={22} className="text-[#F0EFE9] fill-white ml-0.5" />
               )}
             </motion.span>
-            <span className="t8 text-white/90 bg-black/55 px-2.5 py-1 rounded-full whitespace-nowrap">
+            <span className="t8 text-[#F0EFE9] bg-black/55 px-2.5 py-1 rounded-full whitespace-nowrap">
               음성 듣기
             </span>
           </button>
         )}
         {loading && (
-          <span className="t8 absolute bottom-16 left-1/2 -translate-x-1/2 text-white/70 bg-black/40 px-2 py-0.5 rounded-full">
+          <span className="t8 absolute bottom-16 left-1/2 -translate-x-1/2 text-[rgba(240,239,233,0.70)] bg-black/40 px-2 py-0.5 rounded-full">
             불러오는 중...
           </span>
         )}
         {playing && !loading && (
-          <span className="t8 absolute bottom-16 left-1/2 -translate-x-1/2 text-white/70 bg-black/40 px-2 py-0.5 rounded-full">
+          <span className="t8 absolute bottom-16 left-1/2 -translate-x-1/2 text-[rgba(240,239,233,0.70)] bg-black/40 px-2 py-0.5 rounded-full">
             목소리 재생중...
           </span>
         )}
@@ -181,7 +181,7 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
         <div className="absolute bottom-0 left-0 right-0 p-4 flex items-end justify-between gap-2">
           {blind ? (
             <h3
-              className="t3 en text-white/85 pointer-events-none"
+              className="t3 en text-[#F0EFE9] pointer-events-none"
             >
               {side === "left" ? "사회자 A" : "사회자 B"}
             </h3>
@@ -189,11 +189,11 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
             <>
               <div className="min-w-0 pointer-events-none">
                 <h3
-                  className="t3 en text-white truncate"
+                  className="t3 en text-[#F0EFE9] truncate"
                 >
                   {contestant.name}
                 </h3>
-                <p className="t7 text-white/65 mt-0.5 truncate">{contestant.desc}</p>
+                <p className="t7 text-[rgba(240,239,233,0.70)] mt-0.5 truncate">{contestant.desc}</p>
               </div>
               <button
                 onClick={togglePlay}
@@ -203,17 +203,17 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
                 <motion.span
                   animate={playing ? { scale: [1, 1.12, 1] } : { scale: 1 }}
                   transition={{ duration: 1, repeat: playing ? Infinity : 0 }}
-                  className="flex items-center justify-center w-12 h-12 rounded-full bg-black/55 border border-white/40 backdrop-blur-sm hover:bg-black/70 transition-colors"
+                  className="flex items-center justify-center w-12 h-12 rounded-full bg-black/55 border border-[rgba(240,239,233,0.10)]  hover:bg-black/70 transition-colors"
                 >
                   {loading ? (
-                    <div className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+                    <div className="w-4 h-4 rounded-full border-2 border-[rgba(240,239,233,0.10)] border-t-[rgba(240,239,233,0.10)] animate-spin" />
                   ) : playing ? (
-                    <Pause size={18} className="text-white fill-white" />
+                    <Pause size={18} className="text-[#F0EFE9] fill-white" />
                   ) : (
-                    <Play size={18} className="text-white fill-white ml-0.5" />
+                    <Play size={18} className="text-[#F0EFE9] fill-white ml-0.5" />
                   )}
                 </motion.span>
-                <span className="t8 text-white/85 whitespace-nowrap">
+                <span className="t8 text-[#F0EFE9] whitespace-nowrap">
                   음성 듣기
                 </span>
               </button>
@@ -224,7 +224,7 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
 
       <div className="p-4 flex flex-col gap-3 flex-1">
         {!blind && (
-          <p className="t7 text-white/75 line-clamp-2">
+          <p className="t7 text-[rgba(240,239,233,0.70)] line-clamp-2">
             {contestant.highlight}
           </p>
         )}
@@ -232,7 +232,7 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
           <button
             onClick={onSelectWinner}
             disabled={disabled}
-            className="b1 flex-1 py-2.5 rounded-full bg-[#5BB5A2] text-black hover:bg-[#6fc5b2] transition-colors disabled:opacity-40"
+            className="b1 flex-1 py-2.5 rounded-full bg-[#5BBCB4] text-black hover:bg-[#5BBCB4]/85 transition-colors disabled:opacity-40 text-[#0D0E12]"
           >
             사회자 선택
           </button>
@@ -243,7 +243,7 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
                 e.stopPropagation();
                 setShowProfile(true);
               }}
-              className="p-2.5 rounded-full border border-white/15 text-white/50 hover:text-white/90 hover:border-white/40 transition-colors"
+              className="p-2.5 rounded-full border border-[rgba(240,239,233,0.10)] text-[rgba(240,239,233,0.70)] hover:text-[#F0EFE9] hover:border-white/40 transition-colors"
               aria-label="프로필 보기"
             >
               <ExternalLink size={14} />

@@ -17,7 +17,7 @@ export default function ServiceSection() {
   const anim3 = useScrollAnimation();
 
   return (
-    <section id="service" className="bg-[#f8f6f3] py-24 sm:py-32 lg:py-40">
+    <section id="service" className="bg-[#F7F5F0] py-24 sm:py-32 lg:py-40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div ref={anim1.ref} className={`text-center mb-16 fade-up ${anim1.isVisible ? "visible" : ""}`}>
@@ -27,7 +27,7 @@ export default function ServiceSection() {
             EXTRA OPTIONS
           </span>
           <h2
-            className="t2 mt-4 text-[#1a1a1a]"
+            className="t2 mt-4 text-[#1C1B19]"
           >
             추가 <span className="text-[#d4b896]">옵션 서비스</span>
           </h2>
@@ -43,12 +43,12 @@ export default function ServiceSection() {
                   {/* 상단 골드 라인 */}
                   <div
                     className="absolute top-0 left-0 right-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-400"
-                    style={{ background: "linear-gradient(90deg, transparent, #d4b896, transparent)" }}
+                    style={{ background: "rgba(240,239,233,0.10)" }}
                   />
                   {item.isNew && (
                     <span
                       className="t8 absolute top-2 right-2 px-1.5 py-[3px] rounded-full"
-                      style={{ background: "#5BB5A2", color: "#0d0e12", boxShadow: "0 2px 6px rgba(91,181,162,0.35)" }}
+                      style={{ background: "#5BBCB4", color: "#0d0e12", boxShadow: "none" }}
                     >
                       NEW
                     </span>
@@ -56,11 +56,11 @@ export default function ServiceSection() {
                   <div className="w-10 h-10 mx-auto mb-3 rounded-full flex items-center justify-center transition-all duration-300 group-hover:scale-110"
                     style={{
                       background: item.isNew
-                        ? "linear-gradient(145deg, rgba(91,181,162,0.18), rgba(91,181,162,0.07))"
-                        : "linear-gradient(145deg, rgba(212,184,150,0.15), rgba(212,184,150,0.06))",
-                      border: item.isNew ? "1px solid rgba(91,181,162,0.3)" : "1px solid rgba(212,184,150,0.25)",
+                        ? "rgba(91,188,180,0.12)"
+                        : "#F7F5F0",
+                      border: item.isNew ? "1px solid rgb(222,217,206)" : "1px solid rgb(222,217,206)",
                     }}>
-                    <Icon size={18} style={{ color: item.isNew ? "#5BB5A2" : "#d4b896" }} />
+                    <Icon size={18} style={{ color: item.isNew ? "#5BBCB4" : "#C9A96E" }} />
                   </div>
                   <p className="t7 text-[#333] break-keep">{item.label}</p>
                 </>
@@ -68,12 +68,12 @@ export default function ServiceSection() {
 
               const cardStyle = item.isNew
                 ? {
-                    border: "1px solid rgba(91,181,162,0.38)",
-                    boxShadow: "0 2px 12px rgba(91,181,162,0.12)",
+                    border: "1px solid #DED9CE",
+                    boxShadow: "none",
                   }
                 : {
-                    border: "1px solid rgba(212,184,150,0.22)",
-                    boxShadow: "0 2px 10px rgba(212,184,150,0.06)",
+                    border: "1px solid #DED9CE",
+                    boxShadow: "none",
                   };
 
               if (item.href) {
@@ -87,13 +87,13 @@ export default function ServiceSection() {
                     style={cardStyle}
                     onMouseEnter={(e) => {
                       const t = e.currentTarget as HTMLAnchorElement;
-                      t.style.border = item.isNew ? "1px solid rgba(91,181,162,0.65)" : "1px solid rgba(212,184,150,0.50)";
-                      t.style.boxShadow = item.isNew ? "0 8px 28px rgba(91,181,162,0.25)" : "0 8px 28px rgba(212,184,150,0.22)";
+                      t.style.border = item.isNew ? "1px solid #DED9CE" : "1px solid #5BBCB4";
+                      t.style.boxShadow = item.isNew ? "none" : "none";
                     }}
                     onMouseLeave={(e) => {
                       const t = e.currentTarget as HTMLAnchorElement;
-                      t.style.border = item.isNew ? "1px solid rgba(91,181,162,0.38)" : "1px solid rgba(212,184,150,0.22)";
-                      t.style.boxShadow = item.isNew ? "0 2px 12px rgba(91,181,162,0.12)" : "0 2px 10px rgba(212,184,150,0.06)";
+                      t.style.border = item.isNew ? "1px solid #DED9CE" : "1px solid #DED9CE";
+                      t.style.boxShadow = item.isNew ? "none" : "none";
                     }}
                   >
                     {content}

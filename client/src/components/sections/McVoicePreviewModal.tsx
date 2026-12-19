@@ -165,8 +165,8 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
           exit={{ opacity: 0, y: 20, scale: 0.97 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
           style={{
-            background: "#0d0d0d",
-            border: "1px solid rgba(214,177,107,0.2)",
+            background: "#0D0E12",
+            border: "1px solid rgba(240,239,233,0.10)",
             width: "100%", maxWidth: "560px",
             maxHeight: "90vh", overflowY: "auto",
             position: "relative",
@@ -176,13 +176,13 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
           {/* 헤더 */}
           <div style={{
             padding: "28px 28px 0",
-            borderBottom: "1px solid rgba(214,177,107,0.1)",
+            borderBottom: "1px solid rgba(240,239,233,0.10)",
             paddingBottom: "20px",
-            position: "sticky", top: 0, background: "#0d0d0d", zIndex: 1,
+            position: "sticky", top: 0, background: "#0D0E12", zIndex: 1,
           }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <div>
-                <div style={{ fontFamily: "var(--font-display-en)", fontSize: "11px", letterSpacing: "0.4em", color: "#d6b16b", textTransform: "uppercase", marginBottom: "6px" }}>INUS MUSIC</div>
+                <div style={{ fontFamily: "var(--font-display-en)", fontSize: "11px", letterSpacing: "0.4em", color: "#C9A96E", textTransform: "uppercase", marginBottom: "6px" }}>INUS MUSIC</div>
                 <h2 className="t3" style={{ color: "#fff", margin: 0 }}>내 결혼식 입장 멘트 미리듣기</h2>
               </div>
               <button className="b1" onClick={handleClose} style={{ background: "none", border: "none", color: "rgba(255,255,255,0.4)", cursor: "pointer", padding: "4px" }}>✕</button>
@@ -196,12 +196,12 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
                 return (
                   <div key={label} style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                     <div className="t8" style={{
-                      width: "20px", height: "20px", borderRadius: "50%", background: done ? "#d6b16b" : active ? "rgba(214,177,107,0.2)" : "rgba(255,255,255,0.05)", border: `1px solid ${done || active ? "#d6b16b" : "rgba(255,255,255,0.1)"}`, display: "flex", alignItems: "center", justifyContent: "center", color: done ? "#000" : active ? "#d6b16b" : "rgba(255,255,255,0.3)", flexShrink: 0,
+                      width: "20px", height: "20px", borderRadius: "50%", background: done ? "#C9A96E" : active ? "rgba(91,188,180,0.12)" : "rgba(255,255,255,0.05)", border: `1px solid ${done || active ? "rgba(240,239,233,0.10)" : "rgba(255,255,255,0.1)"}`, display: "flex", alignItems: "center", justifyContent: "center", color: done ? "#000" : active ? "#C9A96E" : "rgba(255,255,255,0.3)", flexShrink: 0,
                     }}>
                       {done ? "✓" : i + 1}
                     </div>
-                    <span className="t7" style={{ color: active ? "#d6b16b" : done ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.25)", whiteSpace: "nowrap" }}>{label}</span>
-                    {i < 2 && <div style={{ width: "20px", height: "1px", background: "rgba(214,177,107,0.2)", flexShrink: 0 }} />}
+                    <span className="t7" style={{ color: active ? "#C9A96E" : done ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.25)", whiteSpace: "nowrap" }}>{label}</span>
+                    {i < 2 && <div style={{ width: "20px", height: "1px", background: "rgba(240,239,233,0.06)", flexShrink: 0 }} />}
                   </div>
                 );
               })}
@@ -219,36 +219,36 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
                 </p>
                 <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
                   <div>
-                    <label className="t7" style={{ color: "#d6b16b", display: "block", marginBottom: "8px" }}>신랑 이름</label>
+                    <label className="t7" style={{ color: "#C9A96E", display: "block", marginBottom: "8px" }}>신랑 이름</label>
                     <input className="t6"
                       value={groomName}
                       onChange={e => setGroomName(e.target.value)}
                       placeholder="예) 홍길동"
                       style={{
-                        width: "100%", padding: "12px 16px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(214,177,107,0.2)", color: "#fff", outline: "none", boxSizing: "border-box",
+                        width: "100%", padding: "12px 16px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(240,239,233,0.10)", color: "#fff", outline: "none", boxSizing: "border-box",
                       }}
                     />
                   </div>
                   <div>
-                    <label className="t7" style={{ color: "#d6b16b", display: "block", marginBottom: "8px" }}>신부 이름</label>
+                    <label className="t7" style={{ color: "#C9A96E", display: "block", marginBottom: "8px" }}>신부 이름</label>
                     <input className="t6"
                       value={brideName}
                       onChange={e => setBrideName(e.target.value)}
                       placeholder="예) 김영희"
                       style={{
-                        width: "100%", padding: "12px 16px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(214,177,107,0.2)", color: "#fff", outline: "none", boxSizing: "border-box",
+                        width: "100%", padding: "12px 16px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(240,239,233,0.10)", color: "#fff", outline: "none", boxSizing: "border-box",
                       }}
                     />
                   </div>
                   <div>
-                    <label className="t7" style={{ color: "#d6b16b", display: "block", marginBottom: "12px" }}>분위기 선택</label>
+                    <label className="t7" style={{ color: "#C9A96E", display: "block", marginBottom: "12px" }}>분위기 선택</label>
                     <div style={{ display: "flex", gap: "8px" }}>
                       {STYLES.map(s => (
                         <button className="t8"
                           key={s}
                           onClick={() => setSelectedStyle(s)}
                           style={{
-                            flex: 1, padding: "10px 8px", cursor: "pointer", background: selectedStyle === s ? "rgba(214,177,107,0.15)" : "rgba(255,255,255,0.03)", border: `1px solid ${selectedStyle === s ? "#d6b16b" : "rgba(255,255,255,0.1)"}`, color: selectedStyle === s ? "#d6b16b" : "rgba(255,255,255,0.4)", transition: "all 0.2s",
+                            flex: 1, padding: "10px 8px", cursor: "pointer", background: selectedStyle === s ? "rgba(91,188,180,0.12)" : "rgba(255,255,255,0.03)", border: `1px solid ${selectedStyle === s ? "rgba(240,239,233,0.10)" : "rgba(255,255,255,0.1)"}`, color: selectedStyle === s ? "#5BBCB4" : "rgba(255,255,255,0.4)", transition: "all 0.2s",
                           }}
                         >{s}</button>
                       ))}
@@ -259,7 +259,7 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
                   onClick={() => { if (groomName.trim() && brideName.trim()) setStep("mc"); }}
                   disabled={!groomName.trim() || !brideName.trim()}
                   style={{
-                    width: "100%", marginTop: "24px", padding: "14px", background: groomName.trim() && brideName.trim() ? "#d6b16b" : "rgba(255,255,255,0.05)", border: "none", color: groomName.trim() && brideName.trim() ? "#000" : "rgba(255,255,255,0.2)", cursor: groomName.trim() && brideName.trim() ? "pointer" : "not-allowed", transition: "all 0.2s",
+                    width: "100%", marginTop: "24px", padding: "14px", background: groomName.trim() && brideName.trim() ? "#C9A96E" : "rgba(255,255,255,0.05)", border: "none", color: groomName.trim() && brideName.trim() ? "#000" : "rgba(255,255,255,0.2)", cursor: groomName.trim() && brideName.trim() ? "pointer" : "not-allowed", transition: "all 0.2s",
                   }}
                 >다음 — 사회자 선택</button>
               </motion.div>
@@ -283,16 +283,16 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
                       onClick={() => setSelectedMc(mc.name)}
                       style={{
                         display: "flex", alignItems: "center", gap: "14px", padding: "12px 14px", cursor: "pointer",
-                        background: selectedMc === mc.name ? "rgba(214,177,107,0.08)" : "rgba(255,255,255,0.02)",
-                        border: `1px solid ${selectedMc === mc.name ? "#d6b16b" : "rgba(255,255,255,0.07)"}`,
+                        background: selectedMc === mc.name ? "rgba(91,188,180,0.08)" : "rgba(255,255,255,0.02)",
+                        border: `1px solid ${selectedMc === mc.name ? "rgba(240,239,233,0.10)" : "rgba(255,255,255,0.07)"}`,
                         transition: "all 0.2s",
                       }}
                     >
-                      <img src={mc.image} alt={mc.name} style={{ width: "44px", height: "44px", objectFit: "cover", objectPosition: "top", flexShrink: 0, border: "1px solid rgba(214,177,107,0.15)" }} />
+                      <img src={mc.image} alt={mc.name} style={{ width: "44px", height: "44px", objectFit: "cover", objectPosition: "top", flexShrink: 0, border: "1px solid rgba(240,239,233,0.10)" }} />
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
-                          <span className="t7" style={{ color: selectedMc === mc.name ? "#d6b16b" : "#fff" }}>{mc.name}</span>
-                          <span className="t7" style={{ padding: "2px 6px", border: `1px solid ${mc.tier === "SIGNATURE" ? "#c9a961" : mc.tier === "PREMIUM" ? "#d6b16b" : "rgba(255,255,255,0.2)"}`, color: mc.tier === "SIGNATURE" ? "#c9a961" : mc.tier === "PREMIUM" ? "#d6b16b" : "rgba(255,255,255,0.4)" }}>{mc.tier}</span>
+                          <span className="t7" style={{ color: selectedMc === mc.name ? "#C9A96E" : "#fff" }}>{mc.name}</span>
+                          <span className="t7" style={{ padding: "2px 6px", border: `1px solid ${mc.tier === "SIGNATURE" ? "rgba(240,239,233,0.10)" : mc.tier === "PREMIUM" ? "rgba(240,239,233,0.10)" : "rgba(255,255,255,0.2)"}`, color: mc.tier === "SIGNATURE" ? "#C9A96E" : mc.tier === "PREMIUM" ? "#C9A96E" : "rgba(255,255,255,0.4)" }}>{mc.tier}</span>
                         </div>
                         <div style={{ display: "flex", gap: "4px", flexWrap: "wrap" }}>
                           {mc.styles.map(s => (
@@ -305,14 +305,14 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
                         onClick={e => { e.stopPropagation(); handlePreviewVoice(mc); }}
                         style={{
                           width: "34px", height: "34px", borderRadius: "50%", flexShrink: 0,
-                          background: previewingMc === mc.name ? "rgba(91,181,162,0.2)" : "rgba(255,255,255,0.05)",
-                          border: `1px solid ${previewingMc === mc.name ? "#5BB5A2" : "rgba(255,255,255,0.15)"}`,
+                          background: previewingMc === mc.name ? "rgba(91,188,180,0.2)" : "rgba(255,255,255,0.05)",
+                          border: `1px solid ${previewingMc === mc.name ? "#5BBCB4" : "rgba(255,255,255,0.15)"}`,
                           cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
                           transition: "all 0.2s",
                         }}
                       >
                         {previewingMc === mc.name ? (
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="#5BB5A2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="#5BBCB4"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
                         ) : (
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)"><polygon points="5,3 19,12 5,21"/></svg>
                         )}
@@ -320,8 +320,8 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
                       {/* 선택 체크 */}
                       <div style={{
                         width: "20px", height: "20px", borderRadius: "50%", flexShrink: 0,
-                        background: selectedMc === mc.name ? "#d6b16b" : "transparent",
-                        border: `1px solid ${selectedMc === mc.name ? "#d6b16b" : "rgba(255,255,255,0.15)"}`,
+                        background: selectedMc === mc.name ? "#C9A96E" : "transparent",
+                        border: `1px solid ${selectedMc === mc.name ? "rgba(240,239,233,0.10)" : "rgba(255,255,255,0.15)"}`,
                         display: "flex", alignItems: "center", justifyContent: "center",
                         transition: "all 0.2s",
                       }}>
@@ -336,7 +336,7 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
                     onClick={handleGenerate}
                     disabled={!selectedMc}
                     style={{
-                      flex: 2, padding: "14px", background: selectedMc ? "#d6b16b" : "rgba(255,255,255,0.05)", border: "none", color: selectedMc ? "#000" : "rgba(255,255,255,0.2)", cursor: selectedMc ? "pointer" : "not-allowed", transition: "all 0.2s",
+                      flex: 2, padding: "14px", background: selectedMc ? "#C9A96E" : "rgba(255,255,255,0.05)", border: "none", color: selectedMc ? "#000" : "rgba(255,255,255,0.2)", cursor: selectedMc ? "pointer" : "not-allowed", transition: "all 0.2s",
                     }}
                   >🎤 입장 멘트 생성하기</button>
                 </div>
@@ -349,7 +349,7 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
                 <div style={{ marginBottom: "24px" }}>
                   <div style={{
                     width: "60px", height: "60px", margin: "0 auto 20px",
-                    border: "2px solid rgba(214,177,107,0.2)", borderTop: "2px solid #d6b16b",
+                    border: "2px solid rgba(240,239,233,0.10)", borderTop: "2px solid rgba(240,239,233,0.10)",
                     borderRadius: "50%", animation: "spin 1s linear infinite",
                   }} />
                   <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
@@ -367,10 +367,10 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
             {step === "result" && selectedMcData && (
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
                 {/* 사회자 카드 */}
-                <div style={{ display: "flex", alignItems: "center", gap: "16px", padding: "16px", background: "rgba(214,177,107,0.05)", border: "1px solid rgba(214,177,107,0.2)", marginBottom: "24px" }}>
-                  <img src={selectedMcData.image} alt={selectedMcData.name} style={{ width: "56px", height: "56px", objectFit: "cover", objectPosition: "top", border: "1px solid rgba(214,177,107,0.3)" }} />
+                <div style={{ display: "flex", alignItems: "center", gap: "16px", padding: "16px", background: "rgba(240,239,233,0.06)", border: "1px solid rgba(240,239,233,0.10)", marginBottom: "24px" }}>
+                  <img src={selectedMcData.image} alt={selectedMcData.name} style={{ width: "56px", height: "56px", objectFit: "cover", objectPosition: "top", border: "1px solid rgba(240,239,233,0.10)" }} />
                   <div>
-                    <div className="t7" style={{ color: "#d6b16b", marginBottom: "4px" }}>선택하신 사회자</div>
+                    <div className="t7" style={{ color: "#C9A96E", marginBottom: "4px" }}>선택하신 사회자</div>
                     <div className="t3" style={{ color: "#fff" }}>{selectedMcData.name} 사회자</div>
                     <div className="t7" style={{ color: "rgba(255,255,255,0.4)", marginTop: "2px" }}>{selectedStyle} · {selectedMcData.tier}</div>
                   </div>
@@ -378,7 +378,7 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
 
                 {/* 멘트 미리보기 */}
                 <div style={{ padding: "16px", background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", marginBottom: "20px" }}>
-                  <div className="t7" style={{ color: "#d6b16b", marginBottom: "10px" }}>입장 멘트 미리보기</div>
+                  <div className="t7" style={{ color: "#C9A96E", marginBottom: "10px" }}>입장 멘트 미리보기</div>
                   <p className="t7" style={{ color: "rgba(255,255,255,0.5)", margin: 0 }}>
                     {selectedStyle === "감성형"
                       ? `지금부터 두 분의 아름다운 예식을 시작하겠습니다.\n\n신랑 ${groomName} 님 입장입니다.\n\n신부 ${brideName} 님 입장입니다.`
@@ -392,7 +392,7 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
                 <button className="b1"
                   onClick={handlePlay}
                   style={{
-                    width: "100%", padding: "16px", marginBottom: "12px", background: isPlaying ? "rgba(91,181,162,0.15)" : "rgba(214,177,107,0.12)", border: `1px solid ${isPlaying ? "#5BB5A2" : "#d6b16b"}`, color: isPlaying ? "#5BB5A2" : "#d6b16b", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", transition: "all 0.2s",
+                    width: "100%", padding: "16px", marginBottom: "12px", background: isPlaying ? "rgba(91,188,180,0.15)" : "rgba(91,188,180,0.12)", border: `1px solid ${isPlaying ? "#5BBCB4" : "rgba(240,239,233,0.10)"}`, color: isPlaying ? "#5BBCB4" : "#5BBCB4", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", transition: "all 0.2s",
                   }}
                 >
                   {isPlaying ? (

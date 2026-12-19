@@ -6,16 +6,16 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { Crown, ChevronRight } from "lucide-react";
 import { currentMonthLabel } from "@/components/contest/contestData";
 
-const GOLD = "#d4b896";
-const MINT = "#5BB5A2";
+const GOLD = "#C9A96E";
+const MINT = "#5BBCB4";
 
 export default function VoteOnVoiceSection() {
   const anim1 = useScrollAnimation();
   const monthLabel = currentMonthLabel();
 
   return (
-    <section id="vote-on-voice" className="relative overflow-hidden pt-20 pb-12 sm:pt-28 sm:pb-20" style={{ background: "#0d0d0d" }}>
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at center, rgba(212,184,150,0.06) 0%, transparent 65%)" }} />
+    <section id="vote-on-voice" className="relative overflow-hidden pt-20 pb-12 sm:pt-28 sm:pb-20" style={{ background: "#0D0E12" }}>
+      <div className="absolute inset-0 pointer-events-none" style={{ background: "none" }} />
 
       <div
         ref={anim1.ref}
@@ -23,11 +23,11 @@ export default function VoteOnVoiceSection() {
       >
         <div
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-6"
-          style={{ background: "rgba(212,184,150,0.1)", border: "1px solid rgba(212,184,150,0.35)" }}
+          style={{ background: "rgba(240,239,233,0.06)", border: "1px solid rgba(240,239,233,0.10)" }}
         >
           <Crown size={14} style={{ color: GOLD }} />
           <span className="lbl uppercase" style={{ color: GOLD }}>
-            {monthLabel} <span style={{ color: MINT }}>V</span>OTE <span style={{ color: MINT }}>O</span>N <span style={{ color: MINT }}>V</span>OICE
+            {monthLabel} VOTE ON VOICE
           </span>
         </div>
 
@@ -38,7 +38,7 @@ export default function VoteOnVoiceSection() {
             style={{
               width: 130,
               height: 130,
-              background: "radial-gradient(circle, rgba(212,184,150,0.22) 0%, rgba(212,184,150,0.08) 40%, transparent 70%)",
+              background: "none",
               animation: "crownAura 3.6s ease-in-out infinite",
             }}
           />
@@ -48,21 +48,21 @@ export default function VoteOnVoiceSection() {
             className="relative"
             style={{
               color: GOLD,
-              filter: "drop-shadow(0 0 10px rgba(212,184,150,0.55)) drop-shadow(0 0 26px rgba(212,184,150,0.28))",
+              filter: "none",
               animation: "crownFloat 4.2s ease-in-out infinite",
             }}
           />
         </div>
 
         <h2
-          className="t2 text-white mb-5 break-keep"
+          className="t2 text-[#F0EFE9] mb-5 break-keep"
         >
           이달의 목소리는,
           <br />
           <span style={{ color: GOLD }}>당신의 투표</span>로 결정됩니다
         </h2>
 
-        <p className="t6 text-white/85 mb-3 max-w-xl mx-auto break-keep">
+        <p className="t6 text-[#F0EFE9] mb-3 max-w-xl mx-auto break-keep">
           INUS MUSIC 사회자들의 매력 대결, <span className="whitespace-nowrap">VOTE ON VOICE.</span>
           <br />
           마음에 드는 사회자에게 하트를 투표하고,
@@ -80,24 +80,23 @@ export default function VoteOnVoiceSection() {
           href="/contest"
           className="b1 relative inline-flex items-center gap-1.5 sm:gap-2 px-6 sm:px-9 py-4 sm:py-[18px] rounded-full whitespace-nowrap transition-transform hover:scale-105"
           style={{
-            background: `linear-gradient(135deg, ${GOLD} 0%, #e8cd9e 50%, ${GOLD} 100%)`,
-            color: "#0d0d0d",
-            animation: "voteGlowPulse 2.2s ease-in-out infinite",
+            background: "#5BBCB4",
+            color: "#0D0E12",
           }}
         >
-          <span><span style={{ color: MINT }}>V</span>OTE <span style={{ color: MINT }}>O</span>N <span style={{ color: MINT }}>V</span>OICE 투표하러 가기</span>
+          <span>VOTE ON VOICE 투표하러 가기</span>
           <ChevronRight size={18} className="shrink-0" />
         </a>
 
-        <p className="t7 text-white/65 mt-3">
+        <p className="t7 text-[rgba(240,239,233,0.70)] mt-3">
           소요시간 2~3분
         </p>
       </div>
 
       <style>{`
         @keyframes voteGlowPulse {
-          0%, 100% { box-shadow: 0 0 0 0 rgba(212,184,150,0.55), 0 4px 20px rgba(212,184,150,0.35); }
-          50% { box-shadow: 0 0 0 14px rgba(212,184,150,0), 0 4px 28px rgba(212,184,150,0.55); }
+          0%, 100% { box-shadow: none; }
+          50% { box-shadow: none; }
         }
         @keyframes crownAura {
           0%, 100% { opacity: 0.55; transform: scale(0.92); }

@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import ScriptPreviewModal from "./ScriptPreviewModal";
 
-const GOLD = "#d4b896";
+const GOLD = "#C9A96E";
 
 const TRUST_POINTS = [
   {
@@ -68,22 +68,22 @@ export default function ProcessSection() {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
   return (
-    <section id="process" className="relative bg-[#0d0d0d] pt-20 sm:pt-24 pb-16 sm:pb-20">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-16" style={{ background: "linear-gradient(180deg, #f8f6f3 0%, #0d0d0d 100%)" }} />
+    <section id="process" className="relative bg-[#0D0E12] pt-20 sm:pt-24 pb-16 sm:pb-20">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-16" style={{ background: "transparent" }} />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div ref={anim1.ref} className={`text-center mb-10 sm:mb-12 fade-up ${anim1.isVisible ? "visible" : ""}`}>
           <span
-            className="lbl text-[#d4b896] uppercase"
+            className="lbl text-[#C9A96E] uppercase"
           >
             OUR PROMISE
           </span>
           <h2
-            className="t2 mt-4 text-white"
+            className="t2 mt-4 text-[#F0EFE9]"
           >
             예식 당일까지 <span style={{ color: GOLD }}>체계적으로</span> 준비합니다
           </h2>
-          <p className="t6 mt-4 text-white/85 break-keep">
+          <p className="t6 mt-4 text-[#F0EFE9] break-keep">
             계약부터 예식까지, 4단계로 빈틈없이 준비합니다
           </p>
         </div>
@@ -95,8 +95,8 @@ export default function ProcessSection() {
             return (
               <div
                 key={step.num}
-                className="bg-[#141414] rounded-sm p-5"
-                style={{ border: "1px solid rgba(212,184,150,0.18)" }}
+                className="bg-[#16171C] rounded-sm p-5"
+                style={{ border: "1px solid rgba(240,239,233,0.10)" }}
               >
                 <div className="flex items-center justify-between mb-3">
                   <span className="t3 en" style={{ color: GOLD }}>
@@ -104,18 +104,18 @@ export default function ProcessSection() {
                   </span>
                   <Icon size={18} style={{ color: GOLD }} />
                 </div>
-                <p className="t7 text-white break-keep flex items-center gap-1.5 flex-wrap">
+                <p className="t7 text-[#F0EFE9] break-keep flex items-center gap-1.5 flex-wrap">
                   {step.title}
                 </p>
                 {"badge" in step && step.badge && (
                   <span
                     className="t8 inline-block mt-2 px-1.5 py-0.5 rounded-sm"
-                    style={{ color: GOLD, backgroundColor: "rgba(212,184,150,0.15)", border: "1px solid rgba(212,184,150,0.4)" }}
+                    style={{ color: GOLD, backgroundColor: "rgba(240,239,233,0.06)", border: "1px solid rgba(240,239,233,0.10)" }}
                   >
                     {step.badge}
                   </span>
                 )}
-                <p className="t7 mt-2.5 text-white/65 break-keep">{step.desc}</p>
+                <p className="t7 mt-2.5 text-[rgba(240,239,233,0.70)] break-keep">{step.desc}</p>
               </div>
             );
           })}
@@ -127,18 +127,18 @@ export default function ProcessSection() {
             onClick={() => setIsPreviewOpen(true)}
             className="b1 group inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-full transition-all duration-300"
             style={{
-              background: "rgba(212,184,150,0.08)",
-              border: "1px solid rgba(212,184,150,0.35)",
+              background: "rgba(240,239,233,0.06)",
+              border: "1px solid rgba(240,239,233,0.10)",
               color: GOLD,
               animation: "scriptGlowPulse 2.6s ease-in-out infinite",
             }}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.background = "rgba(212,184,150,0.15)";
-              (e.currentTarget as HTMLButtonElement).style.border = "1px solid rgba(212,184,150,0.6)";
+              (e.currentTarget as HTMLButtonElement).style.background = "rgba(240,239,233,0.06)";
+              (e.currentTarget as HTMLButtonElement).style.border = "1px solid rgba(240,239,233,0.10)";
             }}
             onMouseLeave={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.background = "rgba(212,184,150,0.08)";
-              (e.currentTarget as HTMLButtonElement).style.border = "1px solid rgba(212,184,150,0.35)";
+              (e.currentTarget as HTMLButtonElement).style.background = "rgba(240,239,233,0.06)";
+              (e.currentTarget as HTMLButtonElement).style.border = "1px solid rgba(240,239,233,0.10)";
             }}
           >
             <Sparkles size={15} />
@@ -147,9 +147,9 @@ export default function ProcessSection() {
         </div>
 
         {/* 신뢰 포인트 */}
-        <div className="mt-14 sm:mt-16 pt-10 sm:pt-12 border-t" style={{ borderColor: "rgba(212,184,150,0.15)" }}>
+        <div className="mt-14 sm:mt-16 pt-10 sm:pt-12 border-t" style={{ borderColor: "rgba(240,239,233,0.10)" }}>
           <h3
-            className="t3 text-center mb-8 text-white break-keep"
+            className="t3 text-center mb-8 text-[#F0EFE9] break-keep"
           >
             예약 <span style={{ color: GOLD }}>결정</span> 전, 꼭 확인하시면 좋은 것
           </h3>
@@ -160,14 +160,14 @@ export default function ProcessSection() {
               return (
                 <div
                   key={ti}
-                  className="flex items-start gap-4 px-6 py-6 rounded-sm bg-[#141414] transition-all duration-500"
-                  style={{ border: "1px solid rgba(212,184,150,0.18)" }}
+                  className="flex items-start gap-4 px-6 py-6 rounded-sm bg-[#16171C] transition-all duration-500"
+                  style={{ border: "1px solid rgba(240,239,233,0.10)" }}
                 >
                   <div
                     className="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0"
                     style={{
-                      backgroundColor: "rgba(212,184,150,0.12)",
-                      border: "1px solid rgba(212,184,150,0.35)",
+                      backgroundColor: "rgba(240,239,233,0.06)",
+                      border: "1px solid rgba(240,239,233,0.10)",
                     }}
                   >
                     <PointIcon size={19} style={{ color: GOLD }} />
@@ -179,11 +179,11 @@ export default function ProcessSection() {
                       {point.label}
                     </span>
                     <p
-                      className="t3 en mt-1.5 text-white break-keep"
+                      className="t3 en mt-1.5 text-[#F0EFE9] break-keep"
                     >
                       {point.title}
                     </p>
-                    <p className="t7 mt-1.5 text-white/65 break-keep">
+                    <p className="t7 mt-1.5 text-[rgba(240,239,233,0.70)] break-keep">
                       {point.desc}
                     </p>
                   </div>
@@ -196,8 +196,8 @@ export default function ProcessSection() {
 
       <style>{`
         @keyframes scriptGlowPulse {
-          0%, 100% { box-shadow: 0 0 0 0 rgba(212,184,150,0.25), 0 0 8px rgba(212,184,150,0.15); }
-          50% { box-shadow: 0 0 0 5px rgba(212,184,150,0), 0 0 18px rgba(212,184,150,0.4); }
+          0%, 100% { box-shadow: none; }
+          50% { box-shadow: none; }
         }
       `}</style>
 

@@ -55,8 +55,8 @@ export async function buildShareCard(data: ShareCardData): Promise<Blob | null> 
   // 배경
   const bg = ctx.createLinearGradient(0, 0, 0, H);
   bg.addColorStop(0, "#14110b");
-  bg.addColorStop(0.5, "#0d0d0d");
-  bg.addColorStop(1, "#0d0d0d");
+  bg.addColorStop(0.5, "#0D0E12");
+  bg.addColorStop(1, "#0D0E12");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
@@ -68,14 +68,14 @@ export async function buildShareCard(data: ShareCardData): Promise<Blob | null> 
 
   // 상단 로고 텍스트
   ctx.textAlign = "center";
-  ctx.fillStyle = "#d4b896";
+  ctx.fillStyle = "#C9A96E";
   ctx.font = "600 22px 'Pretendard Variable', Pretendard, sans-serif";
   ctx.fillText("INUSMUSIC · VOTE ON VOICE", W / 2, 92);
 
   ctx.font = "600 64px 'Cormorant Garamond', serif";
   ctx.fillStyle = "#ffffff";
   ctx.fillText("V", W / 2 - 148, 168);
-  ctx.fillStyle = "#5BB5A2";
+  ctx.fillStyle = "#5BBCB4";
   const drawVOV = () => {
     ctx.font = "600 64px 'Cormorant Garamond', serif";
   };
@@ -109,14 +109,14 @@ export async function buildShareCard(data: ShareCardData): Promise<Blob | null> 
   ctx.restore();
 
   ctx.lineWidth = 6;
-  ctx.strokeStyle = "#d4b896";
+  ctx.strokeStyle = "#C9A96E";
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.stroke();
 
   // 라벨
   ctx.font = "500 20px 'Pretendard Variable', Pretendard, sans-serif";
-  ctx.fillStyle = "#d4b896";
+  ctx.fillStyle = "#C9A96E";
   ctx.fillText("이번 회차 챔피언", cx, cy + r + 66);
 
   // 이름
@@ -164,7 +164,7 @@ export async function buildShareCard(data: ShareCardData): Promise<Blob | null> 
   ctx.fillText(`${data.monthLabel} 누적 하트`, cx, cardY + 48);
 
   ctx.font = "600 44px 'Pretendard Variable', Pretendard, sans-serif";
-  ctx.fillStyle = "#5BB5A2";
+  ctx.fillStyle = "#5BBCB4";
   ctx.fillText(`♥ ${data.monthHearts.toLocaleString()}개`, cx, cardY + 100);
 
   // 하단 안내
@@ -173,7 +173,7 @@ export async function buildShareCard(data: ShareCardData): Promise<Blob | null> 
   ctx.fillText("나도 내 결혼식 사회자 목소리 찾으러 가기", cx, H - 130);
 
   ctx.font = "600 30px 'Pretendard Variable', Pretendard, sans-serif";
-  ctx.fillStyle = "#d4b896";
+  ctx.fillStyle = "#C9A96E";
   ctx.fillText("inusmc.co.kr/contest", cx, H - 82);
 
   return new Promise((resolve) => {

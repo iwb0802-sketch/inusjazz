@@ -380,15 +380,15 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
       const ctx = canvas.getContext("2d")!;
 
       // 배경
-      ctx.fillStyle = "#0d0d0d";
+      ctx.fillStyle = "#0D0E12";
       ctx.fillRect(0, 0, W, H);
 
       // 상단 골드 라인
-      ctx.fillStyle = "#d4b896";
+      ctx.fillStyle = "#C9A96E";
       ctx.fillRect(PADDING, 28, W - PADDING * 2, 1);
 
       // 헤더 텍스트
-      ctx.fillStyle = "#d4b896";
+      ctx.fillStyle = "#C9A96E";
       ctx.font = "13px 'Arial'";
       ctx.textAlign = "center";
       ctx.fillText("RESULT · INUS MUSIC", W / 2, 52);
@@ -447,7 +447,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
         if (isFirst) {
           const grad = ctx.createLinearGradient(PADDING, y, W - PADDING, y);
           grad.addColorStop(0, "rgba(214,177,107,0.12)");
-          grad.addColorStop(1, "rgba(91,181,162,0.06)");
+          grad.addColorStop(1, "rgba(91,188,180,0.06)");
           ctx.fillStyle = grad;
         } else {
           ctx.fillStyle = "rgba(255,255,255,0.03)";
@@ -465,9 +465,9 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
         const cx = PADDING + 22, cy = y + ROW_H / 2;
         ctx.beginPath();
         ctx.arc(cx, cy, 14, 0, Math.PI * 2);
-        ctx.fillStyle = isFirst ? "#d4b896" : "rgba(255,255,255,0.08)";
+        ctx.fillStyle = isFirst ? "#C9A96E" : "rgba(255,255,255,0.08)";
         ctx.fill();
-        ctx.fillStyle = isFirst ? "#0d0d0d" : "rgba(255,255,255,0.4)";
+        ctx.fillStyle = isFirst ? "#0D0E12" : "rgba(255,255,255,0.4)";
         ctx.font = "bold 13px Arial";
         ctx.textAlign = "center";
         ctx.fillText(String(i + 1), cx, cy + 5);
@@ -512,7 +512,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
         ctx.beginPath();
         ctx.roundRect(textX, cy + 6, 52, 16, 4);
         ctx.fill();
-        ctx.fillStyle = isFirst ? "#d4b896" : "rgba(255,255,255,0.3)";
+        ctx.fillStyle = isFirst ? "#C9A96E" : "rgba(255,255,255,0.3)";
         ctx.font = "10px Arial";
         ctx.textAlign = "center";
         ctx.fillText(mc.tier + " · " + mc.desc, textX + 26, cy + 17);
@@ -523,7 +523,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
       ctx.font = "11px Arial";
       ctx.textAlign = "center";
       ctx.fillText("inusmusic.com  ·  이너스뮤직", W / 2, H - 22);
-      ctx.fillStyle = "#d4b896";
+      ctx.fillStyle = "#C9A96E";
       ctx.fillRect(PADDING, H - 32, W - PADDING * 2, 1);
 
       // 저장
@@ -573,8 +573,8 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
       <div
         className="relative w-full max-w-lg"
         style={{
-          background: "linear-gradient(160deg, #141414 0%, #0d0d0d 100%)",
-          border: "1px solid rgba(214,177,107,0.2)",
+          background: "#0D0E12",
+          border: "1px solid rgba(240,239,233,0.10)",
           borderRadius: "12px",
           animation: "fadeInUp 0.35s cubic-bezier(0.23,1,0.32,1)",
           overflowX: "hidden",
@@ -584,24 +584,24 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
         {/* 헤더 */}
         <div
           className="flex items-center justify-between px-5 py-4"
-          style={{ borderBottom: "1px solid rgba(214,177,107,0.12)" }}
+          style={{ borderBottom: "1px solid rgba(240,239,233,0.10)" }}
         >
           <div>
             <p
               className="lbl uppercase"
-              style={{ color: "#d6b16b" }}
+              style={{ color: "#C9A96E" }}
             >
               MC MATCHING
             </p>
             <h3
-              className="t3 text-white mt-0.5"
+              className="t3 text-[#F0EFE9] mt-0.5"
             >
               내 조건에 어울리는 사회자 찾기
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-full text-white/50 hover:text-white transition-colors"
+            className="w-8 h-8 flex items-center justify-center rounded-full text-[rgba(240,239,233,0.70)] hover:text-[#F0EFE9] transition-colors"
             style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)" }}
           >
             <X size={15} />
@@ -614,7 +614,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
             className="h-full transition-all duration-500"
             style={{
               width: `${progress}%`,
-              background: "linear-gradient(90deg, #d6b16b, #5BB5A2)",
+              background: "none",
             }}
           />
         </div>
@@ -632,18 +632,18 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
             {/* 단계 표시 */}
             <p
               className="t7 mb-3"
-              style={{ color: "rgba(214,177,107,0.6)" }}
+              style={{ color: "#8A8B93" }}
             >
               {step + 1} / {totalSteps}
             </p>
 
             <h4
-              className="t3 en text-white mb-2"
+              className="t3 en text-[#F0EFE9] mb-2"
             >
               {QUESTIONS[step].question}
             </h4>
             <p
-              className="t7 text-white/65 mb-7"
+              className="t7 text-[rgba(240,239,233,0.70)] mb-7"
             >
               {QUESTIONS[step].sub}
             </p>
@@ -657,10 +657,10 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                   className="flex items-center gap-4 w-full px-5 py-4 text-left transition-all duration-200"
                   style={{
                     background: selected === i
-                      ? "linear-gradient(135deg, rgba(214,177,107,0.18) 0%, rgba(91,181,162,0.10) 100%)"
+                      ? "rgba(91,188,180,0.12)"
                       : "rgba(255,255,255,0.03)",
                     border: selected === i
-                      ? "1px solid rgba(214,177,107,0.6)"
+                      ? "1px solid rgba(240,239,233,0.10)"
                       : "1px solid rgba(255,255,255,0.08)",
                     borderRadius: "8px",
                     transform: selected === i ? "translateX(4px)" : "translateX(0)",
@@ -669,12 +669,12 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                   <div
                     className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-200"
                     style={{
-                      border: selected === i ? "2px solid #d6b16b" : "2px solid rgba(255,255,255,0.2)",
-                      background: selected === i ? "rgba(214,177,107,0.2)" : "transparent",
+                      border: selected === i ? "2px solid rgba(240,239,233,0.10)" : "2px solid rgba(255,255,255,0.2)",
+                      background: selected === i ? "rgba(91,188,180,0.12)" : "transparent",
                     }}
                   >
                     {selected === i && (
-                      <div className="w-2 h-2 rounded-full" style={{ background: "#d6b16b" }} />
+                      <div className="w-2 h-2 rounded-full" style={{ background: "#C9A96E" }} />
                     )}
                   </div>
                   <span
@@ -696,8 +696,8 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
               className="b1 w-full mt-6 py-4 flex items-center justify-center gap-2 transition-all duration-300"
               style={{
                 background: selected !== null
-                  ? "linear-gradient(135deg, #d6b16b 0%, #c9a55a 100%)"
-                  : "rgba(255,255,255,0.05)", color: selected !== null ? "#0d0d0d" : "rgba(255,255,255,0.2)", borderRadius: "8px", border: "none", cursor: selected !== null ? "pointer" : "not-allowed", boxShadow: selected !== null ? "0 4px 20px rgba(214,177,107,0.3)" : "none",
+                  ? "#5BBCB4"
+                  : "rgba(255,255,255,0.05)", color: selected !== null ? "#0D0E12" : "rgba(255,255,255,0.2)", borderRadius: "8px", border: "none", cursor: selected !== null ? "pointer" : "not-allowed", boxShadow: selected !== null ? "none" : "none",
               }}
             >
               {step < totalSteps - 1 ? "다음" : "결과 보기"}
@@ -717,16 +717,16 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
             }}
           >
             {/* 캡처 대상 카드 */}
-            <div ref={resultCardRef} style={{ background: "#0d0d0d", padding: "4px" }}>
+            <div ref={resultCardRef} style={{ background: "#0D0E12", padding: "4px" }}>
               <div className="text-center mb-6">
                 <p
                   className="lbl uppercase mb-2"
-                  style={{ color: "#d6b16b" }}
+                  style={{ color: "#C9A96E" }}
                 >
                   RESULT
                 </p>
                 <h4
-                  className="t3 text-white"
+                  className="t3 text-[#F0EFE9]"
                 >
                   이런 사회자가 잘 맞을 것 같아요
                 </h4>
@@ -734,7 +734,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                   <p
                     className="t7 mt-3 mx-auto px-4 py-3 rounded-lg"
                     style={{
-                      color: "rgba(214,177,107,0.9)", background: "rgba(214,177,107,0.08)", border: "1px solid rgba(214,177,107,0.2)", maxWidth: "360px",
+                      color: "#8A8B93", background: "rgba(240,239,233,0.06)", border: "1px solid rgba(240,239,233,0.10)", maxWidth: "360px",
                     }}
                   >
                     {reason}
@@ -749,10 +749,10 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                     className="flex items-center gap-4 p-4 rounded-lg"
                     style={{
                       background: i === 0
-                        ? "linear-gradient(135deg, rgba(214,177,107,0.12) 0%, rgba(91,181,162,0.06) 100%)"
+                        ? "rgba(91,188,180,0.12)"
                         : "rgba(255,255,255,0.03)",
                       border: i === 0
-                        ? "1px solid rgba(214,177,107,0.4)"
+                        ? "1px solid rgba(240,239,233,0.10)"
                         : "1px solid rgba(255,255,255,0.07)",
                       animation: `fadeInUp ${0.3 + i * 0.12}s cubic-bezier(0.23,1,0.32,1) both`,
                     }}
@@ -762,8 +762,8 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                       className="t7 w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0"
                       style={{
                         background: i === 0
-                          ? "linear-gradient(135deg, #d6b16b, #c9a55a)"
-                          : "rgba(255,255,255,0.08)", color: i === 0 ? "#0d0d0d" : "rgba(255,255,255,0.4)",
+                          ? "#C9A96E"
+                          : "rgba(255,255,255,0.08)", color: i === 0 ? "#0D0E12" : "rgba(255,255,255,0.4)",
                       }}
                     >
                       {i + 1}
@@ -772,7 +772,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                     {/* 프로필 이미지 */}
                     <div
                       className="w-12 h-12 rounded-full overflow-hidden flex-shrink-0"
-                      style={{ border: i === 0 ? "2px solid rgba(214,177,107,0.5)" : "2px solid rgba(255,255,255,0.1)" }}
+                      style={{ border: i === 0 ? "2px solid rgba(240,239,233,0.10)" : "2px solid rgba(255,255,255,0.1)" }}
                     >
                       <img src={mc.image} alt={mc.name} className="w-full h-full object-cover object-top" />
                     </div>
@@ -781,7 +781,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-0.5">
                         <span
-                          className="t7 text-white"
+                          className="t7 text-[#F0EFE9]"
                         >
                           {mc.name}
                         </span>
@@ -789,7 +789,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                           <span
                             className="t8 px-1.5 py-0.5"
                             style={{
-                              background: "linear-gradient(135deg, rgba(201,169,97,0.95), rgba(160,130,70,0.95))", color: "#1a1a1a",
+                              background: "none", color: "#1C1B19",
                             }}
                           >
                             SIGNATURE
@@ -799,7 +799,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                           <span
                             className="t8 px-1.5 py-0.5"
                             style={{
-                              background: "linear-gradient(135deg, rgba(212,184,150,0.9), rgba(190,155,110,0.9))", color: "#1a1a1a",
+                              background: "none", color: "#1C1B19",
                             }}
                           >
                             PREMIUM
@@ -807,7 +807,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                         )}
                       </div>
                       <p
-                        className="t7 text-white/65 truncate"
+                        className="t7 text-[rgba(240,239,233,0.70)] truncate"
                       >
                         {mc.highlight}
                       </p>
@@ -818,9 +818,9 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                       onClick={() => { onOpenProfile(mc.profileKey); }}
                       className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full transition-all duration-200 hover:scale-110"
                       style={{
-                        background: "rgba(214,177,107,0.12)",
-                        border: "1px solid rgba(214,177,107,0.3)",
-                        color: "#d6b16b",
+                        background: "rgba(240,239,233,0.06)",
+                        border: "1px solid rgba(240,239,233,0.10)",
+                        color: "#5BBCB4",
                       }}
                     >
                       <ExternalLink size={13} />
@@ -862,7 +862,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                 rel="noopener noreferrer"
                 className="b1 flex items-center justify-center gap-2 flex-1 py-3 rounded-lg transition-all duration-200 hover:opacity-90"
                 style={{
-                  background: "#5BB5A2", color: "#0d0e12",
+                  background: "#5BBCB4", color: "#0D0E12",
                 }}
               >
                 💬 카카오 상담하기
@@ -876,7 +876,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
           <div
             className="t7 fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 rounded-full z-[300] pointer-events-none"
             style={{
-              background: "rgba(214,177,107,0.95)", color: "#0d0d0d", boxShadow: "0 4px 20px rgba(0,0,0,0.4)", animation: "fadeInUp 0.3s ease", whiteSpace: "nowrap",
+              background: "rgba(240,239,233,0.06)", color: "#0D0E12", boxShadow: "0 8px 24px rgba(0,0,0,0.25)", animation: "fadeInUp 0.3s ease", whiteSpace: "nowrap",
             }}
           >
             {toast}

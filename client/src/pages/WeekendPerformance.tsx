@@ -5,12 +5,12 @@ const API_URL = "/api/performance-schedule";
 
 // 사회자 사이트 본래 톤: 차콜 다크 + 소프트 골드 + 민트 포인트
 const C = {
-  bg: "#141414",
+  bg: "#0D0E12",
   panel: "#1a1a1a",
-  line: "rgba(212,184,150,0.16)",
+  line: "rgba(240,239,233,0.10)",
   lineSoft: "rgba(255,255,255,0.07)",
-  gold: "#d4b896",
-  mint: "#5BB5A2",
+  gold: "#C9A96E",
+  mint: "#5BBCB4",
   text: "rgba(255,255,255,0.92)",
   textSub: "rgba(255,255,255,0.62)",
   textMuted: "rgba(255,255,255,0.4)",
@@ -115,7 +115,7 @@ export default function WeekendPerformance() {
 
   return (
     <div style={{ minHeight: "100vh", background: C.bg, color: C.text, fontFamily: SANS, paddingBottom: 96, overflowX: "hidden" }}>
-      <header style={{ position: "sticky", top: 0, zIndex: 20, display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", minHeight: 60, padding: "0 20px", background: "rgba(20,20,20,0.92)", borderBottom: `1px solid ${C.line}`, backdropFilter: "blur(14px)" }}>
+      <header style={{ position: "sticky", top: 0, zIndex: 20, display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", minHeight: 60, padding: "0 20px", background: "rgba(20,20,20,0.92)", borderBottom: `1px solid ${C.line}`, backdropFilter: "none" }}>
         <a className="b2" href="https://www.inusmusic.com" style={{ justifySelf: "start", padding: "10px 0", color: C.gold, textDecoration: "none" }}>← 메인</a>
         <div style={{ fontFamily: DISPLAY, fontSize: 18, letterSpacing: 4, color: C.text }}>INUS MUSIC</div>
         <div />
@@ -183,7 +183,7 @@ const weekButtonStyle: React.CSSProperties = {
 function Loading() {
   return (
     <div style={{ padding: "56px 0", textAlign: "center", color: C.textSub }}>
-      <div style={{ width: 28, height: 28, margin: "0 auto 16px", borderRadius: "50%", border: "2px solid rgba(212,184,150,0.2)", borderTopColor: C.gold, animation: "performance-spin .9s linear infinite" }} />
+      <div style={{ width: 28, height: 28, margin: "0 auto 16px", borderRadius: "50%", border: "2px solid rgba(240,239,233,0.10)", borderTopColor: C.gold, animation: "performance-spin .9s linear infinite" }} />
       <div className="t7">일정을 불러오고 있습니다</div>
       <style>{"@keyframes performance-spin{to{transform:rotate(360deg)}}"}</style>
     </div>

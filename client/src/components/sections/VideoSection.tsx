@@ -1,7 +1,7 @@
 /**
  * VideoSection - 리얼 웨딩 영상 모음
  * Design: Dark background, 2x2 grid of YouTube embeds with elegant styling
- * Brand: Mint (#5BB5A2) + Gold (#d4b896)
+ * Brand: Mint (#5BBCB4) + Gold (#C9A96E)
  */
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { useState } from "react";
@@ -37,23 +37,23 @@ function VideoCard({ video }: { video: (typeof VIDEOS)[0] }) {
     <div
       className="group relative rounded-sm overflow-hidden transition-all duration-500 hover:-translate-y-1"
       style={{
-        background: "#161616",
-        border: "1px solid rgba(212,184,150,0.20)",
-        boxShadow: "0 4px 24px rgba(0,0,0,0.5), 0 0 0 0 rgba(212,184,150,0)",
+        background: "#16171C",
+        border: "1px solid rgba(240,239,233,0.10)",
+        boxShadow: "none",
       }}
       onMouseEnter={e => {
-        (e.currentTarget as HTMLDivElement).style.boxShadow = "0 8px 40px rgba(0,0,0,0.6), 0 0 20px rgba(212,184,150,0.08)";
-        (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(212,184,150,0.45)";
+        (e.currentTarget as HTMLDivElement).style.boxShadow = "none";
+        (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(91,188,180,0.5)";
       }}
       onMouseLeave={e => {
         (e.currentTarget as HTMLDivElement).style.boxShadow = "0 4px 24px rgba(0,0,0,0.5)";
-        (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(212,184,150,0.20)";
+        (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(240,239,233,0.10)";
       }}
     >
       {/* 상단 골드 하이라이트 라인 */}
       <div
         className="absolute top-0 left-0 right-0 h-px z-20 opacity-60 group-hover:opacity-100 transition-opacity duration-500"
-        style={{ background: "linear-gradient(to right, transparent, #d4b896, transparent)" }}
+        style={{ background: "rgba(240,239,233,0.10)" }}
       />
 
       <div className="relative aspect-video">
@@ -90,18 +90,18 @@ function VideoCard({ video }: { video: (typeof VIDEOS)[0] }) {
               <div
                 className="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center group-hover:scale-110 transition-all duration-300"
                 style={{
-                  background: "rgba(212,184,150,0.90)",
-                  boxShadow: "0 0 0 6px rgba(212,184,150,0.15), 0 4px 20px rgba(0,0,0,0.4)",
+                  background: "rgba(240,239,233,0.06)",
+                  boxShadow: "none",
                 }}
               >
-                <Play size={28} className="ml-1" style={{ color: "#1a1a1a" }} fill="#1a1a1a" />
+                <Play size={28} className="ml-1" style={{ color: "#1C1B19" }} fill="#1a1a1a" />
               </div>
             </div>
 
             {/* 하단 영상 제목 */}
             <div className="absolute bottom-0 left-0 right-0 px-4 py-3 z-10">
               <p
-                className="lbl text-white/80 uppercase"
+                className="lbl text-[rgba(240,239,233,0.70)] uppercase"
               >
                 {video.title}
               </p>
@@ -118,7 +118,7 @@ export default function VideoSection() {
   const anim2 = useScrollAnimation();
 
   return (
-    <section id="video" className="bg-[#0d0d0d] py-24 sm:py-32 lg:py-40">
+    <section id="video" className="bg-[#0D0E12] py-24 sm:py-32 lg:py-40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div
@@ -126,16 +126,16 @@ export default function VideoSection() {
           className={`text-center mb-16 sm:mb-20 fade-up ${anim1.isVisible ? "visible" : ""}`}
         >
           <span
-            className="lbl text-[#d4b896] uppercase"
+            className="lbl text-[#C9A96E] uppercase"
           >
             REAL WEDDING FILM
           </span>
           <h2
-            className="t2 mt-4 text-white"
+            className="t2 mt-4 text-[#F0EFE9]"
           >
-            리얼 <span className="text-[#5BB5A2]">웨딩 영상</span> 모음
+            리얼 <span className="text-[#5BBCB4]">웨딩 영상</span> 모음
           </h2>
-          <p className="t6 mt-4 text-white/85 max-w-xl mx-auto">
+          <p className="t6 mt-4 text-[#F0EFE9] max-w-xl mx-auto">
             실제 본식에서 촬영된 영상으로 진행 스타일과 분위기를 직접 확인해 보세요
           </p>
         </div>

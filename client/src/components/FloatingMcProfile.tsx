@@ -41,9 +41,9 @@ export default function FloatingMcProfile() {
           showTooltip ? "opacity-100 translate-x-0" : "opacity-0 translate-x-2 pointer-events-none"
         }`}
       >
-        <div className="t7 relative bg-[#0d0d0d] text-white px-4 py-2.5 rounded-sm whitespace-nowrap shadow-lg">
+        <div className="t7 relative bg-[#0D0E12] text-[#F0EFE9] px-4 py-2.5 rounded-sm whitespace-nowrap ">
           사회자 프로필 보러가기
-          <div className="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2 rotate-45 w-2 h-2 bg-[#0d0d0d]" />
+          <div className="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2 rotate-45 w-2 h-2 bg-[#0D0E12]" />
         </div>
       </div>
       {/* 버튼 */}
@@ -57,7 +57,7 @@ export default function FloatingMcProfile() {
         }}
         onTouchStart={() => setHovered(true)}
         onTouchEnd={() => setTimeout(() => setHovered(false), 1500)}
-        className="flex items-center justify-center w-14 h-14 bg-[#5BB5A2] rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
+        className="flex items-center justify-center w-14 h-14 bg-[#5BBCB4] rounded-full   hover:scale-105 transition-all duration-300 text-[#0D0E12]"
       >
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="12" cy="7" r="3.5" />

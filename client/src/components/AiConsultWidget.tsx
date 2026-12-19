@@ -7,10 +7,10 @@ import { Send, X, Bot, Sparkles, ChevronDown } from "lucide-react";
 
 const C = {
   bg: "#0D0E12",
-  bgCard: "#141519",
+  bgCard: "#16171C",
   bgMid: "#1A1B20",
-  border: "#2A2B32",
-  mint: "#5BB5A2",
+  border: "rgba(240,239,233,0.10)",
+  mint: "#5BBCB4",
   gold: "#C9A96E",
   textMain: "#F0EFE9",
   textSub: "#8A8B93",
@@ -87,38 +87,29 @@ export default function AiConsultWidget({ bottomOffset = 92, showAfterScroll = f
       {/* 플로팅 버튼 */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className={`ai-fab-btn fixed z-[70] flex items-center gap-2 rounded-full shadow-2xl transition-all duration-500 hover:-translate-y-0.5 ${
+        className={`fixed z-[70] flex items-center gap-2 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.25)] transition-all duration-500 hover:-translate-y-0.5 ${
           visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
         }`}
         style={{
           bottom: `${bottomOffset}px`,
           right: "16px",
           padding: "11px 18px 11px 15px",
-          background: `linear-gradient(135deg, rgba(201,169,110,0.16), rgba(91,181,162,0.10))`,
-          border: `1px solid ${C.gold}`,
-          boxShadow: "0 0 22px rgba(201,169,110,0.28)",
-          backdropFilter: "blur(10px)",
+          background: C.bgCard,
+          border: `1px solid rgba(240,239,233,0.10)`,
+          boxShadow: "0 8px 24px rgba(0,0,0,0.25)",
         }}
         aria-label="AI 챗봇"
       >
-        {open ? <X size={16} style={{ color: C.gold }} /> : <Bot size={17} style={{ color: C.gold }} />}
-        <span className="ai-fab-label b4 whitespace-nowrap" style={{ color: C.gold }}>
+        {open ? <X size={16} style={{ color: C.mint }} /> : <Bot size={17} style={{ color: C.mint }} />}
+        <span className="ai-fab-label b4 whitespace-nowrap" style={{ color: C.mint }}>
           AI 챗봇
         </span>
       </button>
-      <style>{`
-        @keyframes aiFabPulse {
-          0%, 100% { box-shadow: 0 0 22px rgba(201,169,110,0.28); }
-          50% { box-shadow: 0 0 32px rgba(201,169,110,0.5); }
-        }
-        .ai-fab-btn { animation: aiFabPulse 3s ease-in-out infinite; }
-        .ai-fab-btn:hover { animation-play-state: paused; box-shadow: 0 0 36px rgba(201,169,110,0.55) !important; }
-      `}</style>
 
       {/* 챗 패널 */}
       {open && (
         <div
-          className="ai-fab-panel fixed z-[70] flex flex-col overflow-hidden rounded-2xl shadow-2xl"
+          className="ai-fab-panel fixed z-[70] flex flex-col overflow-hidden rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.25)]"
           style={{
             bottom: `${bottomOffset + 56}px`,
             right: "16px",
@@ -131,10 +122,10 @@ export default function AiConsultWidget({ bottomOffset = 92, showAfterScroll = f
           {/* 헤더 */}
           <div
             className="flex items-center justify-between gap-2 px-4 py-3 flex-shrink-0"
-            style={{ borderBottom: `1px solid ${C.border}`, background: `linear-gradient(135deg, rgba(201,169,110,0.12), rgba(91,181,162,0.08))` }}
+            style={{ borderBottom: `1px solid ${C.border}`, background: C.bgCard }}
           >
             <div className="flex items-center gap-2">
-            <Sparkles size={16} style={{ color: C.gold }} />
+            <Sparkles size={16} style={{ color: C.mint }} />
             <div>
               <p className="t7" style={{ color: C.textMain }}>
                 사회자(웨딩 MC) AI 상담
@@ -177,7 +168,7 @@ export default function AiConsultWidget({ bottomOffset = 92, showAfterScroll = f
                       target="_blank"
                       rel="noopener noreferrer"
                       className="t8 inline-flex items-center gap-1 px-2.5 py-1 rounded-full transition-opacity hover:opacity-80"
-                      style={{ backgroundColor: "#FEE500", color: "#191919" }}
+                      style={{ backgroundColor: "#FEE500", color: "#0D0E12" }}
                     >
                       💬 카카오톡 상담
                     </a>
@@ -213,7 +204,7 @@ export default function AiConsultWidget({ bottomOffset = 92, showAfterScroll = f
                           send(q);
                         }}
                         className="t8 px-3.5 py-2 rounded-full transition-all hover:opacity-80"
-                        style={{ backgroundColor: "rgba(201,169,110,0.1)", color: C.gold, border: `1px solid ${C.gold}55` }}
+                        style={{ backgroundColor: "rgba(91,188,180,0.10)", color: C.mint, border: `1px solid rgba(240,239,233,0.10)` }}
                       >
                         {q}
                       </button>
@@ -229,7 +220,7 @@ export default function AiConsultWidget({ bottomOffset = 92, showAfterScroll = f
                     key={q}
                     onClick={() => send(q)}
                     className="t8 px-3.5 py-2 rounded-full transition-all hover:opacity-80"
-                    style={{ backgroundColor: "rgba(201,169,110,0.1)", color: C.gold, border: `1px solid ${C.gold}55` }}
+                    style={{ backgroundColor: "rgba(91,188,180,0.10)", color: C.mint, border: `1px solid rgba(240,239,233,0.10)` }}
                   >
                     {q}
                   </button>
@@ -267,7 +258,7 @@ export default function AiConsultWidget({ bottomOffset = 92, showAfterScroll = f
               onClick={() => send()}
               disabled={loading || !input.trim()}
               className="flex items-center justify-center rounded-full flex-shrink-0 transition-opacity disabled:opacity-40"
-              style={{ width: "38px", height: "38px", backgroundColor: C.gold }}
+              style={{ width: "38px", height: "38px", backgroundColor: C.mint }}
               aria-label="전송"
             >
               <Send size={16} color="#0D0E12" />

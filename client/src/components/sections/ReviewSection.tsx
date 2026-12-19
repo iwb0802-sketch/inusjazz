@@ -22,7 +22,7 @@ const REVIEW_IMAGES = [
   { src: "/images/review7_e35c2a63.jpg", alt: "고객 후기 7" },
 ];
 
-const GOLD = "#d4b896";
+const GOLD = "#C9A96E";
 const maxCount = Math.max(...PROOF_IMAGES.map((p) => p.count));
 
 // 네이버 블로그 후기 원문 발췌 — 아이디 마스킹, 본문 일부만 노출, 원문 링크 제공
@@ -115,13 +115,13 @@ export default function ReviewSection() {
   };
 
   return (
-    <section id="review" className="relative bg-[#1a1a1a] py-16 sm:py-20 lg:py-24 overflow-hidden">
+    <section id="review" className="relative bg-[#16171C] py-16 sm:py-20 lg:py-24 overflow-hidden">
       {/* Subtle background pattern — gold only */}
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 20% 50%, #d4b896 0%, transparent 60%), radial-gradient(circle at 80% 50%, #c9a87a 0%, transparent 60%)",
+            "none",
         }}
       />
 
@@ -132,12 +132,12 @@ export default function ReviewSection() {
           className={`text-center mb-10 sm:mb-14 fade-up ${anim1.isVisible ? "visible" : ""}`}
         >
           <span
-            className="lbl lbl-mb block text-[#d4b896] uppercase mb-4"
+            className="lbl lbl-mb block text-[#C9A96E] uppercase mb-4"
           >
             Real Reviews, Real Stories
           </span>
           <h2
-            className="t2 text-white"
+            className="t2 text-[#F0EFE9]"
           >
             실제 <span style={{ color: GOLD }}>고객 후기</span>
           </h2>
@@ -149,9 +149,9 @@ export default function ReviewSection() {
             >
               {PROOF_TOTAL.toLocaleString()}
             </span>
-            <span className="t5 text-white/85">건</span>
+            <span className="t5 text-[#F0EFE9]">건</span>
           </div>
-          <p className="t7 mt-2 text-white/65 break-keep">
+          <p className="t7 mt-2 text-[rgba(240,239,233,0.70)] break-keep">
             {PROOF_AS_OF} 기준 · 6개 채널 합산 · 채널별 원본 링크 공개
           </p>
 
@@ -165,19 +165,19 @@ export default function ReviewSection() {
                 rel="noopener noreferrer"
                 className="group flex items-center gap-3 py-1.5"
               >
-                <span className="t7 w-[6.2rem] sm:w-36 shrink-0 text-white/65 group-hover:text-white/90 transition-colors break-keep">
+                <span className="t7 w-[6.2rem] sm:w-36 shrink-0 text-[rgba(240,239,233,0.70)] group-hover:text-[#F0EFE9] transition-colors break-keep">
                   {img.source}
                 </span>
                 <span className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.07)" }}>
                   <span
                     className="block h-full rounded-full"
-                    style={{ width: `${(img.count / maxCount) * 100}%`, background: "linear-gradient(to right, rgba(212,184,150,0.55), #d4b896)" }}
+                    style={{ width: `${(img.count / maxCount) * 100}%`, background: "none" }}
                   />
                 </span>
                 <span className="t7 w-12 shrink-0 text-right tabular-nums" style={{ color: GOLD }}>
                   {img.count.toLocaleString()}
                 </span>
-                <ExternalLink size={12} className="shrink-0 text-white/25 group-hover:text-[#5BB5A2] transition-colors" />
+                <ExternalLink size={12} className="shrink-0 text-[#8A8B93] group-hover:text-[#5BBCB4] transition-colors" />
               </a>
             ))}
           </div>
@@ -202,17 +202,17 @@ export default function ReviewSection() {
               <button
                 onClick={prev}
                 aria-label="이전 후기"
-                className="absolute left-0 sm:-left-2 lg:-left-14 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full backdrop-blur-sm flex items-center justify-center transition-all duration-300"
+                className="absolute left-0 sm:-left-2 lg:-left-14 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full  flex items-center justify-center transition-all duration-300"
                 style={{
                   background: "rgba(255,255,255,0.05)",
                   border: "1px solid rgba(255,255,255,0.12)",
                   color: "rgba(255,255,255,0.55)",
                 }}
                 onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.background = "rgba(212,184,150,0.20)";
-                  (e.currentTarget as HTMLButtonElement).style.border = "1px solid rgba(212,184,150,0.50)";
+                  (e.currentTarget as HTMLButtonElement).style.background = "rgba(240,239,233,0.06)";
+                  (e.currentTarget as HTMLButtonElement).style.border = "1px solid rgba(240,239,233,0.10)";
                   (e.currentTarget as HTMLButtonElement).style.color = GOLD;
-                  (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 0 16px rgba(212,184,150,0.25)";
+                  (e.currentTarget as HTMLButtonElement).style.boxShadow = "none";
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.05)";
@@ -233,14 +233,14 @@ export default function ReviewSection() {
                       <div
                         className="relative rounded-xl overflow-hidden bg-[#222]"
                         style={{
-                          border: "1px solid rgba(212,184,150,0.35)",
-                          boxShadow: "0 8px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(212,184,150,0.08), inset 0 1px 0 rgba(255,255,255,0.05)",
+                          border: "1px solid rgba(240,239,233,0.10)",
+                          boxShadow: "none",
                         }}
                       >
                         {/* Top highlight line — gold */}
                         <div
                           className="absolute top-0 left-0 right-0 h-[2px] z-10"
-                          style={{ background: "linear-gradient(90deg, transparent, #d4b896, transparent)" }}
+                          style={{ background: "rgba(240,239,233,0.10)" }}
                         />
                         <img
                           src={REVIEW_IMAGES[current].src}
@@ -266,7 +266,7 @@ export default function ReviewSection() {
                       className="rounded-xl overflow-hidden bg-[#222]"
                       style={{
                         border: "1px solid rgba(255,255,255,0.07)",
-                        boxShadow: "0 4px 20px rgba(0,0,0,0.4)",
+                        boxShadow: "none",
                       }}
                     >
                       <img
@@ -286,15 +286,15 @@ export default function ReviewSection() {
                     <div
                       className="relative rounded-xl overflow-hidden bg-[#222]"
                       style={{
-                        border: "1px solid rgba(212,184,150,0.40)",
+                        border: "1px solid rgba(240,239,233,0.10)",
                         boxShadow:
-                          "0 20px 60px rgba(0,0,0,0.7), 0 0 30px rgba(212,184,150,0.12), 0 0 0 1px rgba(212,184,150,0.08), inset 0 1px 0 rgba(255,255,255,0.06)",
+                          "none",
                       }}
                     >
                       {/* Top highlight line — gold only */}
                       <div
                         className="absolute top-0 left-0 right-0 h-[2px] z-10"
-                        style={{ background: "linear-gradient(90deg, transparent 5%, #d4b896 40%, #c9a87a 60%, transparent 95%)" }}
+                        style={{ background: "rgba(240,239,233,0.10)" }}
                       />
                       <img
                         src={REVIEW_IMAGES[current].src}
@@ -316,7 +316,7 @@ export default function ReviewSection() {
                       className="rounded-xl overflow-hidden bg-[#222]"
                       style={{
                         border: "1px solid rgba(255,255,255,0.07)",
-                        boxShadow: "0 4px 20px rgba(0,0,0,0.4)",
+                        boxShadow: "none",
                       }}
                     >
                       <img
@@ -335,17 +335,17 @@ export default function ReviewSection() {
               <button
                 onClick={next}
                 aria-label="다음 후기"
-                className="absolute right-0 sm:-right-2 lg:-right-14 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full backdrop-blur-sm flex items-center justify-center transition-all duration-300"
+                className="absolute right-0 sm:-right-2 lg:-right-14 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full  flex items-center justify-center transition-all duration-300"
                 style={{
                   background: "rgba(255,255,255,0.05)",
                   border: "1px solid rgba(255,255,255,0.12)",
                   color: "rgba(255,255,255,0.55)",
                 }}
                 onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.background = "rgba(212,184,150,0.20)";
-                  (e.currentTarget as HTMLButtonElement).style.border = "1px solid rgba(212,184,150,0.50)";
+                  (e.currentTarget as HTMLButtonElement).style.background = "rgba(240,239,233,0.06)";
+                  (e.currentTarget as HTMLButtonElement).style.border = "1px solid rgba(240,239,233,0.10)";
                   (e.currentTarget as HTMLButtonElement).style.color = GOLD;
-                  (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 0 16px rgba(212,184,150,0.25)";
+                  (e.currentTarget as HTMLButtonElement).style.boxShadow = "none";
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.05)";
@@ -370,9 +370,9 @@ export default function ReviewSection() {
                     width: i === current ? "28px" : "8px",
                     height: "8px",
                     background: i === current
-                      ? "linear-gradient(90deg, #d4b896, #c9a87a)"
+                      ? "linear-gradient(90deg, #C9A96E, #C9A96E)"
                       : "rgba(255,255,255,0.18)",
-                    boxShadow: i === current ? "0 0 8px rgba(212,184,150,0.5)" : "none",
+                    boxShadow: i === current ? "none" : "none",
                   }}
                 />
               ))}
@@ -389,7 +389,7 @@ export default function ReviewSection() {
 
           {/* 후기 출처 안내 */}
           <div className="mt-8 flex flex-col items-center gap-3">
-            <p className="t7 text-white/65">
+            <p className="t7 text-[rgba(240,239,233,0.70)]">
               카카오톡, 문자로 직접 받은 후기만 게재합니다
             </p>
           </div>
@@ -398,16 +398,16 @@ export default function ReviewSection() {
           <div className="mt-14 sm:mt-16">
             <div className="flex flex-col items-center mb-8 sm:mb-10">
               <span
-                className="lbl lbl-mb text-[#d4b896] uppercase mb-3"
+                className="lbl lbl-mb text-[#C9A96E] uppercase mb-3"
               >
                 From Naver Blog
               </span>
               <h3
-                className="t3 text-white text-center break-keep"
+                className="t3 text-[#F0EFE9] text-center break-keep"
               >
                 신랑신부님이 직접 남긴 <span style={{ color: GOLD }}>블로그 후기</span>
               </h3>
-              <p className="t7 mt-3 text-white/65 text-center max-w-md break-keep">
+              <p className="t7 mt-3 text-[rgba(240,239,233,0.70)] text-center max-w-md break-keep">
                 본문 일부만 발췌했습니다. 전체 내용은 원문에서 직접 확인하실 수 있습니다
               </p>
             </div>
@@ -419,32 +419,32 @@ export default function ReviewSection() {
                   className="relative flex flex-col rounded-xl p-5 sm:p-6"
                   style={{
                     background: "rgba(255,255,255,0.03)",
-                    border: "1px solid rgba(212,184,150,0.18)",
+                    border: "1px solid rgba(240,239,233,0.10)",
                   }}
                 >
                   <div className="flex items-center justify-between mb-3">
                     <span
                       className="t8 inline-flex items-center px-2.5 py-1 rounded-full"
                       style={{
-                        background: "rgba(212,184,150,0.14)",
-                        border: "1px solid rgba(212,184,150,0.35)",
+                        background: "rgba(240,239,233,0.06)",
+                        border: "1px solid rgba(240,239,233,0.10)",
                         color: GOLD,
                       }}
                     >
                       {r.tag}
                     </span>
-                    <span className="t7 text-white/65">
+                    <span className="t7 text-[rgba(240,239,233,0.70)]">
                       {r.date}
                     </span>
                   </div>
 
-                  <p className="t7 text-white/70 break-keep flex-1">
+                  <p className="t7 text-[rgba(240,239,233,0.70)] break-keep flex-1">
                     "{r.excerpt}"
                   </p>
 
                   <div className="flex items-center justify-between mt-4 pt-4" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
-                    <span className="t7 text-white/65">
-                      네이버 블로그 · <span style={{ color: "rgba(212,184,150,0.8)" }}>{r.nickname}</span>
+                    <span className="t7 text-[rgba(240,239,233,0.70)]">
+                      네이버 블로그 · <span style={{ color: "#8A8B93" }}>{r.nickname}</span>
                     </span>
                     <a
                       href={r.url}
@@ -461,7 +461,7 @@ export default function ReviewSection() {
               ))}
             </div>
 
-            <p className="t7 mt-6 text-center text-white/65 break-keep">
+            <p className="t7 mt-6 text-center text-[rgba(240,239,233,0.70)] break-keep">
               ※ 개인정보 보호를 위해 아이디는 일부 마스킹 처리했습니다. 본문은 원문 그대로이며 편집·가공하지 않았습니다.
             </p>
           </div>
@@ -472,8 +472,8 @@ export default function ReviewSection() {
               type="button"
               onClick={() => setShowProof((v) => !v)}
               aria-expanded={showProof}
-              className="b1 proof-glow-btn inline-flex items-center gap-2 px-7 py-3.5 rounded-full transition-colors duration-300 hover:bg-[rgba(212,184,150,0.14)]"
-              style={{ border: "1px solid rgba(212,184,150,0.7)", color: GOLD, background: "rgba(212,184,150,0.06)" }}
+              className="b1 proof-glow-btn inline-flex items-center gap-2 px-7 py-3.5 rounded-full transition-colors duration-300 hover:bg-[#5BBCB4]/15"
+              style={{ border: "1px solid rgba(240,239,233,0.10)", color: GOLD, background: "rgba(240,239,233,0.06)" }}
             >
               {showProof ? "전체 후기·증빙 접기" : "전체 후기·증빙 펼치기"}
               <ChevronDown size={16} className={`transition-transform duration-300 ${showProof ? "rotate-180" : ""}`} />
@@ -489,8 +489,8 @@ export default function ReviewSection() {
                 <button
                   type="button"
                   onClick={() => setLightbox(img)}
-                  className="group relative w-full rounded-lg overflow-hidden bg-[#161616] transition-transform duration-300 hover:scale-[1.03]"
-                  style={{ border: "1px solid rgba(212,184,150,0.3)" }}
+                  className="group relative w-full rounded-lg overflow-hidden bg-[#16171C] transition-transform duration-300 hover:scale-[1.03]"
+                  style={{ border: "1px solid rgba(240,239,233,0.10)" }}
                 >
                   <img
                     src={img.src}
@@ -499,13 +499,13 @@ export default function ReviewSection() {
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-end justify-center pb-1.5">
-                    <span className="t7 text-white/65 group-hover:text-white/90 transition-colors duration-300">
+                    <span className="t7 text-[rgba(240,239,233,0.70)] group-hover:text-[#F0EFE9] transition-colors duration-300">
                       크게보기
                     </span>
                   </div>
                 </button>
                 <div className="flex flex-col items-center gap-1">
-                  <span className="t7 min-h-[30px] sm:min-h-0 flex items-center justify-center text-white/65 break-keep text-center">
+                  <span className="t7 min-h-[30px] sm:min-h-0 flex items-center justify-center text-[rgba(240,239,233,0.70)] break-keep text-center">
                     {img.label}
                   </span>
                   <span
@@ -513,7 +513,7 @@ export default function ReviewSection() {
                     style={{ color: GOLD }}
                   >
                     {img.count.toLocaleString()}
-                    <span className="t8 text-white/65 ml-0.5">건</span>
+                    <span className="t8 text-[rgba(240,239,233,0.70)] ml-0.5">건</span>
                   </span>
                   <a
                     href={img.url}
@@ -521,16 +521,16 @@ export default function ReviewSection() {
                     rel="noopener noreferrer"
                     className="t8 inline-flex items-center justify-center gap-1.5 mt-1.5 w-full px-2 py-2 rounded-md transition-all duration-300 break-keep text-center"
                     style={{
-                      color: "#1a1a1a",
-                      background: "linear-gradient(135deg, #d4b896, #c9a87a)",
-                      boxShadow: "0 2px 10px rgba(212,184,150,0.28)",
+                      color: "#1C1B19",
+                      background: "none",
+                      boxShadow: "none",
                     }}
                     onMouseEnter={(e) => {
-                      (e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 4px 16px rgba(212,184,150,0.5)";
+                      (e.currentTarget as HTMLAnchorElement).style.boxShadow = "none";
                       (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(-1px)";
                     }}
                     onMouseLeave={(e) => {
-                      (e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 2px 10px rgba(212,184,150,0.28)";
+                      (e.currentTarget as HTMLAnchorElement).style.boxShadow = "none";
                       (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(0)";
                     }}
                   >
@@ -545,14 +545,14 @@ export default function ReviewSection() {
           {/* 합산 근거 */}
           <div
             className="mt-6 mx-auto max-w-md rounded-lg py-5 px-5 sm:px-6"
-            style={{ background: "rgba(212,184,150,0.06)", border: "1px dashed rgba(212,184,150,0.35)" }}
+            style={{ background: "rgba(240,239,233,0.06)", border: "1px dashed rgba(240,239,233,0.10)" }}
           >
             {/* 합산식 */}
-            <p className="t7 text-white/65 break-keep text-center">
+            <p className="t7 text-[rgba(240,239,233,0.70)] break-keep text-center">
               {PROOF_IMAGES.map((p, i) => (
                 <span key={p.source}>
                   {i > 0 && " + "}
-                  <span className="text-white/70">{p.count.toLocaleString()}</span>
+                  <span className="text-[rgba(240,239,233,0.70)]">{p.count.toLocaleString()}</span>
                 </span>
               ))}{" = "}
               <span className="font-semibold" style={{ color: GOLD, fontFamily: "var(--font-sans)" }}>
@@ -560,7 +560,7 @@ export default function ReviewSection() {
               </span>
             </p>
 
-            <div className="my-3.5 mx-auto w-10 h-px" style={{ background: "rgba(212,184,150,0.25)" }} />
+            <div className="my-3.5 mx-auto w-10 h-px" style={{ background: "rgba(240,239,233,0.06)" }} />
 
             {/* 기준일 · 원본성 · 집계 원칙 — 칩 형태로 스캔하기 쉽게 */}
             <div className="flex flex-wrap items-center justify-center gap-1.5">
@@ -568,7 +568,7 @@ export default function ReviewSection() {
                 <span
                   key={chip}
                   className="t8 px-2.5 py-1 rounded-full whitespace-nowrap"
-                  style={{ background: "rgba(212,184,150,0.10)", color: "rgba(212,184,150,0.9)" }}
+                  style={{ background: "rgba(240,239,233,0.06)", color: "#8A8B93" }}
                 >
                   {chip}
                 </span>
@@ -576,8 +576,8 @@ export default function ReviewSection() {
             </div>
 
             {/* CTA: 실시간 업데이트 안내 */}
-            <p className="t7 mt-3.5 text-white/70 break-keep text-center">
-              후기는 계속 쌓이고 있어 <span className="font-semibold text-white/95">지금은 더 많습니다.</span>
+            <p className="t7 mt-3.5 text-[rgba(240,239,233,0.70)] break-keep text-center">
+              후기는 계속 쌓이고 있어 <span className="font-semibold text-[#F0EFE9]">지금은 더 많습니다.</span>
               <br />
               <span className="font-semibold" style={{ color: GOLD }}>직접 확인</span>에서 실시간으로 보실 수 있습니다.
             </p>
@@ -585,13 +585,13 @@ export default function ReviewSection() {
 
           {/* 네이버 고객 게시물 안내 — 블로그/카페도 집계에 포함 (엄격 기준) */}
           <div className="mt-5 flex flex-col items-center">
-            <p className="t7 text-white/65 break-keep text-center max-w-[21rem] sm:max-w-md mx-auto">
+            <p className="t7 text-[rgba(240,239,233,0.70)] break-keep text-center max-w-[21rem] sm:max-w-md mx-auto">
               고객님이 직접 작성한 블로그·카페 후기글 중<br />
               <span className="font-semibold" style={{ color: GOLD }}>"이너스뮤직"</span>이 정확히 언급된 글만
               <br className="sm:hidden" />{" "}
               엄격하게 집계했습니다.
             </p>
-            <p className="t7 mt-2.5 text-white/65 break-keep text-center max-w-[21rem] sm:max-w-md mx-auto">
+            <p className="t7 mt-2.5 text-[rgba(240,239,233,0.70)] break-keep text-center max-w-[21rem] sm:max-w-md mx-auto">
               저희가 보여드리는 <span className="font-semibold" style={{ color: GOLD }}>{PROOF_TOTAL.toLocaleString()}건</span>은
               <br className="sm:hidden" />{" "}
               전부 플랫폼에서
@@ -617,7 +617,7 @@ export default function ReviewSection() {
             type="button"
             onClick={() => setLightbox(null)}
             aria-label="닫기"
-            className="absolute top-5 right-5 sm:top-8 sm:right-8 w-10 h-10 rounded-full flex items-center justify-center text-white/70 hover:text-white transition-colors"
+            className="absolute top-5 right-5 sm:top-8 sm:right-8 w-10 h-10 rounded-full flex items-center justify-center text-[rgba(240,239,233,0.70)] hover:text-[#F0EFE9] transition-colors"
             style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.2)" }}
           >
             ✕
@@ -627,15 +627,15 @@ export default function ReviewSection() {
               src={lightbox.src}
               alt={lightbox.alt}
               className="max-w-full max-h-[74vh] object-contain rounded-lg"
-              style={{ border: "1px solid rgba(212,184,150,0.4)" }}
+              style={{ border: "1px solid rgba(240,239,233,0.10)" }}
             />
             {lightbox.url && (
               <a
                 href={lightbox.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="b1 inline-flex items-center gap-2 px-5 py-2.5 text-[#1a1a1a] rounded-sm transition-all duration-300 break-keep text-center"
-                style={{ background: "linear-gradient(135deg, #d4b896, #c9a87a)", boxShadow: "0 4px 18px rgba(212,184,150,0.3)" }}
+                className="b1 inline-flex items-center gap-2 px-5 py-2.5 text-[#1C1B19] rounded-sm transition-all duration-300 break-keep text-center"
+                style={{ background: "none", boxShadow: "none" }}
               >
                 {lightbox.linkLabel}
                 <ExternalLink size={14} />

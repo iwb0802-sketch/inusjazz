@@ -4,14 +4,14 @@
  */
 import { ExternalLink } from "lucide-react";
 
-const GOLD = "#d4b896";
+const GOLD = "#C9A96E";
 const BOOKING_STATUS_URL = "https://www.inusmc.co.kr/weekend-performance";
 
 export default function LiveBookingSection() {
   return (
     <div
-      className="bg-[#1a1a1a]"
-      style={{ borderTop: "1px solid rgba(212,184,150,0.15)" }}
+      className="bg-[#16171C]"
+      style={{ borderTop: "1px solid rgba(240,239,233,0.10)" }}
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-center gap-x-6 gap-y-2 text-center">
         <p className="t6 break-keep" style={{ color: "rgba(255,255,255,0.8)" }}>
@@ -22,7 +22,7 @@ export default function LiveBookingSection() {
           href={BOOKING_STATUS_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="b2 inline-flex items-center gap-1.5 text-[#5BB5A2] hover:text-[#7fcab9] transition-colors"
+          className="b2 inline-flex items-center gap-1.5 text-[#5BBCB4] hover:text-[#5BBCB4] transition-colors"
         >
           예식 일정 보기
           <ExternalLink size={13} />

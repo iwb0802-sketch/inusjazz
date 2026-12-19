@@ -3,7 +3,7 @@ import { ShieldCheck, ScrollText, Zap, Palette, BookHeart, Gift, Wallet } from "
 import CountUpNumber from "@/components/CountUpNumber";
 import { PROOF_TOTAL_ROUNDED } from "@/data/reviewStats";
 
-const GOLD = "#d4b896";
+const GOLD = "#C9A96E";
 
 export default function IntroSection() {
   const anim1 = useScrollAnimation();
@@ -11,35 +11,35 @@ export default function IntroSection() {
   const anim3 = useScrollAnimation();
 
   return (
-    <section id="intro" className="bg-[#0d0d0d] py-16 sm:py-20 lg:py-24 relative">
+    <section id="intro" className="bg-[#0D0E12] py-16 sm:py-20 lg:py-24 relative">
       {/* 상단 Hero → Intro 전환 그라데이션 */}
-      <div className="absolute top-0 left-0 right-0 h-24 pointer-events-none" style={{ background: "linear-gradient(to bottom, #050505 0%, transparent 100%)" }} />
+      <div className="absolute top-0 left-0 right-0 h-24 pointer-events-none" style={{ background: "linear-gradient(to bottom, #0D0E12 0%, transparent 100%)" }} />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center relative">
         {/* 헤드라인 */}
         <div ref={anim1.ref} className={`fade-up ${anim1.isVisible ? "visible" : ""}`}>
           <span
-            className="lbl text-[#d4b896] uppercase"
+            className="lbl text-[#C9A96E] uppercase"
           >
             Since 2015 &middot; Trusted Experience
           </span>
           <h2
-            className="t2 mt-4 text-white break-keep"
+            className="t2 mt-4 text-[#F0EFE9] break-keep"
           >
             검증된 웨딩 전문 브랜드,
             <br className="sm:hidden" />
-            <span className="text-[#5BB5A2]"> 이너스뮤직</span>입니다.
+            <span className="text-[#5BBCB4]"> 이너스뮤직</span>입니다.
           </h2>
           <p
-            className="t5 mt-5 text-white max-w-xl mx-auto break-keep"
+            className="t5 mt-5 text-[#F0EFE9] max-w-xl mx-auto break-keep"
           >
             사회자 한 명을 정하는 게 아니라,
             <br />
-            <span className="text-[#5BB5A2]">예식에 맞는 한 명을 찾는 것.</span>
+            <span className="text-[#5BBCB4]">예식에 맞는 한 명을 찾는 것.</span>
           </p>
-          <p className="t6 mt-3 text-white/85 max-w-xl mx-auto break-keep">
-            <strong className="text-white font-semibold">300회 이상</strong> 실전 경험을 갖춘
-            <strong className="text-white font-semibold"> 18인</strong>의 목소리와 진행 영상을 직접 비교하고,{" "}
+          <p className="t6 mt-3 text-[#F0EFE9] max-w-xl mx-auto break-keep">
+            <strong className="text-[#F0EFE9] font-semibold">300회 이상</strong> 실전 경험을 갖춘
+            <strong className="text-[#F0EFE9] font-semibold"> 18인</strong>의 목소리와 진행 영상을 직접 비교하고,{" "}
             <br className="hidden sm:block" />
             하우스웨딩부터 호텔, 웨딩홀, 스몰웨딩까지 꼭 맞는 사회자를 선택하세요.
           </p>
@@ -48,16 +48,16 @@ export default function IntroSection() {
         {/* 이너스뮤직만의 이유 — 4가지 강점 카드 */}
         <div ref={anim3.ref} className={`mt-10 sm:mt-14 fade-up ${anim3.isVisible ? "visible" : ""}`}>
           <span
-            className="lbl text-[#d4b896] uppercase"
+            className="lbl text-[#C9A96E] uppercase"
           >
             Why INUS MUSIC
           </span>
           <h3
-            className="t3 mt-3 text-white break-keep"
+            className="t3 mt-3 text-[#F0EFE9] break-keep"
           >
             예식마다 다른 분위기,
             <br />
-            <span className="text-[#5BB5A2]">사회자도 달라야 합니다</span>
+            <span className="text-[#5BBCB4]">사회자도 달라야 합니다</span>
           </h3>
 
           <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -86,13 +86,13 @@ export default function IntroSection() {
               <div
                 key={i}
                 className="text-left px-5 py-6 rounded-sm"
-                style={{ background: "linear-gradient(145deg, rgba(212,184,150,0.06) 0%, rgba(212,184,150,0.02) 100%)", border: "1px solid rgba(212,184,150,0.14)" }}
+                style={{ background: "none", border: "1px solid rgba(240,239,233,0.10)" }}
               >
-                <Icon size={22} style={{ color: "#5BB5A2" }} className="shrink-0" />
-                <p className="t7 mt-3 text-white break-keep">
+                <Icon size={22} style={{ color: "#5BBCB4" }} className="shrink-0" />
+                <p className="t7 mt-3 text-[#F0EFE9] break-keep">
                   {title}
                 </p>
-                <p className="t7 mt-1.5 text-white/65 break-keep">
+                <p className="t7 mt-1.5 text-[rgba(240,239,233,0.70)] break-keep">
                   {desc}
                 </p>
               </div>
@@ -103,15 +103,15 @@ export default function IntroSection() {
         {/* 숫자 3종 — 한 줄 압축 */}
         <div
           className="mt-9 sm:mt-12 grid grid-cols-3 rounded-sm overflow-hidden"
-          style={{ background: "linear-gradient(145deg, rgba(212,184,150,0.06) 0%, rgba(212,184,150,0.02) 100%)", border: "1px solid rgba(212,184,150,0.14)" }}
+          style={{ background: "none", border: "1px solid rgba(240,239,233,0.10)" }}
         >
           {[
             { value: <>2015</>, en: "Since", label: "10년 이상 경험" },
             {
               value: (
                 <>
-                  <CountUpNumber targetNumber={PROOF_TOTAL_ROUNDED} duration={2000} className="text-[#d4b896]" style={{ fontFamily: "var(--font-serif-kr)" }} />
-                  <span className="t5 text-white/85 ml-0.5">+</span>
+                  <CountUpNumber targetNumber={PROOF_TOTAL_ROUNDED} duration={2000} className="text-[#5BBCB4]" style={{ fontFamily: "var(--font-serif-kr)" }} />
+                  <span className="t5 text-[#F0EFE9] ml-0.5">+</span>
                 </>
               ),
               en: "Reviews",
@@ -120,8 +120,8 @@ export default function IntroSection() {
             {
               value: (
                 <>
-                  <CountUpNumber targetNumber={40000} duration={2000} className="text-[#d4b896]" style={{ fontFamily: "var(--font-serif-kr)" }} />
-                  <span className="t5 text-white/85 ml-0.5">+</span>
+                  <CountUpNumber targetNumber={40000} duration={2000} className="text-[#5BBCB4]" style={{ fontFamily: "var(--font-serif-kr)" }} />
+                  <span className="t5 text-[#F0EFE9] ml-0.5">+</span>
                 </>
               ),
               en: "Couples",
@@ -131,17 +131,17 @@ export default function IntroSection() {
             <div
               key={i}
               className="px-2 py-6 sm:py-8"
-              style={{ borderLeft: i === 0 ? "none" : "1px solid rgba(212,184,150,0.14)" }}
+              style={{ borderLeft: i === 0 ? "none" : "1px solid rgba(240,239,233,0.10)" }}
             >
               <p
-                className="n1 text-[#d4b896]"
+                className="n1 text-[#C9A96E]"
               >
                 {s.value}
               </p>
-              <p className="lbl text-white/65 uppercase mt-2">
+              <p className="lbl text-[rgba(240,239,233,0.70)] uppercase mt-2">
                 {s.en}
               </p>
-              <p className="t7 text-white mt-1 break-keep">
+              <p className="t7 text-[#F0EFE9] mt-1 break-keep">
                 {s.label}
               </p>
             </div>
@@ -162,7 +162,7 @@ export default function IntroSection() {
                 style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)" }}
               >
                 <Icon size={16} style={{ color: GOLD }} className="shrink-0" />
-                <span className="t7 text-white/85">
+                <span className="t7 text-[#F0EFE9]">
                   {label}
                 </span>
               </div>

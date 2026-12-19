@@ -38,7 +38,7 @@ export default function DateField({
   style,
   placeholderColor = "rgba(255,255,255,0.75)",
   textColor = "#fff",
-  iconColor = "#5BB5A2",
+  iconColor = "#5BBCB4",
   onEnter,
 }: Props) {
   const ref = useRef<HTMLInputElement>(null);

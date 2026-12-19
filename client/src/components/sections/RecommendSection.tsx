@@ -35,27 +35,27 @@ export default function RecommendSection() {
   const anim3 = useScrollAnimation();
 
   return (
-    <section className="bg-[#0d0d0d] py-24 sm:py-32 lg:py-36 relative overflow-hidden">
+    <section className="bg-[#0D0E12] py-24 sm:py-32 lg:py-36 relative overflow-hidden">
 
       {/* 하단 페이드아웃 */}
-      <div className="absolute bottom-0 left-0 right-0 h-24 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent 0%, #0d0d0d 100%)" }} />
+      <div className="absolute bottom-0 left-0 right-0 h-24 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent 0%, #0D0E12 100%)" }} />
       {/* Subtle background accent */}
       <div className="absolute inset-0 opacity-[0.03]">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[#d4b896] blur-[200px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[#C9A96E] blur-[200px]" />
       </div>
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
         {/* Header */}
         <div ref={anim1.ref} className={`text-center mb-14 sm:mb-18 fade-up ${anim1.isVisible ? "visible" : ""}`}>
           <span
-            className="lbl text-[#d4b896] uppercase"
+            className="lbl text-[#C9A96E] uppercase"
           >
             WHO WE RECOMMEND
           </span>
           <h2
-            className="t2 mt-4 text-white"
+            className="t2 mt-4 text-[#F0EFE9]"
           >
-            이런 분들께<br className="sm:hidden" /> <span className="text-[#d4b896]">전문 사회자</span>를 추천드립니다
+            이런 분들께<br className="sm:hidden" /> <span className="text-[#5BBCB4]">전문 사회자</span>를 추천드립니다
           </h2>
         </div>
 
@@ -73,29 +73,29 @@ export default function RecommendSection() {
               >
                 {/* 상단 라인 강조 */}
                 <div className="absolute top-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{ background: "linear-gradient(to right, transparent, rgba(212,184,150,0.6), transparent)" }} />
+                  style={{ background: "rgba(240,239,233,0.10)" }} />
                 {/* hover 배경 */}
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{ background: "linear-gradient(145deg, rgba(212,184,150,0.05) 0%, transparent 100%)" }} />
+                  style={{ background: "none" }} />
 
                 <div className="relative flex items-start gap-5">
                   {/* 아이콘 번호 배지 */}
                   <div className="flex-shrink-0 flex flex-col items-center gap-2">
                     <div className="w-11 h-11 rounded-full flex items-center justify-center transition-all duration-500 group-hover:scale-110"
-                      style={{ background: "rgba(212,184,150,0.1)", border: "1px solid rgba(212,184,150,0.25)" }}>
-                      <item.icon size={19} className="text-[#d4b896]" />
+                      style={{ background: "rgba(240,239,233,0.06)", border: "1px solid rgba(240,239,233,0.10)" }}>
+                      <item.icon size={19} className="text-[#5BBCB4]" />
                     </div>
-                    <span className="t7 text-[#d4b896]/60">
+                    <span className="t7 text-[#C9A96E]/60">
                       0{i + 1}
                     </span>
                   </div>
                   <div className="pt-1">
                     <h3
-                      className="t3 en text-white"
+                      className="t3 en text-[#F0EFE9]"
                     >
                       {item.title}
                     </h3>
-                    <p className="t7 text-white/65 mt-2">
+                    <p className="t7 text-[rgba(240,239,233,0.70)] mt-2">
                       {item.sub}
                     </p>
                   </div>
@@ -108,9 +108,9 @@ export default function RecommendSection() {
         {/* Closing Statement */}
         <div ref={anim3.ref} className={`fade-up ${anim3.isVisible ? "visible" : ""}`}>
           <div className="mt-14 sm:mt-18 text-center">
-            <div className="w-12 h-px bg-[#d4b896]/40 mx-auto mb-8" />
-            <p className="t6 text-white/85 max-w-xl mx-auto break-keep">
-              이너스뮤직은 <strong className="text-white">친한 지인의 예식이라 생각하는 마음</strong>으로,
+            <div className="w-12 h-px bg-[rgba(240,239,233,0.10)] mx-auto mb-8" />
+            <p className="t6 text-[#F0EFE9] max-w-xl mx-auto break-keep">
+              이너스뮤직은 <strong className="text-[#F0EFE9]">친한 지인의 예식이라 생각하는 마음</strong>으로,
               <br className="hidden sm:block" />
               합리적인 예산과 체계적인 설계를 통해
               <br />

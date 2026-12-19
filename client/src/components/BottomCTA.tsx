@@ -3,7 +3,7 @@
  * 민트색 사회자 프로필 보기 + 카카오톡 상담 버튼
  * 스크롤 후 나타나며, 히어로 영역에서는 숨김
  * 모바일 메뉴 열림 시 숨김
- * Brand: Dark + Mint (#5BB5A2) accent
+ * Brand: Dark + Mint (#5BBCB4) accent
  */
 import { useState, useEffect } from "react";
 import { Users } from "lucide-react";
@@ -48,16 +48,16 @@ export default function BottomCTA() {
       }`}
     >
       {/* 상단 그라데이션 페이드 */}
-      <div className="h-4 bg-gradient-to-t from-[#0d0d0d] to-transparent" />
+      <div className="h-4    bg-[#0D0E12]" />
       {/* CTA 바 본체 */}
-      <div className="bg-[#0d0d0d]/95 backdrop-blur-md border-t border-[#d4b896]/20">
+      <div className="bg-[#0D0E12]/95  border-t border-[rgba(240,239,233,0.10)]">
         <div className="max-w-4xl mx-auto px-4 py-3 sm:py-3.5 flex items-center justify-between gap-3">
           {/* 좌측: 문구 (PC에서만 표시) */}
           <div className="hidden sm:block">
-            <p className="t7 text-white/90">
+            <p className="t7 text-[#F0EFE9]">
               웨딩 사회자 상담
             </p>
-            <p className="t7 text-white/65 mt-0.5">
+            <p className="t7 text-[rgba(240,239,233,0.70)] mt-0.5">
               카카오톡으로 편하게 문의하세요
             </p>
           </div>
@@ -67,7 +67,7 @@ export default function BottomCTA() {
             <a
               href="#mc"
               onClick={scrollToMc}
-              className="flex items-center justify-center gap-1.5 px-3 py-3 sm:px-4 sm:py-2.5 bg-[#5BB5A2] rounded-sm text-[#0d0e12] hover:bg-[#4da393] transition-all duration-300 flex-1 sm:flex-none font-medium whitespace-nowrap"
+              className="flex items-center justify-center gap-1.5 px-3 py-3 sm:px-4 sm:py-2.5 bg-[#5BBCB4] rounded-sm  hover:bg-[#4da393] transition-all duration-300 flex-1 sm:flex-none font-medium whitespace-nowrap text-[#0D0E12]"
             >
               <Users size={15} />
               <span className="t7">사회자 프로필 보기</span>
@@ -77,7 +77,7 @@ export default function BottomCTA() {
               href="https://pf.kakao.com/_wxovaM/chat"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 px-3 py-3 sm:px-5 sm:py-2.5 bg-[#FEE500] rounded-sm text-[#1a1a1a] hover:bg-[#f5dc00] transition-all duration-300 flex-1 sm:flex-none font-medium whitespace-nowrap"
+              className="flex items-center justify-center gap-1.5 px-3 py-3 sm:px-5 sm:py-2.5 bg-[#FEE500] rounded-sm text-[#1C1B19] hover:bg-[#f5dc00] transition-all duration-300 flex-1 sm:flex-none font-medium whitespace-nowrap"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="#1a1a1a">
                 <path d="M12 3C6.477 3 2 6.463 2 10.691c0 2.735 1.805 5.136 4.517 6.491-.157.58-.57 2.105-.652 2.432-.1.397.146.392.307.285.126-.084 2.005-1.362 2.82-1.919.64.093 1.3.142 1.975.142h.033c5.523 0 10-3.463 10-7.691S17.523 3 12 3z"/>

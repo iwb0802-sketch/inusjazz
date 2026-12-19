@@ -259,7 +259,7 @@ p.t6 + p.t6 { margin-top: 1em; }
 /* ---------- 사회자 완성형 웨딩 패키지 ---------- */
 .pk-name {
   font-family: var(--font-serif-kr); font-weight: 500; font-size: 20px; line-height: 1.4;
-  letter-spacing: -0.015em; color: #F5EFE6; font-style: normal;
+  letter-spacing: -0.015em; color: #F0EFE9; font-style: normal;
 }
 .pk-title {
   font-family: var(--font-serif-kr); font-weight: 500; font-size: 18px; line-height: 1.4;

@@ -12,7 +12,7 @@ const PACKAGE_TIERS: { key: string; icon: any; name?: string; title?: string; ro
     icon: Crown,
     name: "프리미엄 풀캐스트",
     rows: [{ n: "뮤지컬 4인(5곡) + 피아노 독주 + 주례 없는 사회", p: "950,000원" }],
-    color: "#cba55f",
+    color: "#C9A96E",
     featured: true,
   },
   {
@@ -32,7 +32,7 @@ const PACKAGE_TIERS: { key: string; icon: any; name?: string; title?: string; ro
       { n: "피아노 3중주 + 축가 + 주례 없는 사회", p: "480,000원" },
       { n: "재즈 3중주 + 축가 + 주례 없는 사회", p: "520,000원" },
     ],
-    color: "#c09a7e",
+    color: "#C9A96E",
     featured: false,
   },
   {
@@ -62,7 +62,7 @@ export default function PackageSection() {
   const anim3 = useScrollAnimation();
 
   return (
-    <section id="package" className="relative bg-[#f8f6f3] py-16 sm:py-20 lg:py-24">
+    <section id="package" className="relative bg-[#F7F5F0] py-16 sm:py-20 lg:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div ref={anim1.ref} className={`text-center mb-10 sm:mb-12 fade-up ${anim1.isVisible ? "visible" : ""}`}>
@@ -73,7 +73,7 @@ export default function PackageSection() {
           </span>
           <div className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3">
             <h2
-              className="t2 text-[#1a1a1a]"
+              className="t2 text-[#1C1B19]"
             >
               함께 준비하면 좋은 서비스
             </h2>
@@ -93,7 +93,7 @@ export default function PackageSection() {
         <div ref={anim2.ref} className={`fade-up ${anim2.isVisible ? "visible" : ""} max-w-5xl mx-auto mb-12 sm:mb-16`}>
           <div className="text-center mb-6 sm:mb-8">
             <h3
-              className="t3 text-[#1a1a1a] break-keep"
+              className="t3 text-[#1C1B19] break-keep"
             >
               완성형 <span className="text-[#a8814f]">웨딩 패키지</span>
             </h3>
@@ -112,8 +112,8 @@ export default function PackageSection() {
                 className={`relative rounded-xl overflow-hidden ${tier.featured ? "md:col-span-3" : ""}`}
                 style={
                   tier.featured
-                    ? { background: "#1a1a1a", border: "2px solid #cba55f", boxShadow: "0 8px 28px rgba(203,165,95,0.25)" }
-                    : { background: "#fff", border: "1px solid rgba(212,184,150,0.4)", boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }
+                    ? { background: "#16171C", border: "1px solid rgba(201,169,110,0.40)", boxShadow: "none" }
+                    : { background: "#fff", border: "1px solid #DED9CE", boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }
                 }
               >
                 <div className={`p-5 sm:p-7 ${tier.featured ? "sm:flex sm:items-center sm:gap-8" : ""}`}>
@@ -121,9 +121,9 @@ export default function PackageSection() {
                     <div className="flex items-center gap-2 mb-1.5">
                       <div
                         className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
-                        style={{ background: tier.featured ? "rgba(203,165,95,0.18)" : `${tier.color}1f` }}
+                        style={{ background: tier.featured ? "#F7F5F0" : `${tier.color}1f` }}
                       >
-                        <tier.icon size={16} style={{ color: tier.featured ? "#e0c188" : tier.color }} />
+                        <tier.icon size={16} style={{ color: tier.featured ? "#5BBCB4" : tier.color }} />
                       </div>
                       {!tier.featured && tier.title && (
                         <h4 className="pk-title break-keep">{tier.title}</h4>
@@ -136,7 +136,7 @@ export default function PackageSection() {
                     )}
                   </div>
 
-                  <div className={`mt-3.5 rounded-lg overflow-hidden ${tier.featured ? "sm:mt-0 sm:flex-1" : ""}`} style={{ border: tier.featured ? "1px solid rgba(203,165,95,0.35)" : "1px solid rgba(212,184,150,0.35)" }}>
+                  <div className={`mt-3.5 rounded-lg overflow-hidden ${tier.featured ? "sm:mt-0 sm:flex-1" : ""}`} style={{ border: tier.featured ? "1px solid rgba(240,239,233,0.10)" : "1px solid rgba(240,239,233,0.10)" }}>
                     {tier.rows.map((r, i) => (
                       <div
                         key={r.n}
@@ -144,8 +144,8 @@ export default function PackageSection() {
                         style={{
                           background: tier.featured
                             ? i % 2 === 0 ? "rgba(255,255,255,0.04)" : "transparent"
-                            : i % 2 === 0 ? "rgba(212,184,150,0.08)" : "#fff",
-                          borderTop: i === 0 ? "none" : tier.featured ? "1px solid rgba(255,255,255,0.08)" : "1px solid rgba(212,184,150,0.3)",
+                            : i % 2 === 0 ? "#F7F5F0" : "#fff",
+                          borderTop: i === 0 ? "none" : tier.featured ? "1px solid rgba(255,255,255,0.08)" : "1px solid rgba(240,239,233,0.10)",
                         }}
                       >
                         <span
@@ -155,7 +155,7 @@ export default function PackageSection() {
                         </span>
                         <span
                           className="t4 pk-price"
-                          style={{ color: tier.featured ? "#e0c188" : "#a8814f" }}
+                          style={{ color: tier.featured ? "#C9A96E" : "#a8814f" }}
                         >
                           {r.p}
                         </span>
@@ -184,9 +184,9 @@ export default function PackageSection() {
               rel="noopener noreferrer"
               className="b1 group flex items-center justify-center gap-1.5 w-full sm:w-auto rounded-lg px-5 py-3.5 transition-all duration-300 hover:-translate-y-[2px]"
               style={{
-                background: "linear-gradient(135deg,#e0c188,#cba55f)",
-                color: "#1a1a1a",
-                boxShadow: "0 6px 18px rgba(203,165,95,0.28)",
+                background: "none",
+                color: "#1C1B19",
+                boxShadow: "none",
               }}
             >
               <span className="whitespace-nowrap">패키지 문의하기</span>
@@ -209,18 +209,18 @@ export default function PackageSection() {
                   className="group relative overflow-hidden bg-white rounded-sm p-5 text-center transition-all duration-400 hover:-translate-y-0.5"
                   style={
                     item.isNew
-                      ? { border: "1px solid rgba(91,181,162,0.38)", boxShadow: "0 2px 12px rgba(91,181,162,0.12)" }
-                      : { border: "1px solid rgba(212,184,150,0.22)", boxShadow: "0 2px 10px rgba(212,184,150,0.06)" }
+                      ? { border: "1px solid #DED9CE", boxShadow: "none" }
+                      : { border: "1px solid #DED9CE", boxShadow: "none" }
                   }
                 >
                   <div
                     className="absolute top-0 left-0 right-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-400"
-                    style={{ background: "linear-gradient(90deg, transparent, #d4b896, transparent)" }}
+                    style={{ background: "rgba(240,239,233,0.10)" }}
                   />
                   {item.isNew && (
                     <span
                       className="t8 absolute top-2 right-2 px-1.5 py-[3px] rounded-full"
-                      style={{ background: "#a8814f", color: "#fff", boxShadow: "0 2px 6px rgba(168,129,79,0.35)" }}
+                      style={{ background: "#5BBCB4", color: "#0D0E12", boxShadow: "none" }}
                     >
                       NEW
                     </span>
@@ -229,12 +229,12 @@ export default function PackageSection() {
                     className="w-10 h-10 mx-auto mb-3 rounded-full flex items-center justify-center transition-all duration-300 group-hover:scale-110"
                     style={{
                       background: item.isNew
-                        ? "linear-gradient(145deg, rgba(91,181,162,0.18), rgba(91,181,162,0.07))"
-                        : "linear-gradient(145deg, rgba(212,184,150,0.15), rgba(212,184,150,0.06))",
-                      border: item.isNew ? "1px solid rgba(91,181,162,0.3)" : "1px solid rgba(212,184,150,0.25)",
+                        ? "rgba(91,188,180,0.12)"
+                        : "#F7F5F0",
+                      border: item.isNew ? "1px solid rgba(91,188,180,0.3)" : "1px solid rgb(222,217,206)",
                     }}
                   >
-                    <Icon size={18} style={{ color: item.isNew ? "#a8814f" : "#d4b896" }} />
+                    <Icon size={18} style={{ color: item.isNew ? "#a8814f" : "#C9A96E" }} />
                   </div>
                   <p className="t7 text-[#333] break-keep">{item.label}</p>
                 </a>

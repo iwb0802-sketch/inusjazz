@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X, FileEdit, Users, Sparkles, CheckCircle2, Lock, ChevronDown } from "lucide-react";
 
-const GOLD = "#d6b16b";
+const GOLD = "#C9A96E";
 
 interface Props {
   isOpen: boolean;
@@ -75,8 +75,8 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
       <div
         className="relative w-full max-w-2xl flex flex-col"
         style={{
-          background: "linear-gradient(160deg, #141414 0%, #0d0d0d 100%)",
-          border: "1px solid rgba(214,177,107,0.2)",
+          background: "linear-gradient(160deg, #0D0E12 0%, #0D0E12 100%)",
+          border: "1px solid rgba(240,239,233,0.10)",
           borderRadius: "12px",
           animation: "fadeInUp 0.35s cubic-bezier(0.23,1,0.32,1)",
           maxHeight: "85vh",
@@ -86,7 +86,7 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
         {/* 헤더 */}
         <div
           className="flex items-center justify-between px-5 sm:px-7 py-4 sm:py-5 flex-shrink-0"
-          style={{ borderBottom: "1px solid rgba(214,177,107,0.12)", background: "#141414", borderRadius: "12px 12px 0 0" }}
+          style={{ borderBottom: "1px solid rgba(240,239,233,0.10)", background: "#16171C", borderRadius: "12px 12px 0 0" }}
         >
           <div>
             <p
@@ -96,14 +96,14 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
               SCRIPT PREVIEW
             </p>
             <h3
-              className="t3 text-white mt-0.5"
+              className="t3 text-[#F0EFE9] mt-0.5"
             >
               대본 제작 과정 맛보기
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-full text-white/50 hover:text-white transition-colors flex-shrink-0"
+            className="w-8 h-8 flex items-center justify-center rounded-full text-[rgba(240,239,233,0.70)] hover:text-[#F0EFE9] transition-colors flex-shrink-0"
             style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)" }}
           >
             <X size={15} />
@@ -113,7 +113,7 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
         <div ref={scrollRef} className="px-5 sm:px-7 py-6 sm:py-8 overflow-y-auto" style={{ WebkitOverflowScrolling: "touch" }}>
           {/* 프로세스 */}
           <p
-            className="t7 text-white/65 mb-5"
+            className="t7 text-[rgba(240,239,233,0.70)] mb-5"
           >
             이너스뮤직의 맞춤 대본은 정형화된 템플릿이 아니라, 두 분의 이야기를 직접 취재해 한 줄 한 줄 새로 씁니다.
           </p>
@@ -125,11 +125,11 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
                 <div
                   key={s.num}
                   className="flex items-start gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-lg"
-                  style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(214,177,107,0.12)" }}
+                  style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(240,239,233,0.10)" }}
                 >
                   <div
                     className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center flex-shrink-0"
-                    style={{ background: "rgba(214,177,107,0.12)", border: "1px solid rgba(214,177,107,0.35)" }}
+                    style={{ background: "rgba(240,239,233,0.06)", border: "1px solid rgba(240,239,233,0.10)" }}
                   >
                     <Icon size={16} style={{ color: GOLD }} />
                   </div>
@@ -141,9 +141,9 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
                       >
                         {s.num}
                       </span>
-                      <p className="t4 text-white">{s.title}</p>
+                      <p className="t4 text-[#F0EFE9]">{s.title}</p>
                     </div>
-                    <p className="t7 text-white/65 mt-1.5">{s.desc}</p>
+                    <p className="t7 text-[rgba(240,239,233,0.70)] mt-1.5">{s.desc}</p>
                   </div>
                 </div>
               );
@@ -153,7 +153,7 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
           {/* 대본 제작 철학 — 균형 */}
           <div
             className="mb-8 sm:mb-10 p-4 sm:p-5 rounded-lg"
-            style={{ background: "rgba(214,177,107,0.05)", border: "1px solid rgba(214,177,107,0.18)" }}
+            style={{ background: "rgba(240,239,233,0.06)", border: "1px solid rgba(240,239,233,0.10)" }}
           >
             <p
               className="t8 mb-2.5"
@@ -161,10 +161,10 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
             >
               참고사항
             </p>
-            <p className="t6 text-white/85 break-keep mb-2.5">
+            <p className="t6 text-[#F0EFE9] break-keep mb-2.5">
               가뜩이나 신경 쓰실 것 많은 두 분을 위해, 예식에 꼭 필요한 핵심사항을 간결하게 파악해 대본에 담습니다.
             </p>
-            <p className="t6 text-white/85 break-keep">
+            <p className="t6 text-[#F0EFE9] break-keep">
               다만 대본에만 과도하게 의존하면 사회자 고유의 개성이 묻힐 수 있죠.
               <br />
               두 분의 스토리는 살리되, 사회자의 텐션과 스타일이 자연스럽게 드러날 수 있도록 균형 있게 대본을 제작합니다.
@@ -180,7 +180,7 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
               BEFORE / AFTER
             </p>
             <h4
-              className="t3 text-white mb-4"
+              className="t3 text-[#F0EFE9] mb-4"
             >
               신랑 입장 멘트, 이렇게 달라집니다
             </h4>
@@ -192,8 +192,8 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
               className="p-4 sm:p-5 rounded-lg"
               style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.08)" }}
             >
-              <span className="t8 caps text-white/65 uppercase">일반 대본</span>
-              <p className="t6 text-white/85 mt-2">
+              <span className="t8 caps text-[rgba(240,239,233,0.70)] uppercase">일반 대본</span>
+              <p className="t6 text-[#F0EFE9] mt-2">
                 "자 그럼 멋진 신랑의 입장이 있겠습니다. 신랑 입장할 때 큰 박수 부탁드립니다. 신랑입장!!!!"
               </p>
             </div>
@@ -202,8 +202,8 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
             <div
               className="relative p-4 sm:p-5 rounded-lg overflow-hidden"
               style={{
-                background: "linear-gradient(135deg, rgba(214,177,107,0.08), rgba(255,255,255,0.02))",
-                border: "1px solid rgba(214,177,107,0.35)",
+                background: "none",
+                border: "1px solid rgba(240,239,233,0.10)",
               }}
             >
               <span
@@ -212,7 +212,7 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
               >
                 이너스 맞춤 대본
               </span>
-              <p className="t6 text-white/85 mt-2">
+              <p className="t6 text-[#F0EFE9] mt-2">
                 "신부는 신랑을 이렇게 말했습니다. '웃을 때마다 해맑게 피어나는 미소가 이 사람의 트레이드마크인데요,{" "}
                 <span className="relative inline">
                   <span className="blur-[5px] select-none">
@@ -230,7 +230,7 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
             </div>
           </div>
 
-          <p className="t7 text-white/65 mt-6 text-center">
+          <p className="t7 text-[rgba(240,239,233,0.70)] mt-6 text-center">
             질문지 답변을 바탕으로 두 분의 스토리가 담긴 완성 대본이 제작됩니다
           </p>
 
@@ -238,7 +238,7 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
             className="mt-5 p-4 sm:p-5 rounded-lg text-center"
             style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)" }}
           >
-            <p className="t7 text-white/65">
+            <p className="t7 text-[rgba(240,239,233,0.70)]">
               스토리를 언급하는 것이 부담스러우신 신랑신부님도 계시죠.{" "}
               <br className="hidden sm:block" />
               미리 말씀만 주시면, 담백하고 정중한 톤으로 대본을 만들어드립니다.
@@ -252,7 +252,7 @@ export default function ScriptPreviewModal({ isOpen, onClose }: Props) {
             className="absolute left-0 right-0 bottom-0 flex justify-center pointer-events-none"
             style={{
               borderRadius: "0 0 12px 12px",
-              background: "linear-gradient(to top, #0d0d0d 20%, rgba(13,13,13,0))",
+              background: "linear-gradient(to top, #0D0E12 20%, rgba(13,13,13,0))",
               paddingTop: "28px",
               paddingBottom: "10px",
             }}

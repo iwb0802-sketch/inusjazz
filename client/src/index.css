@@ -207,11 +207,11 @@ html {
 @keyframes hamburger-pulse {
   0%, 100% {
     transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(91, 181, 162, 0.6);
+    box-shadow: none;
   }
   50% {
     transform: scale(1.12);
-    box-shadow: 0 0 0 8px rgba(91, 181, 162, 0);
+    box-shadow: none;
   }
 }
 
@@ -271,10 +271,10 @@ html {
   align-self: start;
   max-height: calc(100vh - 96px);
   overflow-y: auto;
-  border: 1px solid #BCE8E0;
+  border: 1px solid #DED9CE;
   border-radius: 14px;
-  background: #FBFFFE;
-  box-shadow: 0 10px 28px rgba(19, 36, 59, 0.09);
+  background: #FFFFFF;
+  box-shadow: none;
 }
 
 @media (max-width: 1199px) {
@@ -310,34 +310,34 @@ h1, h2, h3, h4 { text-wrap: balance; }
 
 /* 이벤트 '나머지 구성 보기' 버튼 — 은은한 골드 글로우 (열리면 정지) */
 @keyframes rest-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(212,184,150,0), 0 2px 10px rgba(168,129,79,0.10); }
-  50%      { box-shadow: 0 0 0 5px rgba(212,184,150,0.16), 0 4px 20px rgba(168,129,79,0.28); }
+  0%, 100% { box-shadow: none; }
+  50%      { box-shadow: none; }
 }
 .rest-glow-btn { animation: rest-glow 3.2s ease-in-out infinite; }
 .rest-glow-btn[aria-expanded="true"] { animation: none; }
-@media (prefers-reduced-motion: reduce) { .rest-glow-btn { animation: none; box-shadow: 0 2px 14px rgba(168,129,79,0.22); } }
+@media (prefers-reduced-motion: reduce) { .rest-glow-btn { animation: none; box-shadow: none; } }
 
 /* 후기 '전체 후기·증빙 펼치기' 버튼 — 다크 배경용 은은한 골드 글로우 (열리면 정지) */
 @keyframes proof-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(212,184,150,0), 0 0 12px rgba(212,184,150,0.10); }
-  50%      { box-shadow: 0 0 0 5px rgba(212,184,150,0.10), 0 0 26px rgba(212,184,150,0.30); }
+  0%, 100% { box-shadow: none; }
+  50%      { box-shadow: none; }
 }
 .proof-glow-btn { animation: proof-glow 3.2s ease-in-out infinite; }
 .proof-glow-btn[aria-expanded="true"] { animation: none; }
-@media (prefers-reduced-motion: reduce) { .proof-glow-btn { animation: none; box-shadow: 0 0 16px rgba(212,184,150,0.20); } }
+@media (prefers-reduced-motion: reduce) { .proof-glow-btn { animation: none; box-shadow: none; } }
 
 /* Reading focus — 스크롤 위치에 따라 혜택 항목이 은은하게 활성화 (useReadingFocus가 data-rf-on 부여) */
 [data-rf-on] [data-rf]:not([data-state]) { opacity: 0.6; }
 [data-rf] { transition: opacity 0.55s ease; }
 
 .rf-card {
-  border: 1px solid rgba(212, 184, 150, 0.45);
+  border: 1px solid rgba(240,239,233,0.10);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
   transition: opacity 0.55s ease, border-color 0.6s ease, box-shadow 0.6s ease;
 }
 [data-rf-on] .rf-card[data-state="active"] {
-  border-color: rgba(168, 129, 79, 0.8);
-  box-shadow: 0 14px 30px -14px rgba(168, 129, 79, 0.45);
+  border-color: rgba(91, 188, 180, 0.6);
+  box-shadow: none;
 }
 .rf-card .rf-w::after {
   content: "";
@@ -345,7 +345,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
   height: 1px;
   width: 0;
   margin-top: 6px;
-  background: #a8814f;
+  background: #5BBCB4;
   transition: width 0.6s ease;
 }
 [data-rf-on] .rf-card[data-state="seen"] .rf-w::after { width: 12px; }
@@ -358,8 +358,8 @@ h1, h2, h3, h4 { text-wrap: balance; }
   z-index: -1;
   inset: -5px -8px;
   border-radius: 5px;
-  background: linear-gradient(90deg, rgba(212, 184, 150, 0.24), rgba(212, 184, 150, 0) 85%);
-  box-shadow: inset 2px 0 0 rgba(168, 129, 79, 0.75);
+  background: rgba(240,239,233,0.06);
+  box-shadow: inset 2px 0 0 rgba(91, 188, 180, 0.75);
   opacity: 0;
   transition: opacity 0.5s ease;
 }
@@ -370,4 +370,5 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .rf-row .rf-t { transition: color 0.5s ease; }
 [data-rf-on] .rf-row[data-state="active"] .rf-t { color: #111; }
 
+@import "./brand-tokens.css";
 @import "./typography.css";

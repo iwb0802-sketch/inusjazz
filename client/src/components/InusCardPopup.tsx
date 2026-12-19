@@ -66,19 +66,19 @@ export default function InusCardPopup() {
         <button
           type="button"
           onClick={() => setExpanded(!expanded)}
-          className="t8 flex items-center gap-2 pl-3.5 pr-2.5 py-2 rounded-full border border-[#d9b86c]/50 bg-[#0d0a07]/90 text-[#f0e6c8] backdrop-blur transition hover:border-[#d9b86c]/80 hover:bg-[#0d0a07]"
+          className="t8 flex items-center gap-2 pl-3.5 pr-2.5 py-2 rounded-full border border-[rgba(240,239,233,0.10)] bg-[#0D0E12]/90 text-[#F0EFE9] backdrop-blur transition hover:border-[#5BBCB4]/80 hover:bg-[#0D0E12]"
         >
-          <span className="lbl text-[#9ed4c0] uppercase">NEW</span>
+          <span className="lbl text-[#5BBCB4] uppercase">NEW</span>
           <span>모바일 청첩장</span>
           {expanded
-            ? <ChevronUp size={12} className="text-[#d9b86c]/70" />
-            : <ChevronDown size={12} className="text-[#d9b86c]/70" />
+            ? <ChevronUp size={12} className="text-[#5BBCB4]/70" />
+            : <ChevronDown size={12} className="text-[#5BBCB4]/70" />
           }
         </button>
         <button
           type="button"
           onClick={handleClose}
-          className="relative after:content-[''] after:absolute after:-inset-1 w-7 h-7 flex items-center justify-center rounded-full border border-[#d9b86c]/25 bg-[#0d0a07]/80 text-[#d7ccb4]/60 hover:text-white transition-colors backdrop-blur"
+          className="relative after:content-[''] after:absolute after:-inset-1 w-7 h-7 flex items-center justify-center rounded-full border border-[rgba(240,239,233,0.10)] bg-[#0D0E12]/80 text-[rgba(240,239,233,0.70)] hover:text-[#F0EFE9] transition-colors backdrop-blur"
         >
           <X size={12} />
         </button>
@@ -91,16 +91,16 @@ export default function InusCardPopup() {
         }`}
       >
         <div
-          className="rounded-2xl border border-[#d9b86c]/25 bg-[#0f0c09] shadow-2xl shadow-black/60 overflow-y-auto"
+          className="rounded-2xl border border-[rgba(240,239,233,0.10)] bg-[#0D0E12] shadow-[0_8px_24px_rgba(0,0,0,0.25)]  overflow-y-auto"
           style={{ width: "min(340px, calc(100vw - 2rem))", maxHeight: "calc(100dvh - 7rem)" }}
         >
           {/* 헤더 */}
-          <div className="px-5 pt-5 pb-4 border-b border-[#d9b86c]/12">
-            <p className="lbl lbl-mb uppercase text-[#9ed4c0] mb-1.5">Mobile Invitation</p>
-            <h3 className="t3 text-[#fff4d8]">
+          <div className="px-5 pt-5 pb-4 border-b border-[rgba(240,239,233,0.10)]">
+            <p className="lbl lbl-mb uppercase text-[#5BBCB4] mb-1.5">Mobile Invitation</p>
+            <h3 className="t3 text-[#F0EFE9]">
               이너스뮤직 모바일 청첩장
             </h3>
-            <p className="t7 mt-1.5 text-[#d7ccb4]/75">
+            <p className="t7 mt-1.5 text-[rgba(240,239,233,0.70)]">
               예약 고객님께 제작을 지원해 드립니다.
             </p>
           </div>
@@ -113,8 +113,8 @@ export default function InusCardPopup() {
               "카카오톡 공유 · URL 발송 지원",
             ].map((item) => (
               <div key={item} className="flex items-start gap-2.5">
-                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9ed4c0]" />
-                <p className="t7 text-[#e8dcc1]/85">{item}</p>
+                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#5BBCB4]" />
+                <p className="t7 text-[#F0EFE9]/85">{item}</p>
               </div>
             ))}
           </div>
@@ -126,7 +126,7 @@ export default function InusCardPopup() {
               <img
                 src={POPUP_IMG}
                 alt="모바일 청첩장 미리보기"
-                className="w-full rounded-lg border border-[#d9b86c]/20 object-contain"
+                className="w-full rounded-lg border border-[rgba(240,239,233,0.10)] object-contain"
                 style={{ maxHeight: "320px" }}
               />
             </a>
@@ -134,18 +134,18 @@ export default function InusCardPopup() {
               href={INUSCARD_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="b1 block w-full py-3 text-center rounded-lg border border-[#9ed4c0] bg-[#9ed4c0] text-[#0d2a24] transition hover:bg-[#b2ddd2] hover:border-[#b2ddd2]"
+              className="b1 block w-full py-3 text-center rounded-lg border border-[#5BBCB4] bg-[#5BBCB4]  transition hover:bg-[#5BBCB4]/85 hover:border-[#5BBCB4] text-[#0D0E12]"
             >
               모바일 청첩장 보러가기
             </a>
           </div>
 
           {/* 하단 */}
-          <div className="t7 flex justify-between px-5 pb-4 text-[#d7ccb4]/45">
-            <button type="button" onClick={handleCloseTodayOff} className="relative after:content-[''] after:absolute after:-inset-y-2.5 after:-inset-x-1 hover:text-[#d7ccb4]/70 transition-colors">
+          <div className="t7 flex justify-between px-5 pb-4 text-[rgba(240,239,233,0.70)]">
+            <button type="button" onClick={handleCloseTodayOff} className="relative after:content-[''] after:absolute after:-inset-y-2.5 after:-inset-x-1 hover:text-[rgba(240,239,233,0.70)] transition-colors">
               오늘 하루 보지 않기
             </button>
-            <button type="button" onClick={handleClose} className="relative after:content-[''] after:absolute after:-inset-y-2.5 after:-inset-x-1 hover:text-[#d7ccb4]/70 transition-colors">
+            <button type="button" onClick={handleClose} className="relative after:content-[''] after:absolute after:-inset-y-2.5 after:-inset-x-1 hover:text-[rgba(240,239,233,0.70)] transition-colors">
               닫기
             </button>
           </div>

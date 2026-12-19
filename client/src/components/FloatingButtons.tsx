@@ -34,17 +34,17 @@ export default function FloatingButtons() {
       >
         <button
           onClick={() => document.getElementById("mc")?.scrollIntoView({ behavior: "smooth" })}
-          className={`${enable} ${base} bg-[#0d0d0d]/95 backdrop-blur-sm border border-[#d4b896]/30 text-white/85 hover:bg-[#161616] hover:border-[#d4b896]/60`}
+          className={`${enable} ${base} bg-[#0D0E12]/95 backdrop-blur-sm border border-[rgba(240,239,233,0.10)] text-[#F0EFE9] hover:bg-[#16171C] hover:border-[#5BBCB4]/60`}
         >
-          <Mic2 className="max-[379px]:hidden w-4 h-4 text-[#d4b896]" strokeWidth={1.5} />
+          <Mic2 className="max-[379px]:hidden w-4 h-4 text-[#5BBCB4]" strokeWidth={1.5} />
           <span className="whitespace-nowrap">사회자 선택</span>
         </button>
 
         <Link
           href="/schedule"
-          className={`${enable} ${base} bg-[#0d0d0d]/95 backdrop-blur-sm border border-[#d4b896]/30 text-white/85 hover:bg-[#161616] hover:border-[#d4b896]/60`}
+          className={`${enable} ${base} bg-[#0D0E12]/95 backdrop-blur-sm border border-[rgba(240,239,233,0.10)] text-[#F0EFE9] hover:bg-[#16171C] hover:border-[#5BBCB4]/60`}
         >
-          <CalendarCheck className="max-[379px]:hidden w-4 h-4 text-[#d4b896]" strokeWidth={1.5} />
+          <CalendarCheck className="max-[379px]:hidden w-4 h-4 text-[#5BBCB4]" strokeWidth={1.5} />
           <span className="whitespace-nowrap">날짜 확인</span>
         </Link>
 
@@ -52,7 +52,7 @@ export default function FloatingButtons() {
           href="https://pf.kakao.com/_wxovaM/chat"
           target="_blank"
           rel="noopener noreferrer"
-          className={`${enable} ${base} bg-[#5BB5A2] text-[#0d0e12] hover:bg-[#4da393]`}
+          className={`${enable} ${base} bg-[#5BBCB4]  hover:bg-[#4da393] text-[#0D0E12]`}
         >
           <MessageCircle className="max-[379px]:hidden w-4 h-4" strokeWidth={1.5} />
           <span className="whitespace-nowrap">카카오톡 상담</span>

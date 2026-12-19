@@ -25,8 +25,8 @@ export default function PricingSection() {
   const anim4 = useScrollAnimation();
 
   return (
-    <section id="pricing" className="relative bg-[#f8f6f3] pt-20 sm:pt-24 pb-10 sm:pb-12">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-16" style={{ background: "linear-gradient(180deg, #1a1a1a 0%, #f8f6f3 100%)" }} />
+    <section id="pricing" className="relative bg-[#F7F5F0] pt-20 sm:pt-24 pb-10 sm:pb-12">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-16" style={{ background: "transparent" }} />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div ref={anim1.ref} className={`text-center mb-10 sm:mb-12 fade-up ${anim1.isVisible ? "visible" : ""}`}>
@@ -36,12 +36,12 @@ export default function PricingSection() {
             WEDDING MC PRICING
           </span>
           <h2
-            className="t2 mt-4 text-[#1a1a1a]"
+            className="t2 mt-4 text-[#1C1B19]"
           >
             사회자 <span className="text-[#a8814f]">가격 안내</span>
           </h2>
           <p
-            className="t6 mt-3 text-[#6b6358] break-keep"
+            className="t6 mt-3 text-[#5E5D59] break-keep"
           >
             구성과 금액을 투명하게 안내드립니다.
           </p>
@@ -52,12 +52,12 @@ export default function PricingSection() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
 
             {/* 지정 배정 */}
-            <div className="relative bg-white border-2 border-[#d4b896]/40 rounded-sm overflow-hidden">
+            <div className="relative bg-white border-2 border-[#DED9CE] rounded-sm overflow-hidden">
               {/* Badge */}
-              <div className="bg-[#1a1a1a] py-4 px-6 flex items-center justify-center gap-3">
-                <UserCheck size={20} className="text-[#d4b896]" />
+              <div className="bg-[#16171C] py-4 px-6 flex items-center justify-center gap-3">
+                <UserCheck size={20} className="text-[#5BBCB4]" />
                 <span
-                  className="t3 text-white"
+                  className="t3 text-[#F0EFE9]"
                 >
                   사회자 지정 배정
                 </span>
@@ -66,7 +66,7 @@ export default function PricingSection() {
               <div className="p-6 sm:p-8">
                 {/* Price Range */}
                 <div className="text-center mb-6">
-                  <p className="n2 text-[#1a1a1a] break-keep">
+                  <p className="n2 text-[#1C1B19] break-keep">
                     <span className="whitespace-nowrap">160,000<span className="text-[#666]"><span className="won">원</span></span></span>
                     <span className="text-[#ccc] mx-1.5">~</span>
                     <span className="whitespace-nowrap">250,000<span className="text-[#666]"><span className="won">원</span></span></span>
@@ -80,7 +80,7 @@ export default function PricingSection() {
                 </div>
                 <div className="space-y-3 mb-8">
                   {PRICE_TIERS.filter((t) => t.designated).map((t) => (
-                    <div key={t.id} className="flex items-center justify-between py-3 border-b border-[#f0ece7]">
+                    <div key={t.id} className="flex items-center justify-between py-3 border-b border-[#DED9CE]">
                       <div className="flex items-center gap-2">
                         {t.id === "signature" ? (
                           <Crown size={14} className="text-[#c9a961]" />
@@ -90,7 +90,7 @@ export default function PricingSection() {
                         <span className="t4 text-[#333]">{t.name}</span>
                       </div>
                       <span className="flex items-baseline gap-1.5">
-                        <span className="n3 text-[#1a1a1a]">{won(t.list)}</span>
+                        <span className="n3 text-[#1C1B19]">{won(t.list)}</span>
                       </span>
                     </div>
                   ))}
@@ -115,12 +115,12 @@ export default function PricingSection() {
             </div>
 
             {/* 랜덤 배정 */}
-            <div className="relative bg-white border border-[#e8e4df] rounded-sm overflow-hidden">
+            <div className="relative bg-white border border-[#DED9CE] rounded-sm overflow-hidden">
               {/* Badge */}
-              <div className="bg-[#efe8dd] py-4 px-6 flex items-center justify-center gap-3">
+              <div className="bg-[#F7F5F0] py-4 px-6 flex items-center justify-center gap-3">
                 <Shuffle size={20} className="text-[#a8814f]" />
                 <span
-                  className="t3 text-[#1a1a1a]"
+                  className="t3 text-[#1C1B19]"
                 >
                   사회자 랜덤 배정
                 </span>
@@ -129,26 +129,26 @@ export default function PricingSection() {
               <div className="p-6 sm:p-8">
                 {/* Price */}
                 <div className="text-center mb-6">
-                  <p className="n2 text-[#1a1a1a] whitespace-nowrap">
+                  <p className="n2 text-[#1C1B19] whitespace-nowrap">
                     {RANDOM_TIER.list.toLocaleString("ko-KR")}<span className="text-[#666]"><span className="won">원</span></span>
                   </p>
                 </div>
 
                 {/* Features */}
                 <div className="space-y-4 mb-8">
-                  <div className="flex items-start gap-3 py-3 border-b border-[#f0ece7]">
+                  <div className="flex items-start gap-3 py-3 border-b border-[#DED9CE]">
                     <Check size={16} className="text-[#a8814f] flex-shrink-0 mt-0.5" />
                     <span className="t7 text-[#555]">3가지 등급의 사회자 중 1인 자동 배정</span>
                   </div>
-                  <div className="flex items-start gap-3 py-3 border-b border-[#f0ece7]">
+                  <div className="flex items-start gap-3 py-3 border-b border-[#DED9CE]">
                     <Check size={16} className="text-[#a8814f] flex-shrink-0 mt-0.5" />
                     <span className="t7 text-[#555]">예식 전주 금요일 배정</span>
                   </div>
-                  <div className="flex items-start gap-3 py-3 border-b border-[#f0ece7]">
+                  <div className="flex items-start gap-3 py-3 border-b border-[#DED9CE]">
                     <Check size={16} className="text-[#a8814f] flex-shrink-0 mt-0.5" />
                     <span className="t7 text-[#555]">안정적인 진행</span>
                   </div>
-                  <div className="flex items-start gap-3 py-3 border-b border-[#f0ece7]">
+                  <div className="flex items-start gap-3 py-3 border-b border-[#DED9CE]">
                     <Check size={16} className="text-[#d4b896] flex-shrink-0 mt-0.5" />
                     <span className="t7 text-[#888] italic">사전 질문지·정보체크지 및 맞춤형 대본제작은 지정 사회자 선택시 제공</span>
                   </div>
@@ -169,9 +169,9 @@ export default function PricingSection() {
             ref={anim4.ref}
             className={`mt-10 sm:mt-14 scroll-mt-20 rounded-sm px-6 sm:px-10 lg:px-14 py-10 sm:py-16 fade-up ${anim4.isVisible ? "visible" : ""}`}
             style={{
-              background: "linear-gradient(160deg,#181512,#0f0f0f)",
-              border: "1px solid rgba(212,184,150,0.45)",
-              boxShadow: "0 14px 40px rgba(0,0,0,0.14)",
+              background: "#16171C",
+              border: "1px solid rgb(222,217,206)",
+              boxShadow: "none",
             }}
           >
             <div className="text-center">
@@ -188,14 +188,14 @@ export default function PricingSection() {
               <p className="t7 mt-3 text-white/65 break-keep">
                 계약부터 예식 당일까지, 이너스뮤직이 책임으로 약속드립니다
               </p>
-              <div className="mx-auto mt-5 h-px w-10 bg-[#d4b896]/70" />
+              <div className="mx-auto mt-5 h-px w-10 bg-[rgba(240,239,233,0.10)]" />
             </div>
 
             <div className="mt-9 sm:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 md:gap-y-12 lg:gap-y-0">
               {PROMISES.map((p, i) => (
                 <div
                   key={p.t}
-                  className={`flex items-start gap-5 md:block md:text-center py-6 md:py-0 md:px-8 lg:px-6 border-t border-[#d4b896]/20 first:border-t-0 first:pt-0 last:pb-0 md:border-t-0 ${i % 2 === 1 ? "md:border-l md:border-[#d4b896]/20" : ""} lg:border-l lg:border-[#d4b896]/20 lg:first:border-l-0`}
+                  className={`flex items-start gap-5 md:block md:text-center py-6 md:py-0 md:px-8 lg:px-6 border-t border-[#DED9CE] first:border-t-0 first:pt-0 last:pb-0 md:border-t-0 ${i % 2 === 1 ? "md:border-l md:border-[#DED9CE]" : ""} lg:border-l lg:border-[#DED9CE] lg:first:border-l-0`}
                 >
                   <div className="w-[92px] md:w-auto flex-shrink-0">
                     <p
@@ -238,16 +238,16 @@ export default function PricingSection() {
 
           {/* 출장비 안내 */}
           <div className="mt-10 sm:mt-12 mx-auto max-w-md">
-            <div className="t4 flex items-center justify-center gap-2 text-[#1a1a1a]">
+            <div className="t4 flex items-center justify-center gap-2 text-[#1C1B19]">
               <MapPin size={15} className="text-[#a8814f] flex-shrink-0" />
               출장비 안내
             </div>
             <p className="t7 mt-1.5 text-center text-[#999]">사회자 1인 기준 · 부가세 포함</p>
-            <ul className="mt-4 rounded-lg bg-white border border-[#ece7e0] divide-y divide-[#f0ece7]">
+            <ul className="mt-4 rounded-lg bg-white border border-[#DED9CE] divide-y divide-[#DED9CE]">
               {TRAVEL_AREAS.filter((a) => a.fee !== null).map((a) => (
                 <li key={a.id} className="n3 flex items-center justify-between gap-4 px-4 sm:px-5 py-3">
                   <span className="text-[#555] break-keep">{a.label}</span>
-                  <span className="text-[#1a1a1a] font-semibold whitespace-nowrap">
+                  <span className="text-[#1C1B19] font-semibold whitespace-nowrap">
                     {a.fee === 0 ? "추가 비용 없음" : won(a.fee as number)}
                   </span>
                 </li>

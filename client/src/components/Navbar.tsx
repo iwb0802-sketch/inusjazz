@@ -61,7 +61,7 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-[#0d0d0d]/95 backdrop-blur-md shadow-lg"
+          ? "bg-[#0D0E12]/95 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.25)]"
           : "bg-transparent"
       }`}
     >
@@ -70,7 +70,7 @@ export default function Navbar() {
           {/* Logo */}
           <a href="#hero" className="flex items-center gap-2">
             <span
-              className="text-xl lg:text-2xl tracking-[0.2em] text-white"
+              className="text-xl lg:text-2xl tracking-[0.2em] text-[#F0EFE9]"
               style={{ fontFamily: "var(--font-display-en)", fontWeight: 600 }}
             >
               INUSMUSIC
@@ -83,7 +83,7 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className="b3 text-white/85 hover:text-white transition-colors duration-300"
+                className="b3 text-[#F0EFE9] hover:text-[#F0EFE9] transition-colors duration-300"
               >
                 {link.label}
               </a>
@@ -93,7 +93,7 @@ export default function Navbar() {
             <div className="relative" ref={dropdownRef}>
               <button
                 onClick={() => setServiceOpen(!serviceOpen)}
-                className="b3 flex items-center gap-1 text-white/85 hover:text-white transition-colors duration-300"
+                className="b3 flex items-center gap-1 text-[#F0EFE9] hover:text-[#F0EFE9] transition-colors duration-300"
               >
                 서비스
                 <ChevronDown
@@ -104,7 +104,7 @@ export default function Navbar() {
 
               {/* 드롭다운 패널 */}
               <div
-                className={`absolute top-full right-0 mt-2 w-44 bg-[#161616] border border-white/10 rounded-sm shadow-xl transition-all duration-200 origin-top ${
+                className={`absolute top-full right-0 mt-2 w-44 bg-[#16171C] border border-[rgba(240,239,233,0.10)] rounded-sm shadow-[0_8px_24px_rgba(0,0,0,0.25)] transition-all duration-200 origin-top ${
                   serviceOpen
                     ? "opacity-100 scale-y-100 pointer-events-auto"
                     : "opacity-0 scale-y-95 pointer-events-none"
@@ -117,13 +117,13 @@ export default function Navbar() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setServiceOpen(false)}
-                    className="b3 flex items-center gap-1.5 px-4 py-3 text-white/85 hover:text-white hover:bg-white/5 transition-colors duration-200 border-b border-white/5 last:border-0"
+                    className="b3 flex items-center gap-1.5 px-4 py-3 text-[#F0EFE9] hover:text-[#F0EFE9] hover:bg-white/5 transition-colors duration-200 border-b border-[rgba(240,239,233,0.10)] last:border-0"
                   >
                     <span>{item.label}</span>
                     {item.isNew && (
                       <span
                         className="t8 px-1.5 py-[3px] rounded-full"
-                        style={{ background: "#5BB5A2", color: "#0d0d0d" }}
+                        style={{ background: "#5BBCB4", color: "#0D0E12" }}
                       >
                         NEW
                       </span>
@@ -137,7 +137,7 @@ export default function Navbar() {
               href="https://pf.kakao.com/_wxovaM/chat"
               target="_blank"
               rel="noopener noreferrer"
-              className="b1 ml-4 px-5 py-2.5 bg-[#5BB5A2] text-[#0d0e12] rounded-sm hover:bg-[#4da393] transition-colors duration-300"
+              className="b1 ml-4 px-5 py-2.5 bg-[#5BBCB4]  rounded-sm hover:bg-[#4da393] transition-colors duration-300 text-[#0D0E12]"
             >
               상담하기
             </a>
@@ -145,7 +145,7 @@ export default function Navbar() {
 
           {/* Mobile Hamburger */}
           <button
-            className={`lg:hidden relative p-2.5 rounded-full bg-[#5BB5A2]/90 text-white transition-all duration-300 ${showPulse ? "animate-[hamburger-pulse_1s_ease-in-out_3]" : ""}`}
+            className={`lg:hidden relative p-2.5 rounded-full bg-[#5BBCB4]/90 text-[#F0EFE9] transition-all duration-300 ${showPulse ? "animate-[hamburger-pulse_1s_ease-in-out_3]" : ""}`}
             onClick={() => {
               const next = !mobileOpen;
               setMobileOpen(next);
@@ -164,7 +164,7 @@ export default function Navbar() {
           mobileOpen ? "max-h-[80vh] opacity-100 overflow-y-auto" : "max-h-0 opacity-0 overflow-hidden"
         }`}
       >
-        <div className="bg-[#0d0d0d] backdrop-blur-md px-4 pb-6 pt-2 space-y-1">
+        <div className="bg-[#0D0E12] px-4 pb-6 pt-2 space-y-1">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -173,17 +173,17 @@ export default function Navbar() {
                 setMobileOpen(false);
                 window.dispatchEvent(new Event("mobile-menu-close"));
               }}
-              className="b3 block py-3 text-white/85 hover:text-white transition-colors border-b border-white/5"
+              className="b3 block py-3 text-[#F0EFE9] hover:text-[#F0EFE9] transition-colors border-b border-[rgba(240,239,233,0.10)]"
             >
               {link.label}
             </a>
           ))}
 
           {/* 모바일 서비스 아코디언 */}
-          <div className="border-b border-white/5">
+          <div className="border-b border-[rgba(240,239,233,0.10)]">
             <button
               onClick={() => setMobileServiceOpen(!mobileServiceOpen)}
-              className="b3 flex items-center justify-between w-full py-3 text-white/85 hover:text-white transition-colors"
+              className="b3 flex items-center justify-between w-full py-3 text-[#F0EFE9] hover:text-[#F0EFE9] transition-colors"
             >
               서비스
               <ChevronDown
@@ -202,13 +202,13 @@ export default function Navbar() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="b3 flex items-center gap-1.5 pl-4 py-2.5 text-white/85 hover:text-white transition-colors"
+                  className="b3 flex items-center gap-1.5 pl-4 py-2.5 text-[#F0EFE9] hover:text-[#F0EFE9] transition-colors"
                 >
                   <span>{item.label}</span>
                   {item.isNew && (
                     <span
                       className="t8 px-1.5 py-[3px] rounded-full"
-                      style={{ background: "#5BB5A2", color: "#0d0d0d" }}
+                      style={{ background: "#5BBCB4", color: "#0D0E12" }}
                     >
                       NEW
                     </span>
@@ -222,7 +222,7 @@ export default function Navbar() {
             href="https://pf.kakao.com/_wxovaM/chat"
             target="_blank"
             rel="noopener noreferrer"
-            className="b1 block mt-4 text-center py-3 bg-[#5BB5A2] text-[#0d0e12] rounded-sm"
+            className="b1 block mt-4 text-center py-3 bg-[#5BBCB4]  rounded-sm text-[#0D0E12]"
           >
             카카오톡 상담
           </a>

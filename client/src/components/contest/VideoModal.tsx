@@ -33,13 +33,13 @@ export default function VideoModal({ videoId, name, onClose }: VideoModalProps) 
         <div className="flex items-center justify-between mb-2 px-1">
           <span
             className="t7"
-            style={{ color: "#d6b16b" }}
+            style={{ color: "#C9A96E" }}
           >
             {name} 사회자 영상
           </span>
           <button
             onClick={onClose}
-            className="w-9 h-9 flex items-center justify-center rounded-full text-white/70 hover:text-white transition-colors"
+            className="w-9 h-9 flex items-center justify-center rounded-full text-[rgba(240,239,233,0.70)] hover:text-[#F0EFE9] transition-colors"
             style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)" }}
             aria-label="닫기"
           >

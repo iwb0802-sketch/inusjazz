@@ -24,23 +24,23 @@ export default function ProfileModal({ url, onClose }: ProfileModalProps) {
   return (
     <div
       className="fixed inset-0 z-[300] flex flex-col"
-      style={{ background: "#0b0b0b" }}
+      style={{ background: "#0D0E12" }}
       onClick={onClose}
     >
       <div
         className="flex items-center justify-between px-4 py-3 flex-shrink-0"
-        style={{ borderBottom: "1px solid rgba(214,177,107,0.2)", background: "rgba(11,11,11,0.98)" }}
+        style={{ borderBottom: "1px solid rgba(240,239,233,0.10)", background: "rgba(11,11,11,0.98)" }}
         onClick={(e) => e.stopPropagation()}
       >
         <span
           className="t7"
-          style={{ color: "#d6b16b" }}
+          style={{ color: "#C9A96E" }}
         >
           INUS MUSIC PROFILE
         </span>
         <button
           onClick={onClose}
-          className="w-9 h-9 flex items-center justify-center rounded-full text-white/70 hover:text-white transition-colors"
+          className="w-9 h-9 flex items-center justify-center rounded-full text-[rgba(240,239,233,0.70)] hover:text-[#F0EFE9] transition-colors"
           style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)" }}
           aria-label="닫기"
         >
@@ -50,20 +50,20 @@ export default function ProfileModal({ url, onClose }: ProfileModalProps) {
 
       <div className="flex-1 relative" onClick={(e) => e.stopPropagation()}>
         {!loaded && (
-          <div className="absolute inset-0 flex items-center justify-center" style={{ background: "#0b0b0b" }}>
+          <div className="absolute inset-0 flex items-center justify-center" style={{ background: "#0D0E12" }}>
             <div style={{ textAlign: "center" }}>
               <div
                 style={{
                   width: 40,
                   height: 40,
-                  border: "2px solid rgba(214,177,107,0.2)",
-                  borderTop: "2px solid #d6b16b",
+                  border: "2px solid rgba(240,239,233,0.10)",
+                  borderTop: "2px solid rgba(240,239,233,0.10)",
                   borderRadius: "50%",
                   animation: "spin 0.8s linear infinite",
                   margin: "0 auto 16px",
                 }}
               />
-              <p className="t7" style={{ color: "rgba(214,177,107,0.6)" }}>
+              <p className="t7" style={{ color: "#8A8B93" }}>
                 LOADING
               </p>
             </div>

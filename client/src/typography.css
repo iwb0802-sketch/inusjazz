@@ -315,14 +315,25 @@ html[data-has-bar] body { padding-bottom: calc(var(--inus-bar-h, 0px) + 24px); }
 /* 허브 /mc: 마지막 CTA 섹션 자체 하단 여백(py-28)이 바보다 커서 body 여백이 필요 없다 (밝은 띠 방지) */
 html[data-has-bar] body:has(.mc-page) { padding-bottom: 0; }
 
-/* ---------- 사회자 첫 카드 안내 말풍선 (모바일): 재생 버튼 바로 아래, 카드 안쪽으로 배치 → 위쪽 '등급별 가격 보기' 링크를 가리지 않음 ---------- */
+/* ---------- 사회자 첫 카드 안내 말풍선: 카드 위쪽(기존 위치) + 위 요소와 겹치지 않도록 여백 확보, 꼬리는 재생 버튼 중앙에 정렬 ---------- */
+.mc-tip-tail { right: 15px !important; }
 @media (max-width: 639px) {
-  .mc-tip {
-    bottom: auto !important; top: calc(100% + 8px) !important; right: 0 !important;
-    max-width: 148px !important; white-space: normal;
-  }
-  .mc-tip-tail {
-    top: auto !important; bottom: 100% !important; right: 12px !important;
-    border-top: 0 !important; border-bottom: 5px solid rgba(8,8,8,0.88) !important;
-  }
+  .mc-grid { padding-top: 40px; }
+  .mc-tip { max-width: calc(50vw - 28px) !important; white-space: normal; }
+  .mc-tip-tail { right: 13px !important; }
 }
+
+/* ---------- 사회자 스타일 필터 칩: 크기 통일, 모바일 3+2 균형 배치, 넓은 화면 한 줄 ---------- */
+.mc-filter-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; }
+.mc-filter-chip { min-height: 44px; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+.mc-filter-chip[aria-pressed="true"] { font-weight: 600; }
+@media (max-width: 559px) {
+  .mc-filter-chips { max-width: 360px; margin: 0 auto; }
+  .mc-filter-chip { width: calc((100% - 16px) / 3); padding: 0 8px; }
+}
+@media (min-width: 560px) {
+  .mc-filter-chips { flex-wrap: nowrap; gap: 10px; }
+  .mc-filter-chip { min-width: 96px; }
+}
+.proof-bar { transition: width 1.1s cubic-bezier(0.23,1,0.32,1) 0.25s; }
+@media (prefers-reduced-motion: reduce) { .proof-bar { transition: none; } }

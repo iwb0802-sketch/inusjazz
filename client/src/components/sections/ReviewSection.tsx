@@ -170,8 +170,8 @@ export default function ReviewSection() {
                 </span>
                 <span className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.07)" }}>
                   <span
-                    className="block h-full rounded-full"
-                    style={{ width: `${(img.count / maxCount) * 100}%`, background: "none" }}
+                    className="proof-bar block h-full rounded-full"
+                    style={{ width: anim1.isVisible ? `${(img.count / maxCount) * 100}%` : "0%", background: GOLD }}
                   />
                 </span>
                 <span className="t7 w-12 shrink-0 text-right tabular-nums" style={{ color: GOLD }}>
@@ -522,7 +522,7 @@ export default function ReviewSection() {
                     className="t8 inline-flex items-center justify-center gap-1.5 mt-1.5 w-full px-2 py-2 rounded-md transition-all duration-300 break-keep text-center"
                     style={{
                       color: "#1C1B19",
-                      background: "none",
+                      background: GOLD,
                       boxShadow: "none",
                     }}
                     onMouseEnter={(e) => {
@@ -635,7 +635,7 @@ export default function ReviewSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="b1 inline-flex items-center gap-2 px-5 py-2.5 text-[#1C1B19] rounded-sm transition-all duration-300 break-keep text-center"
-                style={{ background: "none", boxShadow: "none" }}
+                style={{ background: GOLD, boxShadow: "none" }}
               >
                 {lightbox.linkLabel}
                 <ExternalLink size={14} />

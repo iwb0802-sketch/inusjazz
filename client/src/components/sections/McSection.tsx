@@ -658,14 +658,14 @@ export default function McSection() {
             </p>
 
             <div className="relative mt-8">
-              <div className="mc-filter-chips flex flex-wrap justify-center gap-2">
+              <div className="mc-filter-chips" role="group" aria-label="사회자 스타일 필터">
                 {STYLE_FILTERS.map((filter) => (
                   <button
                     key={filter}
                     type="button"
                     onClick={() => handleFilterChange(filter)}
                     aria-pressed={activeFilter === filter}
-                    className={`b2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full transition-all duration-300 border ${
+                    className={`mc-filter-chip b2 rounded-full transition-all duration-300 border ${
                       activeFilter === filter
                         ? "bg-[#5BBCB4] border-[#5BBCB4] text-[#0D0E12]"
                         : "bg-transparent border-[rgba(240,239,233,0.25)] text-[#F0EFE9] hover:border-[#5BBCB4] hover:text-[#F0EFE9]"
@@ -762,7 +762,7 @@ export default function McSection() {
           </div>
 
           {/* Grid Layout */}
-          <div className="flex flex-wrap justify-start lg:justify-center gap-4 sm:gap-6">
+          <div className="mc-grid flex flex-wrap justify-start lg:justify-center gap-4 sm:gap-6">
             {visibleMcs.map((mc, mcIndex) => (
               <div
                 key={mc.name}

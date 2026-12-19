@@ -115,7 +115,7 @@ export default function RankingModal({ monthHearts, monthLabel, rankChange, onCl
                 <div key={row.name} className="flex items-center gap-3 px-3 py-2 rounded-xl bg-white/[0.03]">
                   <span
                     className={`t8 w-6 h-6 flex items-center justify-center rounded-full shrink-0 ${
-                      i === 0 ? "bg-[#5BB5A2] text-black" : "bg-white/10 text-white/65"
+                      i === 0 ? "bg-[#5BBCB4] text-black" : "bg-white/10 text-white/65"
                     }`}
                   >
                     {i + 1}

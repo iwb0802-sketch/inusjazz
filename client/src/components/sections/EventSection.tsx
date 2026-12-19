@@ -182,7 +182,7 @@ export default function EventSection() {
             }}
           >
             <span
-              className="t7 text-[#d4b896]"
+              className="t7 text-[#C9A96E]"
             >
               WITH YOUR RESERVATION
             </span>

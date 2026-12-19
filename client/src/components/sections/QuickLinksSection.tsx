@@ -34,7 +34,7 @@ export default function QuickLinksSection() {
               <Video size={22} className="text-[#5BBCB4] group-hover:text-[#F0EFE9] transition-colors duration-300" strokeWidth={1.5} />
             </div>
             <p className="t4 text-[#1C1B19] break-keep">실제 <span className="font-semibold">영상</span> 확인</p>
-            <ChevronRight size={14} className="text-[#bbb] mx-auto mt-1 group-hover:text-[#5BB5A2] transition-colors" />
+            <ChevronRight size={14} className="text-[#bbb] mx-auto mt-1 group-hover:text-[#5BBCB4] transition-colors" />
           </a>
 
           {/* 카카오톡 상담 */}
@@ -48,7 +48,7 @@ export default function QuickLinksSection() {
               <MessageCircle size={22} className="text-[#5BBCB4] group-hover:text-[#F0EFE9] transition-colors duration-300" strokeWidth={1.5} />
             </div>
             <p className="t4 text-[#1C1B19] break-keep"><span className="font-semibold">카카오톡 상담</span></p>
-            <ChevronRight size={14} className="text-[#bbb] mx-auto mt-1 group-hover:text-[#5BB5A2] transition-colors" />
+            <ChevronRight size={14} className="text-[#bbb] mx-auto mt-1 group-hover:text-[#5BBCB4] transition-colors" />
           </a>
 
           {/* 이너스 예약하기 */}
@@ -62,7 +62,7 @@ export default function QuickLinksSection() {
               <CalendarCheck size={22} className="text-[#5BBCB4] group-hover:text-[#F0EFE9] transition-colors duration-300" strokeWidth={1.5} />
             </div>
             <p className="t4 text-[#1C1B19] break-keep">이너스 <span className="font-semibold">예약</span>하기</p>
-            <ChevronRight size={14} className="text-[#bbb] mx-auto mt-1 group-hover:text-[#5BB5A2] transition-colors" />
+            <ChevronRight size={14} className="text-[#bbb] mx-auto mt-1 group-hover:text-[#5BBCB4] transition-colors" />
           </a>
 
           {/* 실제 후기 보기 */}
@@ -76,7 +76,7 @@ export default function QuickLinksSection() {
               <Star size={22} className="text-[#5BBCB4] group-hover:text-[#F0EFE9] transition-colors duration-300" strokeWidth={1.5} />
             </div>
             <p className="t4 text-[#1C1B19] break-keep">실제 <span className="font-semibold">후기</span> 보기</p>
-            <ChevronRight size={14} className="text-[#bbb] mx-auto mt-1 group-hover:text-[#5BB5A2] transition-colors" />
+            <ChevronRight size={14} className="text-[#bbb] mx-auto mt-1 group-hover:text-[#5BBCB4] transition-colors" />
           </a>
 
           {/* 이너스 진행이력 */}
@@ -90,7 +90,7 @@ export default function QuickLinksSection() {
               <BarChart3 size={22} className="text-[#5BBCB4] group-hover:text-[#F0EFE9] transition-colors duration-300" strokeWidth={1.5} />
             </div>
             <p className="t4 text-[#1C1B19] break-keep">이너스 <span className="font-semibold">진행</span>이력</p>
-            <ChevronRight size={14} className="text-[#bbb] mx-auto mt-1 group-hover:text-[#5BB5A2] transition-colors" />
+            <ChevronRight size={14} className="text-[#bbb] mx-auto mt-1 group-hover:text-[#5BBCB4] transition-colors" />
           </a>
 
           {/* 이너스 예식 일정 */}
@@ -104,7 +104,7 @@ export default function QuickLinksSection() {
               <CalendarDays size={22} className="text-[#5BBCB4] group-hover:text-[#F0EFE9] transition-colors duration-300" strokeWidth={1.5} />
             </div>
             <p className="t4 text-[#1C1B19] break-keep">이너스 <span className="font-semibold">예식</span> 일정</p>
-            <ChevronRight size={14} className="text-[#bbb] mx-auto mt-1 group-hover:text-[#5BB5A2] transition-colors" />
+            <ChevronRight size={14} className="text-[#bbb] mx-auto mt-1 group-hover:text-[#5BBCB4] transition-colors" />
           </a>
         </div>
       </div>

@@ -103,7 +103,7 @@ const QNA_DATA: QnaItem[] = [
         <div className="space-y-3">
           <div className="flex items-start gap-4 bg-[#F7F5F0] rounded-sm p-4">
             <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#C9A96E]/15 flex items-center justify-center">
-              <Users size={18} className="text-[#d4b896]" />
+              <Users size={18} className="text-[#C9A96E]" />
             </div>
             <p className="t7 text-[#555] pt-2 break-keep">
               사회자마다 각자 <strong className="text-[#1C1B19]">고유의 개성과 진행 스타일</strong>이 있습니다
@@ -111,7 +111,7 @@ const QNA_DATA: QnaItem[] = [
           </div>
           <div className="flex items-start gap-4 bg-[#F7F5F0] rounded-sm p-4">
             <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#C9A96E]/15 flex items-center justify-center">
-              <ClipboardCheck size={18} className="text-[#d4b896]" />
+              <ClipboardCheck size={18} className="text-[#C9A96E]" />
             </div>
             <p className="t7 text-[#555] pt-2 break-keep">
               지정된 사회자가 처음부터 바로 대본을 작성하면 <strong className="text-[#1C1B19]">대본의 편차</strong>가 발생할 수 있습니다
@@ -182,7 +182,7 @@ const QNA_DATA: QnaItem[] = [
         <div className="space-y-3">
           <div className="flex items-start gap-4 bg-[#F7F5F0] rounded-sm p-4">
             <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#C9A96E]/15 flex items-center justify-center">
-              <Clock size={18} className="text-[#d4b896]" />
+              <Clock size={18} className="text-[#C9A96E]" />
             </div>
             <div className="pt-1">
               <p className="t7 text-[#555]">
@@ -192,7 +192,7 @@ const QNA_DATA: QnaItem[] = [
           </div>
           <div className="flex items-start gap-4 bg-[#F7F5F0] rounded-sm p-4">
             <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#C9A96E]/15 flex items-center justify-center">
-              <MapPin size={18} className="text-[#d4b896]" />
+              <MapPin size={18} className="text-[#C9A96E]" />
             </div>
             <div className="pt-1">
               <p className="t7 text-[#555] text-balance">
@@ -202,7 +202,7 @@ const QNA_DATA: QnaItem[] = [
           </div>
           <div className="flex items-start gap-4 bg-[#F7F5F0] rounded-sm p-4">
             <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#C9A96E]/15 flex items-center justify-center">
-              <Users size={18} className="text-[#d4b896]" />
+              <Users size={18} className="text-[#C9A96E]" />
             </div>
             <div className="pt-1">
               <p className="t7 text-[#555]">

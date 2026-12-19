@@ -81,7 +81,7 @@ export default function ProcessSection() {
           <h2
             className="t2 mt-4 text-[#F0EFE9]"
           >
-            예식 당일까지 <span style={{ color: GOLD }}>체계적으로</span> 준비합니다
+            예식 당일까지 <span style={{ color: "#5BBCB4" }}>체계적으로</span> 준비합니다
           </h2>
           <p className="t6 mt-4 text-[#F0EFE9] break-keep">
             계약부터 예식까지, 4단계로 빈틈없이 준비합니다
@@ -151,7 +151,7 @@ export default function ProcessSection() {
           <h3
             className="t3 text-center mb-8 text-[#F0EFE9] break-keep"
           >
-            예약 <span style={{ color: GOLD }}>결정</span> 전, 꼭 확인하시면 좋은 것
+            예약 <span style={{ color: "#5BBCB4" }}>결정</span> 전, 꼭 확인하시면 좋은 것
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">

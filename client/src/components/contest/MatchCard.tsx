@@ -94,7 +94,7 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
                 ? "bg-[#C9A96E] text-black"
                 : contestant.tier === "PREMIUM"
                 ? "bg-[#C9A96E] text-black"
-                : "bg-[#5BB5A2] text-black"
+                : "bg-[#5BBCB4] text-black"
             }`}
           >
             {contestant.tier}

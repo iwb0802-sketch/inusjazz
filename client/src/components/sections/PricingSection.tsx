@@ -85,7 +85,7 @@ export default function PricingSection() {
                         {t.id === "signature" ? (
                           <Crown size={14} className="text-[#c9a961]" />
                         ) : (
-                          <Diamond size={14} className="text-[#d4b896]" />
+                          <Diamond size={14} className="text-[#C9A96E]" />
                         )}
                         <span className="t4 text-[#333]">{t.name}</span>
                       </div>
@@ -149,7 +149,7 @@ export default function PricingSection() {
                     <span className="t7 text-[#555]">안정적인 진행</span>
                   </div>
                   <div className="flex items-start gap-3 py-3 border-b border-[#DED9CE]">
-                    <Check size={16} className="text-[#d4b896] flex-shrink-0 mt-0.5" />
+                    <Check size={16} className="text-[#C9A96E] flex-shrink-0 mt-0.5" />
                     <span className="t7 text-[#888] italic">사전 질문지·정보체크지 및 맞춤형 대본제작은 지정 사회자 선택시 제공</span>
                   </div>
                 </div>
@@ -176,14 +176,14 @@ export default function PricingSection() {
           >
             <div className="text-center">
               <span
-                className="t8 block text-[#d4b896]"
+                className="t8 block text-[#C9A96E]"
               >
                 INUS ASSURANCE
               </span>
               <p
                 className="t3 mt-3 text-white break-keep"
               >
-                이 가격에 담긴 <span className="text-[#d4b896]">약속</span>
+                이 가격에 담긴 <span className="text-[#5BBCB4]">약속</span>
               </p>
               <p className="t7 mt-3 text-white/65 break-keep">
                 계약부터 예식 당일까지, 이너스뮤직이 책임으로 약속드립니다
@@ -215,7 +215,7 @@ export default function PricingSection() {
                   <div className="min-w-0 flex-1 md:mt-7">
                     <p className="t4 text-white break-keep">{p.t}</p>
                     <p className="t7 mt-2 text-white/65 break-keep">{p.d}</p>
-                    {p.note && <p className="t7 mt-2.5 text-[#d4b896]/85 break-keep">{p.note}</p>}
+                    {p.note && <p className="t7 mt-2.5 text-[#C9A96E]/85 break-keep">{p.note}</p>}
                   </div>
                 </div>
               ))}

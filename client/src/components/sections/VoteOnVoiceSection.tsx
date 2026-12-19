@@ -59,7 +59,7 @@ export default function VoteOnVoiceSection() {
         >
           이달의 목소리는,
           <br />
-          <span style={{ color: GOLD }}>당신의 투표</span>로 결정됩니다
+          <span style={{ color: MINT }}>당신의 투표</span>로 결정됩니다
         </h2>
 
         <p className="t6 text-[#F0EFE9] mb-3 max-w-xl mx-auto break-keep">

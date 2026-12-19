@@ -139,7 +139,7 @@ export default function ReviewSection() {
           <h2
             className="t2 text-[#F0EFE9]"
           >
-            실제 <span style={{ color: GOLD }}>고객 후기</span>
+            실제 <span style={{ color: "#5BBCB4" }}>고객 후기</span>
           </h2>
 
           {/* 합계 */}
@@ -405,7 +405,7 @@ export default function ReviewSection() {
               <h3
                 className="t3 text-[#F0EFE9] text-center break-keep"
               >
-                신랑신부님이 직접 남긴 <span style={{ color: GOLD }}>블로그 후기</span>
+                신랑신부님이 직접 남긴 <span style={{ color: "#5BBCB4" }}>블로그 후기</span>
               </h3>
               <p className="t7 mt-3 text-[rgba(240,239,233,0.70)] text-center max-w-md break-keep">
                 본문 일부만 발췌했습니다. 전체 내용은 원문에서 직접 확인하실 수 있습니다

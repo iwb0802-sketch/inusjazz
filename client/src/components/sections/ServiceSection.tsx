@@ -22,14 +22,14 @@ export default function ServiceSection() {
         {/* Header */}
         <div ref={anim1.ref} className={`text-center mb-16 fade-up ${anim1.isVisible ? "visible" : ""}`}>
           <span
-            className="lbl text-[#d4b896] uppercase"
+            className="lbl text-[#C9A96E] uppercase"
           >
             EXTRA OPTIONS
           </span>
           <h2
             className="t2 mt-4 text-[#1C1B19]"
           >
-            추가 <span className="text-[#d4b896]">옵션 서비스</span>
+            추가 <span className="text-[#5BBCB4]">옵션 서비스</span>
           </h2>
         </div>
 

@@ -163,7 +163,7 @@ export default function VoiceKingBanner({ monthHearts, monthLabel, lastMonthCham
                 <span className="flex items-center gap-2 text-[#F0EFE9] min-w-0">
                   <span
                     className={`t8 w-5 h-5 flex items-center justify-center rounded-full shrink-0 ${
-                      rank === 1 ? "bg-[#5BB5A2] text-black" : "bg-white/10 text-white/65"
+                      rank === 1 ? "bg-[#5BBCB4] text-black" : "bg-white/10 text-white/65"
                     }`}
                   >
                     {rank}

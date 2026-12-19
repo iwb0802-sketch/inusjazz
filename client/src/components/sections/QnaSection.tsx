@@ -294,7 +294,7 @@ function QnaCard({ item, index }: { item: QnaItem; index: number }) {
         <div className="px-5 sm:px-6 pb-6 pt-0">
           <div className="flex items-start gap-4">
             <span
-              className="t7 flex-shrink-0 w-9 h-9 rounded-full bg-[#C9A96E] flex items-center justify-center text-white"
+              className="t7 flex-shrink-0 w-9 h-9 rounded-full bg-[#C9A96E] flex items-center justify-center text-[#0D0E12]"
             >
               A
             </span>

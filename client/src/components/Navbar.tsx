@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
+import BrandLogo from "@/components/brand/BrandLogo";
 
 const NAV_LINKS = [
   { label: "사회자", href: "#mc" },
@@ -69,12 +70,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <a href="#hero" className="flex items-center gap-2">
-            <span
-              className="text-xl lg:text-2xl tracking-[0.2em] text-[#F0EFE9]"
-              style={{ fontFamily: "var(--font-display-en)", fontWeight: 600 }}
-            >
-              INUSMUSIC
-            </span>
+            <BrandLogo service="Wedding MC" hideServiceOnMobile onPhoto />
           </a>
 
           {/* Desktop Nav */}

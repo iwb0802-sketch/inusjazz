@@ -314,3 +314,15 @@ p.t6 + p.t6 { margin-top: 1em; }
 html[data-has-bar] body { padding-bottom: calc(var(--inus-bar-h, 0px) + 24px); }
 /* 허브 /mc: 마지막 CTA 섹션 자체 하단 여백(py-28)이 바보다 커서 body 여백이 필요 없다 (밝은 띠 방지) */
 html[data-has-bar] body:has(.mc-page) { padding-bottom: 0; }
+
+/* ---------- 사회자 첫 카드 안내 말풍선 (모바일): 재생 버튼 바로 아래, 카드 안쪽으로 배치 → 위쪽 '등급별 가격 보기' 링크를 가리지 않음 ---------- */
+@media (max-width: 639px) {
+  .mc-tip {
+    bottom: auto !important; top: calc(100% + 8px) !important; right: 0 !important;
+    max-width: 148px !important; white-space: normal;
+  }
+  .mc-tip-tail {
+    top: auto !important; bottom: 100% !important; right: 12px !important;
+    border-top: 0 !important; border-bottom: 5px solid rgba(8,8,8,0.88) !important;
+  }
+}

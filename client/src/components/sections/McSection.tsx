@@ -859,6 +859,7 @@ export default function McSection() {
                       {/* 첫 번째 카드 툴팁 */}
                       {mcIndex === 0 && playingAudio !== mc.name && (
                         <div
+                          className="mc-tip"
                           style={{
                             position: "absolute",
                             bottom: "calc(100% + 10px)",
@@ -883,7 +884,7 @@ export default function McSection() {
                           <span className="t7" style={{ color: "#5BBCB4" }}>▶</span>
                           <span className="t7" style={{ color: "rgba(255,255,255,0.80)" }}>클릭하면 목소리를 들을 수 있어요</span>
                           {/* 말풍선 꼬리 */}
-                          <div style={{
+                          <div className="mc-tip-tail" style={{
                             position: "absolute",
                             top: "100%",
                             right: "16px",

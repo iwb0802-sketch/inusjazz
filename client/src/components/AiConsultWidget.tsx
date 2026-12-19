@@ -87,7 +87,7 @@ export default function AiConsultWidget({ bottomOffset = 92, showAfterScroll = f
       {/* 플로팅 버튼 */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className={`fixed z-[70] flex items-center gap-2 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.25)] transition-all duration-500 hover:-translate-y-0.5 ${
+        className={`ai-fab-btn fixed z-[70] flex items-center gap-2 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.25)] transition-all duration-500 hover:-translate-y-0.5 ${
           visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
         }`}
         style={{

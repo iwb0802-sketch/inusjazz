@@ -79,14 +79,12 @@ export default function PackageSection() {
               함께 준비하면 좋은 서비스
             </h2>
           </div>
-          <p className="t6 mt-4 text-[#5E5D59] max-w-xl mx-auto px-4 sm:px-0">
-            사회 · 축가 · 연주 · 뮤지컬웨딩을{" "}
-            <br className="sm:hidden" />
-            한 팀이 함께 준비합니다.
+          <p className="t6 mt-4 text-[#5E5D59] max-w-xl mx-auto px-4 sm:px-0 break-keep">
+            <span className="whitespace-nowrap">사회 · 축가 · 연주 · 뮤지컬웨딩을</span>
             <br />
-            각 식순이 자연스럽게 이어지도록{" "}
+            <span className="whitespace-nowrap">두 분의 예식에 어울리는</span>{" "}
             <br className="sm:hidden" />
-            예식 전체의 흐름을 세심하게 설계합니다.
+            <span className="whitespace-nowrap">하나의 구성으로 완성합니다.</span>
           </p>
         </div>
 

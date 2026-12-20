@@ -1,5 +1,6 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { Music, Mic, Theater, MicVocal, Smartphone, AudioWaveform, Clapperboard, Crown, Sparkles, Music4, Gem, ExternalLink, ArrowRight } from "lucide-react";
+import { NB } from "@/components/NB";
 
 const KAKAO_LINK = "https://pf.kakao.com/_wxovaM/chat";
 const PACKAGE_LINK = "https://www.inusmusic.com/package";
@@ -151,7 +152,7 @@ export default function PackageSection() {
                         <span
                           className={`pk-desc ${tier.featured ? "pk-desc-dk" : "text-[#3a3a3a]"} break-keep`}
                         >
-                          {r.n}
+                          <NB>{r.n}</NB>
                         </span>
                         <span
                           className="t4 pk-price"

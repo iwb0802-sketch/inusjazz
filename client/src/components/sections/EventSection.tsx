@@ -145,7 +145,7 @@ const EXTRA_ROWS: { label: string; value: string; note?: string }[] = [
   {
     label: "SNS에 이너스뮤직 선택 이유 남기기",
     value: "1~3만원",
-    note: "결제 금액 10만원대 1만원 · 20만원대 2만원 · 30만원 이상 3만원 / 블로그 · 카페 · 인스타",
+    note: "결제 금액 10만원대 1만원 · 20만원대 2만원 · 30만원 이상 3만원 / 블로그 · 카페 · 인스타",
   },
   { label: "지인 코드번호 사용", value: "1만원" },
   { label: "지난달 VOV 선정 사회자 지정", value: "1만원" },

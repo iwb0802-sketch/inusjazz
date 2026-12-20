@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { PRICE_TIERS, TRAVEL_AREAS, won } from "@/data/pricing";
 import { PROMISES } from "@/data/assurance";
+import { NB } from "@/components/NB";
 
 const RANDOM_TIER = PRICE_TIERS.find((t) => !t.designated)!;
 
@@ -214,7 +215,7 @@ export default function PricingSection() {
                   </div>
                   <div className="min-w-0 flex-1 md:mt-7">
                     <p className="t4 text-white break-keep">{p.t}</p>
-                    <p className="t7 mt-2 text-white/65 break-keep">{p.d}</p>
+                    <p className="t7 mt-2 text-white/65 break-keep"><NB>{p.d}</NB></p>
                     {p.note && <p className="t7 mt-2.5 text-[#C9A96E]/85 break-keep">{p.note}</p>}
                   </div>
                 </div>

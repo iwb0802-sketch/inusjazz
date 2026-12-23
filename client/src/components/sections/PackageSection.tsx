@@ -1,18 +1,22 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { Music, Mic, Theater, MicVocal, Smartphone, AudioWaveform, Clapperboard, Crown, Sparkles, Music4, Gem, ExternalLink, ArrowRight } from "lucide-react";
 import { NB } from "@/components/NB";
+import { PACKAGE, pick, won } from "@/data/priceTable";
+import { usePhase } from "@/lib/pricePhase";
+
+type PackageKey = keyof typeof PACKAGE;
 
 const KAKAO_LINK = "https://pf.kakao.com/_wxovaM/chat";
 const PACKAGE_LINK = "https://www.inusmusic.com/package";
 
 // 완성형 웨딩 패키지 (허브 /package 상품명 기준 · 등급 라벨 없음)
 // 주의: "SIGNATURE"는 사회자 최상위 등급명(McSection)으로 별도 사용 중이므로 패키지 쪽엔 쓰지 않음
-const PACKAGE_TIERS: { key: string; icon: any; name?: string; title?: string; rows: { n: string; p: string }[]; color: string; featured: boolean }[] = [
+const PACKAGE_TIERS: { key: string; icon: any; name?: string; title?: string; rows: { n: string; p: PackageKey }[]; color: string; featured: boolean }[] = [
   {
     key: "GRAND",
     icon: Crown,
     name: "프리미엄 풀캐스트",
-    rows: [{ n: "뮤지컬 4인(5곡) + 피아노 독주 + 주례 없는 사회", p: "950,000원" }],
+    rows: [{ n: "뮤지컬 4인(5곡) + 피아노 독주 + 주례 없는 사회", p: "musical-full" }],
     color: "#8A6F3E",
     featured: true,
   },
@@ -20,7 +24,7 @@ const PACKAGE_TIERS: { key: string; icon: any; name?: string; title?: string; ro
     key: "PRESTIGE",
     icon: Sparkles,
     title: "뮤지컬 4인",
-    rows: [{ n: "뮤지컬 4인 실속형(3곡) + 주례 없는 사회", p: "680,000원" }],
+    rows: [{ n: "뮤지컬 4인 실속형(3곡) + 주례 없는 사회", p: "musical-4-basic" }],
     color: "#8A6F3E",
     featured: false,
   },
@@ -29,9 +33,9 @@ const PACKAGE_TIERS: { key: string; icon: any; name?: string; title?: string; ro
     icon: Music4,
     title: "뮤지컬 2인 · 연주",
     rows: [
-      { n: "뮤지컬 2인 실속형(3곡) + 주례 없는 사회", p: "450,000원" },
-      { n: "피아노 3중주 + 축가 + 주례 없는 사회", p: "480,000원" },
-      { n: "재즈 3중주 + 축가 + 주례 없는 사회", p: "520,000원" },
+      { n: "뮤지컬 2인 실속형(3곡) + 주례 없는 사회", p: "musical-2-basic" },
+      { n: "피아노 3중주 + 축가 + 주례 없는 사회", p: "classic-without" },
+      { n: "재즈 3중주 + 축가 + 주례 없는 사회", p: "jazz-without" },
     ],
     color: "#8A6F3E",
     featured: false,
@@ -40,7 +44,7 @@ const PACKAGE_TIERS: { key: string; icon: any; name?: string; title?: string; ro
     key: "ESSENTIAL",
     icon: Gem,
     title: "축가",
-    rows: [{ n: "축가 + 주례 없는 사회", p: "260,000원" }],
+    rows: [{ n: "축가 + 주례 없는 사회", p: "voice-without" }],
     color: "#5E5D59",
     featured: false,
   },
@@ -58,6 +62,7 @@ const EXTRAS: { icon: any; label: string; href: string; isNew?: boolean }[] = [
 ];
 
 export default function PackageSection() {
+  const phase = usePhase();
   const anim1 = useScrollAnimation();
   const anim2 = useScrollAnimation();
   const anim3 = useScrollAnimation();
@@ -156,7 +161,7 @@ export default function PackageSection() {
                           className="t4 pk-price"
                           style={{ color: tier.featured ? "#C9A96E" : "#8A6F3E" }}
                         >
-                          {r.p}
+                          {won(pick(PACKAGE[r.p].sale, phase))}원
                         </span>
                       </div>
                     ))}

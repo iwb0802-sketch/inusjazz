@@ -12,14 +12,21 @@ import {
   MapPin,
   Crown,
 } from "lucide-react";
-import { PRICE_TIERS, TRAVEL_AREAS, won } from "@/data/pricing";
+import { TRAVEL_AREAS, usePriceTiers, won } from "@/data/pricing";
+import { PriceNotice, PriceDelta, PriceRangeDelta } from "@/components/brand/PriceUpdate";
+import { MC_UPDATE } from "@/data/priceUpdate";
 import { PROMISES } from "@/data/assurance";
 import { NB } from "@/components/NB";
 
-const RANDOM_TIER = PRICE_TIERS.find((t) => !t.designated)!;
+const PU = { accent: "#8A6F3E", text: "#1C1B19", sub: "#5E5D59" } as const;
 
 
 export default function PricingSection() {
+  const PRICE_TIERS = usePriceTiers();
+  const RANDOM_TIER = PRICE_TIERS.find((t) => !t.designated)!;
+  const designated = PRICE_TIERS.filter((t) => t.designated);
+  const minList = Math.min(...designated.map((t) => t.list));
+  const maxList = Math.max(...designated.map((t) => t.list));
   const anim1 = useScrollAnimation();
   const anim2 = useScrollAnimation();
   const anim3 = useScrollAnimation();
@@ -48,6 +55,11 @@ export default function PricingSection() {
           </p>
         </div>
 
+        {/* 2027 가격 조정 사전 안내 (2027-01-01 00:00 KST 이후 자동 종료) */}
+        <div className="mb-10 sm:mb-12">
+          <PriceNotice accent="#C9A96E" noteColor="rgba(26,26,26,0.62)" />
+        </div>
+
         {/* Pricing Cards */}
         <div ref={anim2.ref} className={`fade-up ${anim2.isVisible ? "visible" : ""}`}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
@@ -68,10 +80,11 @@ export default function PricingSection() {
                 {/* Price Range */}
                 <div className="text-center mb-6">
                   <p className="n2 text-[#1C1B19] break-keep">
-                    <span className="whitespace-nowrap">160,000<span className="text-[#5E5D59]"><span className="won">원</span></span></span>
+                    <span className="whitespace-nowrap">{won(minList).replace("원", "")}<span className="text-[#5E5D59]"><span className="won">원</span></span></span>
                     <span className="text-[#8A8B93] mx-1.5">~</span>
-                    <span className="whitespace-nowrap">250,000<span className="text-[#5E5D59]"><span className="won">원</span></span></span>
+                    <span className="whitespace-nowrap">{won(maxList).replace("원", "")}<span className="text-[#5E5D59]"><span className="won">원</span></span></span>
                   </p>
+                  <PriceRangeDelta {...PU} min={MC_UPDATE.standard.next} max={MC_UPDATE.signature.next} className="mt-2" />
                 </div>
 
                 {/* Tier List */}
@@ -90,8 +103,9 @@ export default function PricingSection() {
                         )}
                         <span className="t4 text-[#333]">{t.name}</span>
                       </div>
-                      <span className="flex items-baseline gap-1.5">
+                      <span className="flex flex-col items-end gap-1">
                         <span className="n3 text-[#1C1B19]">{won(t.list)}</span>
+                        <PriceDelta {...PU} variant="right" now={MC_UPDATE[t.id].now} next={MC_UPDATE[t.id].next} />
                       </span>
                     </div>
                   ))}
@@ -133,6 +147,7 @@ export default function PricingSection() {
                   <p className="n2 text-[#1C1B19] whitespace-nowrap">
                     {RANDOM_TIER.list.toLocaleString("ko-KR")}<span className="text-[#5E5D59]"><span className="won">원</span></span>
                   </p>
+                  <PriceDelta {...PU} variant="line" className="mt-2" now={MC_UPDATE.random.now} next={MC_UPDATE.random.next} />
                 </div>
 
                 {/* Features */}

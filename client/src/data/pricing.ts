@@ -2,6 +2,9 @@
  * 사회자 가격 데이터 (가격표 · 견적 계산기 공용)
  * 가격을 바꿀 때는 이 파일만 수정하면 두 곳에 같이 반영됩니다.
  */
+import { MC, pick, type Phase } from "@/data/priceTable";
+import { usePhase } from "@/lib/pricePhase";
+
 export type TierId = "signature" | "premium" | "best" | "standard" | "random";
 
 export interface PriceTier {
@@ -56,14 +59,22 @@ const T = (id: TierId, name: string, list: number, designated: boolean): PriceTi
   designated,
 });
 
-/** 이벤트 참여가는 정가 − 적용 가능한 모든 혜택으로 자동 계산됩니다 */
-export const PRICE_TIERS: PriceTier[] = [
-  T("signature", "시그니처 등급", 250000, true),
-  T("premium", "프리미엄 등급", 220000, true),
-  T("best", "베스트 등급", 180000, true),
-  T("standard", "스탠다드 등급", 160000, true),
-  T("random", "랜덤 배정", 140000, false),
+/** 이벤트 참여가는 정가 − 적용 가능한 모든 혜택으로 자동 계산됩니다 (정가는 priceTable.ts 의 phase별 값) */
+export const tiersFor = (phase: Phase): PriceTier[] => [
+  T("signature", "시그니처 등급", pick(MC.signature, phase), true),
+  T("premium", "프리미엄 등급", pick(MC.premium, phase), true),
+  T("best", "베스트 등급", pick(MC.best, phase), true),
+  T("standard", "스탠다드 등급", pick(MC.standard, phase), true),
+  T("random", "랜덤 배정", pick(MC.random, phase), false),
 ];
+
+const TIERS_PRE = tiersFor("pre");
+const TIERS_POST = tiersFor("post");
+
+/** 현재 phase(서버 시간 기준)의 등급표 */
+export function usePriceTiers(): PriceTier[] {
+  return usePhase() === "post" ? TIERS_POST : TIERS_PRE;
+}
 
 export const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 

@@ -3,6 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import fs from "node:fs";
 import path from "node:path";
+import { pricePhasePlugin } from "./price-phase-plugin";
 import { defineConfig, type Plugin, type ViteDevServer } from "vite";
 import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
 
@@ -208,6 +209,7 @@ function vitePluginStorageProxy(): Plugin {
 export default defineConfig(({ command }) => ({
   plugins: [
     react(),
+    pricePhasePlugin(),
     tailwindcss(),
     jsxLocPlugin(),
     ...(command === "serve" ? [vitePluginManusRuntime()] : []),

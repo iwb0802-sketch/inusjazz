@@ -5,11 +5,12 @@
  */
 import { useMemo, useState } from "react";
 import { Check, Copy, MessageCircle, CalendarCheck } from "lucide-react";
-import { BENEFIT_OPTIONS, PRICE_TIERS, TRAVEL_AREAS, amountFor, won, type BenefitOption, type TierId } from "@/data/pricing";
+import { BENEFIT_OPTIONS, TRAVEL_AREAS, amountFor, usePriceTiers, won, type BenefitOption, type TierId } from "@/data/pricing";
 
 const KAKAO_LINK = "https://pf.kakao.com/_wxovaM/chat";
 
 export default function QuoteCalculator() {
+  const PRICE_TIERS = usePriceTiers();
   const [tierId, setTierId] = useState<TierId>("premium");
   const [checked, setChecked] = useState<Record<string, boolean>>({ review: true, sns: false, friend: false, vov: false });
   const [areaId, setAreaId] = useState("seoul");

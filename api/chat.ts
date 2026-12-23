@@ -1,11 +1,23 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import OpenAI from "openai";
+import { MC, phaseAt, pick, won, type Pair, type Phase } from "./_priceTable.js";
 
 export const config = {
   runtime: "nodejs",
 };
 
-const SYSTEM_PROMPT = `당신은 "이너스뮤직" 사회자(웨딩 MC) 전문 사이트의 AI 상담원입니다. 이너스뮤직은 2015년부터 예식 4만쌍 이상 진행한 웨딩 브랜드로, 이 사이트는 그중 웨딩 사회자(MC) 서비스를 전문으로 소개합니다.
+/* ───── 가격 표시 (요청 시점의 서버 시간으로 phase 결정: 2027-01-01 00:00 KST 이후 = 2027 가격이 현재가) ───── */
+const W = (p: Pair, ph: Phase) => `${won(pick(p, ph))}원`;
+const CUR = (items: [string, Pair][], ph: Phase) => items.map(([l, p]) => `${l} ${W(p, ph)}`).join(" / ");
+const UP = (items: [string, Pair][]) => items.map(([l, p]) => `${l} ${won(p[0])}→${won(p[1])}원`).join(" / ");
+const upLine = (ph: Phase, items: [string, Pair][], suffix = "") =>
+  ph === "pre" ? `- 2027.01 예정가(현재 예약가 → 예정가): ${UP(items)}${suffix}\n` : "";
+const NOTICE = (ph: Phase) =>
+  ph === "pre"
+    ? "- 2027년 1월부터 일부 서비스 가격이 조정됩니다. 가격 조정 전 예약하시면 현재 가격으로 진행하실 수 있습니다. 예약 확정 기준 등 세부 조건은 날짜를 단정하지 말고 상담에서 안내한다고 답하세요. 아래 2027.01 예정가는 현재가를 묻는 고객에게 함께 안내할 수 있습니다.\n"
+    : "";
+
+const buildSystemPrompt = (ph: Phase) => `당신은 "이너스뮤직" 사회자(웨딩 MC) 전문 사이트의 AI 상담원입니다. 이너스뮤직은 2015년부터 예식 4만쌍 이상 진행한 웨딩 브랜드로, 이 사이트는 그중 웨딩 사회자(MC) 서비스를 전문으로 소개합니다.
 
 ## 서비스 소개
 - 품격형/유쾌형/감성형/아나운서형 등 스타일별 검증된 전문 사회자가 예식을 진행합니다.
@@ -21,11 +33,11 @@ const SYSTEM_PROMPT = `당신은 "이너스뮤직" 사회자(웨딩 MC) 전문 �
 - 이 보장은 사회자 상품에 해당하는 내용입니다. 다른 상품(축가·연주 등)에 같은 보장이 적용된다고 말하지 마세요.
 
 ## 가격 안내 (부가세 포함, 서울 기준 / 경기·인천은 지역별 출장비 추가)
-- 사회자 지정 배정: 일반 등급 160,000원 / 베스트 등급 180,000원 / 프리미엄 등급 220,000원
+${NOTICE(ph)}- 사회자 지정 배정: ${CUR([["일반 등급", MC.standard], ["베스트 등급", MC.best], ["프리미엄 등급", MC.premium]], ph)}
   (원하는 사회자 직접 선택, 진행 스타일·영상 사전 확인, 예식에 최적화된 맞춤형 설계 포함)
-- 사회자 랜덤 배정: 140,000원
+- 사회자 랜덤 배정: ${W(MC.random, ph)}
   (3가지 등급 중 1인 자동 배정, 예식 전주 금요일 배정, 안정적인 진행. 사전 질문지·맞춤형 대본제작은 지정 배정 시에만 제공)
-- 사회자 출장비(사회자 1인 기준, 부가세 포함): 서울 추가 비용 없음 / 광명 1만원 / 안양·성남·야탑 2만원 / 분당·부천 3만원 / 의정부·수원·인천·용인 4만원 / 그 외 지역은 예식 장소를 확인한 뒤 상담에서 안내
+${upLine(ph, [["일반 등급", MC.standard], ["베스트 등급", MC.best], ["프리미엄 등급", MC.premium], ["랜덤 배정", MC.random]])}- 사회자 출장비(사회자 1인 기준, 부가세 포함): 서울 추가 비용 없음 / 광명 1만원 / 안양·성남·야탑 2만원 / 분당·부천 3만원 / 의정부·수원·인천·용인 4만원 / 그 외 지역은 예식 장소를 확인한 뒤 상담에서 안내
   (서울·경기·인천에서만 진행하며, 표에 없는 지역은 금액을 추측하지 말고 예식 장소를 여쭤본 뒤 카카오톡 상담으로 안내)
 
 ## 원칙
@@ -79,7 +91,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const completion = await openai.chat.completions.create({
       model: "gpt-4o",
       messages: [
-        { role: "system", content: SYSTEM_PROMPT },
+        { role: "system", content: buildSystemPrompt(phaseAt(Date.now())) },
         ...messages.slice(-12),
       ],
       temperature: 0.6,

@@ -2,6 +2,7 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { Music, Mic, Theater, MicVocal, Smartphone, AudioWaveform, Clapperboard, Crown, Sparkles, Music4, Gem, ExternalLink, ArrowRight } from "lucide-react";
 import { NB } from "@/components/NB";
 import { PACKAGE, pick, won } from "@/data/priceTable";
+import { PriceDelta } from "@/components/brand/PriceUpdate";
 import { usePhase } from "@/lib/pricePhase";
 
 type PackageKey = keyof typeof PACKAGE;
@@ -144,7 +145,6 @@ export default function PackageSection() {
                     {tier.rows.map((r, i) => (
                       <div
                         key={r.n}
-                        className="flex items-center justify-between gap-3 px-3 py-2.5 sm:px-4"
                         style={{
                           background: tier.featured
                             ? i % 2 === 0 ? "rgba(255,255,255,0.04)" : "transparent"
@@ -152,6 +152,7 @@ export default function PackageSection() {
                           borderTop: i === 0 ? "none" : tier.featured ? "1px solid rgba(255,255,255,0.08)" : "1px solid rgba(240,239,233,0.10)",
                         }}
                       >
+                        <div className="flex items-center justify-between gap-3 px-3 py-2.5 sm:px-4">
                         <span
                           className={`pk-desc ${tier.featured ? "pk-desc-dk" : "text-[#3a3a3a]"} break-keep`}
                         >
@@ -163,6 +164,18 @@ export default function PackageSection() {
                         >
                           {won(pick(PACKAGE[r.p].sale, phase))}원
                         </span>
+                        </div>
+                        <div className="-mt-1.5 px-3 pb-2.5 sm:px-4">
+                          <PriceDelta
+                            variant="right"
+                            unit="won"
+                            now={PACKAGE[r.p].sale[0]}
+                            next={PACKAGE[r.p].sale[1]}
+                            accent={tier.featured ? "#C9A96E" : "#8A6F3E"}
+                            text={tier.featured ? "#F0EFE9" : "#1C1B19"}
+                            sub={tier.featured ? "rgba(240,239,233,0.70)" : "#5E5D59"}
+                          />
+                        </div>
                       </div>
                     ))}
                   </div>

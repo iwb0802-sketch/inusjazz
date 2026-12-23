@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import OpenAI from "openai";
-import { MC, phaseAt, pick, won, type Pair, type Phase } from "./_priceTable.js";
+import { MC, PACKAGE, phaseAt, pick, won, type Pair, type Phase } from "./_priceTable.js";
 
 export const config = {
   runtime: "nodejs",
@@ -12,6 +12,19 @@ const CUR = (items: [string, Pair][], ph: Phase) => items.map(([l, p]) => `${l} 
 const UP = (items: [string, Pair][]) => items.map(([l, p]) => `${l} ${won(p[0])}→${won(p[1])}원`).join(" / ");
 const upLine = (ph: Phase, items: [string, Pair][], suffix = "") =>
   ph === "pre" ? `- 2027.01 예정가(현재 예약가 → 예정가): ${UP(items)}${suffix}\n` : "";
+const PK_NAMES: [string, string][] = [
+  ["musical-full", "프리미엄 풀캐스트(뮤지컬 4인 5곡 + 피아노 독주 + 주례 없는 사회)"],
+  ["musical-4-basic", "뮤지컬 4인 실속형(3곡) + 주례 없는 사회"],
+  ["musical-2-basic", "뮤지컬 2인 실속형(3곡) + 주례 없는 사회"],
+  ["classic-without", "피아노 3중주 + 축가 + 주례 없는 사회"],
+  ["jazz-without", "재즈 3중주 + 축가 + 주례 없는 사회"],
+  ["voice-without", "축가 + 주례 없는 사회"],
+];
+const pkLines = (ph: Phase) =>
+  PK_NAMES.map(([k, n]) => {
+    const sale = PACKAGE[k].sale;
+    return ph === "pre" ? `  - ${n}: 현재 ${won(sale[0])}원 → 2027.01 예정 ${won(sale[1])}원` : `  - ${n}: ${won(sale[1])}원`;
+  }).join("\n");
 const NOTICE = (ph: Phase) =>
   ph === "pre"
     ? "- 2027년 1월부터 일부 서비스 가격이 조정됩니다. 가격 조정 전 예약하시면 현재 가격으로 진행하실 수 있습니다. 예약 확정 기준 등 세부 조건은 날짜를 단정하지 말고 상담에서 안내한다고 답하세요. 아래 2027.01 예정가는 현재가를 묻는 고객에게 함께 안내할 수 있습니다.\n"
@@ -39,6 +52,9 @@ ${NOTICE(ph)}- 사회자 지정 배정: ${CUR([["일반 등급", MC.standard], [
   (3가지 등급 중 1인 자동 배정, 예식 전주 금요일 배정, 안정적인 진행. 사전 질문지·맞춤형 대본제작은 지정 배정 시에만 제공)
 ${upLine(ph, [["일반 등급", MC.standard], ["베스트 등급", MC.best], ["프리미엄 등급", MC.premium], ["랜덤 배정", MC.random]])}- 사회자 출장비(사회자 1인 기준, 부가세 포함): 서울 추가 비용 없음 / 광명 1만원 / 안양·성남·야탑 2만원 / 분당·부천 3만원 / 의정부·수원·인천·용인 4만원 / 그 외 지역은 예식 장소를 확인한 뒤 상담에서 안내
   (서울·경기·인천에서만 진행하며, 표에 없는 지역은 금액을 추측하지 말고 예식 장소를 여쭤본 뒤 카카오톡 상담으로 안내)
+- 완성형 웨딩 패키지(사회 포함, 부가세 포함, 홈페이지 패키지 안내와 동일): ${ph === "pre" ? "현재가와 2027.01 예정가를 함께 안내할 수 있습니다." : "2027년 확정 가격입니다."}
+${pkLines(ph)}
+  (패키지는 사회자 외 연주·축가 구성이 포함된 상품이며, 시그니처 등급 사회자 지정 시 추가 비용이 발생합니다. 세부 조건은 카카오톡 상담으로 안내)
 
 ## 원칙
 - 검증되지 않은 사회자와는 함께하지 않습니다. 모든 사회자는 프로필과 진행 영상으로 검증되었습니다.

@@ -19,7 +19,7 @@ const TIERS = [
       { name: "김민수", image: "/images/mc-profile-1_33531819.jpg" },
       { name: "석재선", image: "/images/mc-profile-3_33ff7a32.jpg" },
       { name: "이우영", image: "/images/mc-lee-wooyoung-new_fa27e84d.webp" },
-      { name: "최윤아", image: "/images/mc-yuna.jpg" },
+      { name: "최윤아", image: "/images/mc-yuna-v2.jpg" },
     ],
   },
   {

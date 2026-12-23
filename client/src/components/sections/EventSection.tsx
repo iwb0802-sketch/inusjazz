@@ -123,7 +123,7 @@ const CALL_PHOTOS = [
   "/images/mc-jaesun-headroom.jpg",
   "/images/mc-minsu-headroom.jpg",
   "/images/mc-myeongjun-headroom.jpg",
-  "/images/mc-yuna-headroom.jpg",
+  "/images/mc-yuna-headroom-v2.jpg",
 ];
 // 실제 서비스 화면 썸네일 (라이브 도구 캡처)
 const HIGHLIGHT_THUMBS: Record<string, { src: string; alt: string }> = {

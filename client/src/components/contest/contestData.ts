@@ -118,7 +118,7 @@ export const CONTESTANTS: Contestant[] = [
     name: "최윤아",
     tier: "SIGNATURE",
     desc: "10년+ 경력",
-    image: "/images/mc-yuna.jpg",
+    image: "/images/mc-yuna-v2.jpg",
     highlight: "세련된 진행과 따뜻한 톤으로 순간의 가치를 빛내는 사회자입니다.",
     profileUrl: "https://www.inusmusic.com/profile-yuna.html",
     audioFile: "/audio/mc-yoona.mp3",

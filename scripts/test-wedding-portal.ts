@@ -25,7 +25,25 @@ assert.equal(buildWeddingTimeline({ ...r, date: "2027-01-01" }, "2026-12-25").fi
 assert.equal(buildWeddingTimeline({ ...r, date: "2027-08-01" }, "2027-07-20").find(s => s.id === "company-call")?.dateLabel, "07.27 (화) · 예식주 화요일");
 const overdue = buildWeddingTimeline(r, "2027-05-21");
 assert.equal(overdue.find(s => s.id === "company-call")?.status, "needs-check");
-assert.equal(overdue.find(s => s.id === "emcee-call")?.status, "needs-check");
+assert.equal(overdue.find(s => s.id === "emcee-call")?.status, "done");
+assert.equal(overdue.find(s => s.id === "emcee-call")?.title, "사회자 통화 완료");
+assert.equal(overdue.find(s => s.id === "emcee-call")?.note, "혹시 아직 연락이 없었다면 회사에 문의해주세요.");
+for (const today of ["2027-05-19", "2027-05-20"]) {
+ const call = buildWeddingTimeline(r, today).find(s => s.id === "emcee-call")!;
+ assert.equal(call.status, "scheduled");
+ assert.equal(call.title, "사회자가 연락드려요");
+ assert.equal(call.note, undefined);
+}
+for (const date of ["2027-05-21", "2027-05-22", "2027-05-23"]) {
+ assert.equal(buildWeddingTimeline({ ...r, date }, "2027-05-21").find(s => s.id === "emcee-call")?.status, "done");
+}
+const fridayComplete = buildWeddingTimeline({ ...r, companyFinalCallDone: true }, "2027-05-21");
+assert.equal(fridayComplete.find(s => s.id === "emcee-call")?.next, undefined);
+assert.equal(fridayComplete.find(s => s.id === "wedding")?.next, true);
+assert.equal(buildWeddingTimeline({ ...r, hasEmcee: false }, "2027-05-21").some(s => s.id === "emcee-call"), false);
+assert.equal(buildWeddingTimeline(r, "2027-05-23").find(s => s.id === "emcee-call")?.status, "done");
+assert.equal(koreanToday(new Date("2027-05-20T14:59:59Z")), "2027-05-20");
+assert.equal(koreanToday(new Date("2027-05-20T15:00:00Z")), "2027-05-21");
 assert.equal(buildWeddingTimeline({ ...r, companyFinalCallDone: true }, "2027-05-21").find(s => s.id === "company-call")?.status, "done");
 assert.equal(buildWeddingTimeline({ ...r, companyFinalCallDone: true }, "2027-05-21").find(s => s.id === "company-call")?.dateLabel, undefined);
 assert.equal(buildWeddingTimeline({ ...r, hasEmcee: false }, "2027-05-12").find(s => s.id === "company-call")?.dateLabel, "05.18 (화) · 예식주 화요일");

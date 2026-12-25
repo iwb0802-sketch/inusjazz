@@ -16,6 +16,7 @@ export type WeddingStep = {
   title: string;
   description: string;
   status: "done" | "scheduled" | "needs-check" | "pending" | "elapsed";
+  note?: string;
   dateLabel?: string;
   next?: boolean;
 };
@@ -81,14 +82,16 @@ export function buildWeddingTimeline(reservation: WeddingReservation, todayText:
     if (weekendOrFriday) {
       const wednesday = new Date(monday.getTime() + 2 * DAY);
       const thursday = new Date(monday.getTime() + 3 * DAY);
-      const overdue = today > thursday;
+      const friday = new Date(monday.getTime() + 4 * DAY);
+      const callDone = today >= friday;
       steps.push({
-        id: "emcee-call", title: "사회자가 연락드려요",
+        id: "emcee-call", title: callDone ? "사회자 통화 완료" : "사회자가 연락드려요",
         dateLabel: `${shortWeddingDate(wednesday)} ~ ${shortWeddingDate(thursday)}`,
-        status: overdue ? "needs-check" : "scheduled",
-        description: overdue
-          ? "연락 예정 기간이 지났습니다. 아직 연락이 없으시면 회사에 문의해주세요."
+        status: callDone ? "done" : "scheduled",
+        description: callDone
+          ? "예식주 금요일부터 통화 완료로 표시됩니다."
           : "예식주 수·목요일에 사회자가 직접 연락드립니다.",
+        note: callDone ? "혹시 아직 연락이 없었다면 회사에 문의해주세요." : undefined,
       });
     } else steps.push({
       id: "emcee-call", title: "사회자가 연락드려요", status: "pending",
@@ -102,9 +105,9 @@ export function buildWeddingTimeline(reservation: WeddingReservation, todayText:
     description: today > wedding ? "예식 예정일이 지났습니다. 실제 진행 완료 여부를 뜻하는 표시는 아닙니다."
       : "약속된 일정에 맞춰 함께하겠습니다.",
   });
-  // 실제 완료 기록이 없는 사회자 연락·예식 당일은 날짜만으로 완료로 바꾸지 않습니다.
+  // 사회자 통화는 예식주 금요일 완료 표시 규칙을 적용하며, 예식 당일의 실제 완료는 추정하지 않습니다.
   const next = steps.find(step => step.id === "company-call" && step.status !== "done")
-    || steps.find(step => step.id === "emcee-call")
+    || steps.find(step => step.id === "emcee-call" && step.status !== "done")
     || steps.find(step => step.id === "wedding" && step.status !== "elapsed");
   if (next && today <= wedding) next.next = true;
   return steps;

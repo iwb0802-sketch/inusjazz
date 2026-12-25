@@ -68,7 +68,7 @@ export function buildWeddingTimeline(reservation: WeddingReservation, todayText:
       status: materialSent ? "done" : materialDay ? "scheduled" : "pending",
       dateLabel: materialDay ? `${shortWeddingDate(materialDay)} · 계약 후 3일` : "계약 등록일 확인 후 안내",
       description: materialSent
-        ? "계약 후 3일이 지나 사회자료 발송으로 표시됩니다."
+        ? ""
         : "계약 후 3일이 지나면 사회자료 발송으로 표시됩니다.",
       note: materialSent ? "혹시 자료를 못받으셨다면 연락주세요." : undefined,
     });
@@ -98,7 +98,7 @@ export function buildWeddingTimeline(reservation: WeddingReservation, todayText:
         dateLabel: `${shortWeddingDate(wednesday)} ~ ${shortWeddingDate(thursday)}`,
         status: callDone ? "done" : "scheduled",
         description: callDone
-          ? "예식주 금요일부터 통화 완료로 표시됩니다."
+          ? ""
           : "예식주 수·목요일에 사회자가 직접 연락드립니다.",
         note: callDone ? "혹시 아직 연락이 없었다면 회사에 문의해주세요." : undefined,
       });

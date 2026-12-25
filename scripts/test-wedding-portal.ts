@@ -9,6 +9,7 @@ const timeline = buildWeddingTimeline(r, "2027-05-12");
 assert.equal(timeline.find(s => s.id === "company-emcee")?.status, "done");
 assert.equal(timeline.find(s => s.id === "company-emcee")?.title, "사회자료 발송");
 assert.equal(timeline.find(s => s.id === "company-emcee")?.dateLabel, "05.12 (수) · 계약 후 3일");
+assert.equal(timeline.find(s => s.id === "company-emcee")?.description, "");
 assert.equal(timeline.find(s => s.id === "company-emcee")?.note, "혹시 자료를 못받으셨다면 연락주세요.");
 for (const today of ["2027-05-09", "2027-05-10", "2027-05-11"]) {
  const materials = buildWeddingTimeline(r, today).find(s => s.id === "company-emcee")!;
@@ -45,6 +46,7 @@ const overdue = buildWeddingTimeline(r, "2027-05-21");
 assert.equal(overdue.find(s => s.id === "company-call")?.status, "needs-check");
 assert.equal(overdue.find(s => s.id === "emcee-call")?.status, "done");
 assert.equal(overdue.find(s => s.id === "emcee-call")?.title, "사회자 통화 완료");
+assert.equal(overdue.find(s => s.id === "emcee-call")?.description, "");
 assert.equal(overdue.find(s => s.id === "emcee-call")?.note, "혹시 아직 연락이 없었다면 회사에 문의해주세요.");
 for (const today of ["2027-05-19", "2027-05-20"]) {
  const call = buildWeddingTimeline(r, today).find(s => s.id === "emcee-call")!;

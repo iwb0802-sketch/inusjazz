@@ -1,0 +1,86 @@
+import assert from "node:assert/strict";
+import { randomBytes } from "node:crypto";
+import { buildWeddingTimeline, koreanToday, parseWeddingDate, type WeddingReservation } from "../shared/weddingTimeline.ts";
+import { sealMessage, openMessage, createSession, readSession, sessionCookie, WEDDING_SESSION_SECONDS } from "../api/_weddingSecurity.ts";
+import handler from "../api/my-wedding.ts";
+
+const r: WeddingReservation = { date: "2027-05-22", time: "12:00", venue: "예시 웨딩홀", arrangement: "재즈 3중주 + 사회", groomName: "이준호", brideName: "김예린", hasEmcee: true, companyEmceeChecked: true, companyFinalCallDone: false };
+const timeline = buildWeddingTimeline(r, "2027-05-12");
+assert.equal(timeline.find(s => s.id === "company-emcee")?.status, "done");
+assert.equal(timeline.find(s => s.id === "company-call")?.dateLabel, "05.15 (토) · 예식 1주 전");
+assert.equal(timeline.find(s => s.id === "emcee-call")?.dateLabel, "05.19 (수) ~ 05.20 (목)");
+assert.equal(timeline.find(s => s.id === "emcee-call")?.status, "scheduled");
+assert.equal(timeline.find(s => s.id === "company-call")?.next, true);
+const overdue = buildWeddingTimeline(r, "2027-05-21");
+assert.equal(overdue.find(s => s.id === "company-call")?.status, "needs-check");
+assert.equal(overdue.find(s => s.id === "emcee-call")?.status, "needs-check");
+assert.equal(buildWeddingTimeline({ ...r, companyFinalCallDone: true }, "2027-05-21").find(s => s.id === "company-call")?.status, "done");
+assert.equal(buildWeddingTimeline({ ...r, hasEmcee: false }, "2027-05-12").length, 3);
+for (const date of ["2027-05-17", "2027-05-18", "2027-05-19", "2027-05-20"]) {
+ assert.equal(buildWeddingTimeline({ ...r, date }, "2027-05-12").find(s => s.id === "emcee-call")?.status, "pending");
+}
+assert.equal(buildWeddingTimeline({ ...r, date: "2027-05-23" }, "2027-05-12").find(s => s.id === "emcee-call")?.dateLabel, "05.19 (수) ~ 05.20 (목)");
+assert.equal(buildWeddingTimeline(r, "2027-05-23").find(s => s.id === "wedding")?.status, "elapsed");
+assert.equal(buildWeddingTimeline(r, "2027-05-23").some(s => s.next), false);
+assert.equal(parseWeddingDate("2027-02-30"), null);
+assert.equal(koreanToday(new Date("2027-05-21T15:00:00Z")), "2027-05-22");
+
+const key = randomBytes(32);
+const message = sealMessage({ name: "예시신부", pin: "1234" }, key, "request");
+assert.deepEqual(openMessage(message, key, "request"), { name: "예시신부", pin: "1234" });
+assert.ok(!JSON.stringify(message).includes("예시신부"));
+assert.throws(() => openMessage({ ...message, body: message.body.replace(/^./, message.body[0] === "A" ? "B" : "A") }, key, "request"));
+assert.throws(() => openMessage(message, key, "response"));
+assert.throws(() => openMessage(message, randomBytes(32), "request"));
+const now = Date.now();
+const token = createSession({ proof: "proof-test", expires: now + 60000 }, key);
+assert.equal(readSession(token, key, now)?.proof, "proof-test");
+assert.equal(readSession(token, key, now + 60001), null);
+assert.equal(readSession(token + "bad", key, now), null);
+assert.equal(readSession(token, randomBytes(32), now), null);
+assert.equal(readSession(createSession({ proof: "test", expires: now + 9999999 }, key), key, now), null);
+assert.match(sessionCookie("test"), /HttpOnly; Secure; SameSite=Strict/);
+assert.ok(!token.includes("proof-test"));
+
+process.env.WEDDING_PORTAL_SECRET = key.toString("base64");
+process.env.VERCEL = "1";
+const realFetch = globalThis.fetch;
+let calls = 0;
+let upstreamRequest: any;
+globalThis.fetch = async (_url, init) => {
+ calls++;
+ upstreamRequest = openMessage(JSON.parse(String(init?.body)), key, "request");
+ return new Response(JSON.stringify(sealMessage({ code: "OK", requestNonce: upstreamRequest.nonce, reservation: { ...r, groom_tel: "DO_NOT_RETURN", supply_price: "DO_NOT_RETURN", remark_contents: "DO_NOT_RETURN" }, proof: "proof-test" }, key, "response")), { headers: { "Content-Type": "application/json" } });
+};
+async function invoke(body: any, extra: any = {}) {
+ let status = 200;
+ let data: any;
+ const headers: Record<string, unknown> = {};
+ const res: any = { setHeader: (n: string, v: any) => { headers[n] = v; }, status: (s: number) => { status = s; return res; }, json: (d: any) => { data = d; return res; } };
+ const req: any = { method: "POST", headers: { origin: "https://www.inusmc.co.kr", "content-type": "application/json", "x-vercel-forwarded-for": "203.0.113.1" }, socket: {}, body, ...extra };
+ await handler(req, res);
+ return { status, data, headers };
+}
+const good = await invoke({ action: "login", name: "예시신부", pin: "1234" });
+assert.equal(good.data.code, "OK");
+assert.ok(!JSON.stringify(good.data).includes("DO_NOT_RETURN"));
+assert.ok(!("proof" in good.data));
+assert.match(String(good.headers["Set-Cookie"]), /HttpOnly/);
+assert.equal(upstreamRequest.pin, "1234");
+assert.equal(upstreamRequest.clientKey.length, 64);
+const atLogin = calls;
+assert.equal((await invoke({ action: "login", name: "예시", pin: "3425" }, { headers: { origin: "https://evil.test", "content-type": "application/json" } })).status, 403);
+assert.equal((await invoke({ action: "read" })).status, 401);
+assert.equal((await invoke({ action: "login", name: "예시", pin: "12345" })).status, 400);
+assert.equal((await invoke({ action: "login", name: "예시", pin: "1234" }, { method: "GET" })).status, 405);
+assert.equal(calls, atLogin);
+const cookie = String(good.headers["Set-Cookie"]).split(";")[0];
+assert.equal((await invoke({ action: "read" }, { headers: { origin: "https://www.inusmc.co.kr", "content-type": "application/json", cookie } })).data.code, "OK");
+assert.equal(upstreamRequest.proof, "proof-test");
+assert.equal(upstreamRequest.pin, undefined);
+assert.match(String((await invoke({ action: "logout" })).headers["Set-Cookie"]), /Max-Age=0/);
+assert.equal(WEDDING_SESSION_SECONDS, 1200);
+globalThis.fetch = async () => new Response(JSON.stringify(sealMessage({ code: "OK", requestNonce: "different-request", reservation: r, proof: "old-proof" }, key, "response")));
+assert.equal((await invoke({ action: "login", name: "예시신부", pin: "1234" })).status, 502);
+globalThis.fetch = realFetch;
+console.log("고객 타임라인·암호화·세션·API 개인정보 제한 테스트 통과");

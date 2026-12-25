@@ -12,6 +12,7 @@ const Contest = lazy(() => import("@/pages/Contest"));
 const Schedule = lazy(() => import("./pages/Schedule"));
 const McMySchedule = lazy(() => import("./pages/McMySchedule"));
 const SingerMySchedule = lazy(() => import("./pages/SingerMySchedule"));
+const MyWedding = lazy(() => import("./pages/MyWedding"));
 const PerformanceSchedule = lazy(() => import("./pages/PerformanceSchedule"));
 const WeekendPerformance = lazy(() => import("./pages/WeekendPerformance"));
 const AiScript = lazy(() => import("./pages/AiScript"));
@@ -28,6 +29,7 @@ function Router() {
       <Route path={"/schedule"} component={Schedule} />
       <Route path={"/mclist"} component={McMySchedule} />
       <Route path={"/songlist"} component={SingerMySchedule} />
+      <Route path={"/mywedding"} component={MyWedding} />
       <Route path={"/performance-schedule"} component={PerformanceSchedule} />
       <Route path={"/weekend-performance"} component={WeekendPerformance} />
       <Route path={"/ai-script"} component={AiScript} />
@@ -45,13 +47,14 @@ function App() {
   const isAudioStudio = location === "/audio";
   const isMcMySchedule = location === "/mclist";
   const isSingerMySchedule = location === "/songlist";
+  const isMyWedding = location === "/mywedding";
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
           <Router />
-          {!isAiScript && !isAudioStudio && !isMcMySchedule && !isSingerMySchedule && (
+          {!isAiScript && !isAudioStudio && !isMcMySchedule && !isSingerMySchedule && !isMyWedding && (
             <Suspense fallback={null}>
               <AiConsultWidget bottomOffset={88} showAfterScroll />
             </Suspense>

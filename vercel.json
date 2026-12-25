@@ -1,6 +1,16 @@
 {
   "buildCommand": "npx pnpm install --no-frozen-lockfile && npx vite build",
   "outputDirectory": "dist/public",
+  "headers": [
+    {
+      "source": "/mywedding",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ],
   "rewrites": [
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],

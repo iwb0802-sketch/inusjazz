@@ -7,14 +7,28 @@ import handler from "../api/my-wedding.ts";
 const r: WeddingReservation = { date: "2027-05-22", time: "12:00", venue: "예시 웨딩홀", arrangement: "재즈 3중주 + 사회", groomName: "이준호", brideName: "김예린", hasEmcee: true, companyEmceeChecked: true, companyFinalCallDone: false };
 const timeline = buildWeddingTimeline(r, "2027-05-12");
 assert.equal(timeline.find(s => s.id === "company-emcee")?.status, "done");
-assert.equal(timeline.find(s => s.id === "company-call")?.dateLabel, "05.15 (토) · 예식 1주 전");
+assert.equal(timeline.find(s => s.id === "company-call")?.dateLabel, "05.18 (화) · 예식주 화요일");
+assert.match(timeline.find(s => s.id === "company-call")!.description, /예식주 화요일/);
 assert.equal(timeline.find(s => s.id === "emcee-call")?.dateLabel, "05.19 (수) ~ 05.20 (목)");
 assert.equal(timeline.find(s => s.id === "emcee-call")?.status, "scheduled");
 assert.equal(timeline.find(s => s.id === "company-call")?.next, true);
+assert.equal(buildWeddingTimeline(r, "2027-05-17").find(s => s.id === "company-call")?.status, "scheduled");
+assert.equal(buildWeddingTimeline(r, "2027-05-18").find(s => s.id === "company-call")?.status, "scheduled");
+assert.equal(buildWeddingTimeline(r, "2027-05-19").find(s => s.id === "company-call")?.status, "needs-check");
+for (const date of ["2027-05-18", "2027-05-19", "2027-05-20", "2027-05-21", "2027-05-22", "2027-05-23"]) {
+ assert.equal(buildWeddingTimeline({ ...r, date }, "2027-05-12").find(s => s.id === "company-call")?.dateLabel, "05.18 (화) · 예식주 화요일");
+}
+const mondayCall = buildWeddingTimeline({ ...r, date: "2027-05-17" }, "2027-05-12").find(s => s.id === "company-call")!;
+assert.equal(mondayCall.status, "pending");
+assert.equal(mondayCall.dateLabel, "월요일 예식 · 연락 일정 별도 안내");
+assert.equal(buildWeddingTimeline({ ...r, date: "2027-01-01" }, "2026-12-25").find(s => s.id === "company-call")?.dateLabel, "12.29 (화) · 예식주 화요일");
+assert.equal(buildWeddingTimeline({ ...r, date: "2027-08-01" }, "2027-07-20").find(s => s.id === "company-call")?.dateLabel, "07.27 (화) · 예식주 화요일");
 const overdue = buildWeddingTimeline(r, "2027-05-21");
 assert.equal(overdue.find(s => s.id === "company-call")?.status, "needs-check");
 assert.equal(overdue.find(s => s.id === "emcee-call")?.status, "needs-check");
 assert.equal(buildWeddingTimeline({ ...r, companyFinalCallDone: true }, "2027-05-21").find(s => s.id === "company-call")?.status, "done");
+assert.equal(buildWeddingTimeline({ ...r, companyFinalCallDone: true }, "2027-05-21").find(s => s.id === "company-call")?.dateLabel, undefined);
+assert.equal(buildWeddingTimeline({ ...r, hasEmcee: false }, "2027-05-12").find(s => s.id === "company-call")?.dateLabel, "05.18 (화) · 예식주 화요일");
 assert.equal(buildWeddingTimeline({ ...r, hasEmcee: false }, "2027-05-12").length, 3);
 for (const date of ["2027-05-17", "2027-05-18", "2027-05-19", "2027-05-20"]) {
  assert.equal(buildWeddingTimeline({ ...r, date }, "2027-05-12").find(s => s.id === "emcee-call")?.status, "pending");
@@ -63,6 +77,7 @@ async function invoke(body: any, extra: any = {}) {
 }
 const good = await invoke({ action: "login", name: "예시신부", pin: "1234" });
 assert.equal(good.data.code, "OK");
+assert.equal(good.data.timeline.find((s: any) => s.id === "company-call")?.dateLabel, "05.18 (화) · 예식주 화요일");
 assert.ok(!JSON.stringify(good.data).includes("DO_NOT_RETURN"));
 assert.ok(!("proof" in good.data));
 assert.match(String(good.headers["Set-Cookie"]), /HttpOnly/);

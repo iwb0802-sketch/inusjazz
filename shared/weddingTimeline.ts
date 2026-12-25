@@ -46,8 +46,12 @@ export function buildWeddingTimeline(reservation: WeddingReservation, todayText:
   const wedding = parseWeddingDate(reservation.date);
   const today = parseWeddingDate(todayText);
   if (!wedding || !today) throw new Error("예식 날짜를 확인할 수 없습니다.");
-  const companyDay = new Date(wedding.getTime() - 7 * DAY);
-  const companyOverdue = today > companyDay;
+  const weekday = wedding.getUTCDay();
+  const monday = new Date(wedding.getTime() - ((weekday + 6) % 7) * DAY);
+  const companyTuesday = new Date(monday.getTime() + DAY);
+  // 월요일 예식에는 예식 이후 화요일을 연락 예정일로 표시하지 않습니다.
+  const companyDay = companyTuesday <= wedding ? companyTuesday : null;
+  const companyOverdue = companyDay !== null && today > companyDay;
   const steps: WeddingStep[] = [{
     id: "reservation", title: "계약 및 예약 등록", status: "done",
     description: "회사에 등록된 예식 정보와 계약 편성을 확인하세요.",
@@ -61,19 +65,20 @@ export function buildWeddingTimeline(reservation: WeddingReservation, todayText:
   });
   steps.push({
     id: "company-call", title: "회사에서 연락드려요",
-    dateLabel: reservation.companyFinalCallDone ? undefined : `${shortWeddingDate(companyDay)} · 예식 1주 전`,
-    status: reservation.companyFinalCallDone ? "done" : companyOverdue ? "needs-check" : "scheduled",
+    dateLabel: reservation.companyFinalCallDone ? undefined
+      : companyDay ? `${shortWeddingDate(companyDay)} · 예식주 화요일`
+      : "월요일 예식 · 연락 일정 별도 안내",
+    status: reservation.companyFinalCallDone ? "done" : !companyDay ? "pending" : companyOverdue ? "needs-check" : "scheduled",
     description: reservation.companyFinalCallDone
       ? "회사 측 최종 안내전화가 완료되었습니다."
+      : !companyDay ? "예식 전 회사 연락 일정은 별도로 안내드립니다."
       : companyOverdue ? "예정일이 지났으며 완료 확인 전입니다. 연락을 받지 못하셨다면 회사에 문의해주세요."
-      : "예식 진행과 준비사항을 함께 확인합니다.",
+      : "예식주 화요일에 연락드려 예식 진행과 준비사항을 함께 확인합니다.",
   });
   if (reservation.hasEmcee) {
     // 월~목 예식은 해당 주 수·목이 예식 이후일 수 있어, 날짜를 임의로 지정하지 않습니다.
-    const weekday = wedding.getUTCDay();
     const weekendOrFriday = weekday === 0 || weekday >= 5;
     if (weekendOrFriday) {
-      const monday = new Date(wedding.getTime() - ((weekday + 6) % 7) * DAY);
       const wednesday = new Date(monday.getTime() + 2 * DAY);
       const thursday = new Date(monday.getTime() + 3 * DAY);
       const overdue = today > thursday;

@@ -4,9 +4,27 @@ import { buildWeddingTimeline, koreanToday, parseWeddingDate, type WeddingReserv
 import { sealMessage, openMessage, createSession, readSession, sessionCookie, WEDDING_SESSION_SECONDS } from "../api/_weddingSecurity.ts";
 import handler from "../api/my-wedding.ts";
 
-const r: WeddingReservation = { date: "2027-05-22", time: "12:00", venue: "예시 웨딩홀", arrangement: "재즈 3중주 + 사회", groomName: "이준호", brideName: "김예린", hasEmcee: true, companyEmceeChecked: true, companyFinalCallDone: false };
+const r: WeddingReservation = { date: "2027-05-22", contractDate: "2027-05-09", time: "12:00", venue: "예시 웨딩홀", arrangement: "재즈 3중주 + 사회", groomName: "이준호", brideName: "김예린", hasEmcee: true, companyEmceeChecked: true, companyFinalCallDone: false };
 const timeline = buildWeddingTimeline(r, "2027-05-12");
 assert.equal(timeline.find(s => s.id === "company-emcee")?.status, "done");
+assert.equal(timeline.find(s => s.id === "company-emcee")?.title, "사회자료 발송");
+assert.equal(timeline.find(s => s.id === "company-emcee")?.dateLabel, "05.12 (수) · 계약 후 3일");
+assert.equal(timeline.find(s => s.id === "company-emcee")?.note, "혹시 자료를 못받으셨다면 연락주세요.");
+for (const today of ["2027-05-09", "2027-05-10", "2027-05-11"]) {
+ const materials = buildWeddingTimeline(r, today).find(s => s.id === "company-emcee")!;
+ assert.equal(materials.status, "scheduled");
+ assert.equal(materials.title, "사회자료 발송예정");
+ assert.equal(materials.note, undefined);
+}
+assert.equal(buildWeddingTimeline({ ...r, companyEmceeChecked: false }, "2027-05-12").find(s => s.id === "company-emcee")?.status, "done");
+for (const contractDate of [undefined, "", "0000-00-00", "2027-02-30"]) {
+ const materials = buildWeddingTimeline({ ...r, contractDate }, "2027-05-12").find(s => s.id === "company-emcee")!;
+ assert.equal(materials.status, "pending");
+ assert.equal(materials.title, "사회자료 발송예정");
+ assert.equal(materials.dateLabel, "계약 등록일 확인 후 안내");
+}
+assert.equal(buildWeddingTimeline({ ...r, contractDate: "2026-12-31" }, "2027-01-03").find(s => s.id === "company-emcee")?.title, "사회자료 발송");
+assert.equal(buildWeddingTimeline({ ...r, hasEmcee: false }, "2027-05-12").some(s => s.id === "company-emcee"), false);
 assert.equal(timeline.find(s => s.id === "company-call")?.dateLabel, "05.18 (화) · 예식주 화요일");
 assert.match(timeline.find(s => s.id === "company-call")!.description, /예식주 화요일/);
 assert.equal(timeline.find(s => s.id === "emcee-call")?.dateLabel, "05.19 (수) ~ 05.20 (목)");
@@ -96,6 +114,8 @@ async function invoke(body: any, extra: any = {}) {
 const good = await invoke({ action: "login", name: "예시신부", pin: "1234" });
 assert.equal(good.data.code, "OK");
 assert.equal(good.data.timeline.find((s: any) => s.id === "company-call")?.dateLabel, "05.18 (화) · 예식주 화요일");
+assert.equal(good.data.reservation.contractDate, r.contractDate);
+assert.equal(good.data.timeline.find((s: any) => s.id === "company-emcee")?.title, "사회자료 발송예정");
 assert.ok(!JSON.stringify(good.data).includes("DO_NOT_RETURN"));
 assert.ok(!("proof" in good.data));
 assert.match(String(good.headers["Set-Cookie"]), /HttpOnly/);

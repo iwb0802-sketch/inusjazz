@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { randomBytes } from "node:crypto";
+import { createHmac, randomBytes } from "node:crypto";
 import { spawn } from "node:child_process";
 import { mkdtempSync, mkdirSync, writeFileSync, copyFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -12,9 +12,10 @@ mkdirSync(admin, { recursive: true });
 mkdirSync(join(root, "bns/include"), { recursive: true });
 const key = randomBytes(32);
 writeFileSync(join(admin, "customer_wedding_config.php"), `<?php define('WEDDING_PORTAL_SECRET', '${key.toString("base64")}');\n`);
-copyFileSync("/home/ubuntu/output/wedding-portal/customer_wedding_api.php", join(admin, "customer_wedding_api.php"));
+copyFileSync(new URL("../server/godohosting/customer_wedding_api.php", import.meta.url), join(admin, "customer_wedding_api.php"));
+copyFileSync(new URL("../server/godohosting/customer_wedding_crypto.php", import.meta.url), join(admin, "customer_wedding_crypto.php"));
 function row(id: number, bride: string, bphone: string, date = "2027-05-22") {
- const r: any = { mst_seq: id, dtl_seq: id + 100, cust_seq: id + 200, play_date: date, play_time: "12:00", play_space: "가상 예식장", play_group: "재즈 3중주 + 사회", order_name: "개인", groom_name: `가상신랑${id}`, groom_tel: "01011112222", bride_name: bride, bride_tel: bphone, emcee_last_check: "Y", cust_last_check: "N" };
+ const r: any = { mst_seq: id, dtl_seq: id + 100, cust_seq: id + 200, play_date: date, contract_date: "2026-12-25", play_time: "12:00", play_space: "가상 예식장", play_group: "재즈 3중주 + 사회", order_name: "개인", groom_name: `가상신랑${id}`, groom_tel: "01011112222", bride_name: bride, bride_tel: bphone, emcee_last_check: "Y", cust_last_check: "N" };
  for (let i = 1; i <= 12; i++) r[`instrument${String(i).padStart(2, "0")}`] = i === 12 ? "김민수 사회" : "";
  return r;
 }
@@ -40,7 +41,11 @@ function mysql_query($sql){
 function mysql_fetch_assoc($result){if($result->index>=count($result->rows))return false;return $result->rows[$result->index++];}
 `);
 const port = 18867;
-const server = spawn("php", ["-S", `127.0.0.1:${port}`, "-t", root], { stdio: "ignore" });
+const pure = process.env.WEDDING_PURE_PHP_TEST === "1";
+const options = pure ? ["-d", "disable_functions=openssl_encrypt,openssl_decrypt,openssl_random_pseudo_bytes"] : [];
+const server = process.env.WEDDING_PHP_CGI
+ ? spawn(process.execPath, [new URL("./wedding-php-cgi-runner.cjs", import.meta.url).pathname, root, String(port)], { stdio: "ignore" })
+ : spawn("php", [...options, "-S", `127.0.0.1:${port}`, "-t", root], { stdio: "ignore" });
 const url = `http://127.0.0.1:${port}/bns/admin/customer_wedding_api.php`;
 const sent = (body: object) => sealMessage({ timestamp: Math.floor(Date.now() / 1000), nonce: randomBytes(16).toString("hex"), ...body }, key, "request");
 async function post(message: object) { return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(message) }); }
@@ -55,9 +60,28 @@ try {
  for (let i=0; i<30; i++) { try { await fetch(url); break; } catch { await new Promise(r => setTimeout(r, 100)); } }
  assert.equal((await fetch(url)).status, 405);
  assert.equal((await post({ action: "login", name: "ガイド", pin: "3425" })).status, 403);
+ const tampered = sent({ action: "read", proof: "invalid-connection-probe" });
+ tampered.body = "invalid";
+ const rejected = await (await post(tampered)).json() as any;
+ assert.equal(rejected.stage, "MAC");
+ assert.ok(!("diagnostic" in rejected));
+ const macKey = createHmac("sha256", key).update("request-mac").digest();
+ for (const [body, stage] of [["****", "BODY_BASE64"], [Buffer.from("short").toString("base64"), "BODY_CIPHER"]]) {
+  const malformed = sent({ action: "read", proof: "invalid-connection-probe" });
+  malformed.body = body;
+  malformed.mac = createHmac("sha256", macKey).update(`v1|request|${malformed.iv}|${body}`).digest("hex");
+  const diagnostic = await (await post(malformed)).json() as any;
+  assert.equal(diagnostic.build, "20261225-r7");
+  assert.equal(diagnostic.stage, stage);
+  assert.equal(diagnostic.diagnostic.encryptSelfTest, true);
+  assert.equal(diagnostic.diagnostic.decryptSelfTest, true);
+  assert.equal(diagnostic.diagnostic.inlineEnabled, false);
+  assert.ok(!JSON.stringify(diagnostic).includes(key.toString("base64")));
+ }
  const good = await login("가상신부A", "4444");
  assert.equal(good.code, "OK");
  assert.equal(good.reservation.brideName, "가상신부A");
+ assert.equal(good.reservation.contractDate, "2026-12-25");
  assert.equal(good.reservation.companyEmceeChecked, true);
  assert.equal(good.reservation.companyFinalCallDone, false);
  assert.equal(good.reservation.hasEmcee, true);

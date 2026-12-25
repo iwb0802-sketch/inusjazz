@@ -167,7 +167,7 @@ export default function MyWedding() {
             </div>
           </li>)}
         </ol>
-        <aside className="wedding-guidance"><Info size={18} /><div>{reservation.hasEmcee && <p>회사 사회확인과 사회자 연락은 별도 단계입니다.</p>}<p>회사 연락은 예정일이 지나도 자동으로 완료 처리되지 않습니다.</p>{reservation.hasEmcee && <p>사회자 통화는 예식주 금요일부터 완료로 표시됩니다.</p>}</div></aside>
+        <aside className="wedding-guidance"><Info size={18} /><div>{reservation.hasEmcee && <p>사회자료 안내와 사회자 연락은 별도 단계입니다.</p>}<p>회사 연락은 예정일이 지나도 자동으로 완료 처리되지 않습니다.</p>{reservation.hasEmcee && <p>사회자 통화는 예식주 금요일부터 완료로 표시됩니다.</p>}</div></aside>
       </>}
     </main>
     <footer className="wedding-footer">소중한 날의 준비를 함께합니다.<span>이너스뮤직</span></footer>

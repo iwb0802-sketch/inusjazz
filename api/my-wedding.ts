@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { randomBytes } from "node:crypto";
-import { buildWeddingTimeline, koreanToday, type WeddingReservation } from "../shared/weddingTimeline.js";
+import { buildWeddingTimeline, koreanToday, parseWeddingDate, type WeddingReservation } from "../shared/weddingTimeline.js";
 import {
   weddingKey, sealMessage, openMessage, clientFingerprint, createSession, readSession,
   sessionCookie, WEDDING_SESSION_COOKIE, WEDDING_SESSION_SECONDS,
@@ -18,7 +18,9 @@ function safeReservation(value: unknown): WeddingReservation {
     || typeof r.companyEmceeChecked !== "boolean" || typeof r.companyFinalCallDone !== "boolean") throw new Error("WEDDING_RESPONSE");
   // 허용 항목만 반환하며 PHP 응답의 추가 항목도 그대로 공개하지 않습니다.
   return {
-    date: r.date, time: cleanText(r.time, 40), venue: cleanText(r.venue, 200),
+    date: r.date,
+    contractDate: typeof r.contractDate === "string" && parseWeddingDate(r.contractDate) ? r.contractDate : "",
+    time: cleanText(r.time, 40), venue: cleanText(r.venue, 200),
     arrangement: cleanText(r.arrangement, 300), groomName: cleanText(r.groomName, 80),
     brideName: cleanText(r.brideName, 80), hasEmcee: r.hasEmcee,
     companyEmceeChecked: r.companyEmceeChecked, companyFinalCallDone: r.companyFinalCallDone,

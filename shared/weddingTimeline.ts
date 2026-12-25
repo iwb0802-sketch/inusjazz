@@ -1,6 +1,7 @@
 // 고객 전용 응답에 허용되는 정보만 정의합니다. 내부 메모·금액·연락처는 포함하지 않습니다.
 export type WeddingReservation = {
   date: string;
+  contractDate?: string;
   time: string;
   venue: string;
   arrangement: string;
@@ -57,13 +58,21 @@ export function buildWeddingTimeline(reservation: WeddingReservation, todayText:
     id: "reservation", title: "계약 및 예약 등록", status: "done",
     description: "회사에 등록된 예식 정보와 계약 편성을 확인하세요.",
   }];
-  if (reservation.hasEmcee) steps.push({
-    id: "company-emcee", title: "회사 사회 진행 확인",
-    status: reservation.companyEmceeChecked ? "done" : "pending",
-    description: reservation.companyEmceeChecked
-      ? "회사 측 사회 진행 확인이 완료되었습니다."
-      : "회사 측 사회 진행 확인 후 완료로 표시됩니다.",
-  });
+  if (reservation.hasEmcee) {
+    // 기존 DB의 계약 등록일 기준이며, 관리자 사회확인 체크 상태와는 별개입니다.
+    const contractDay = parseWeddingDate(reservation.contractDate || "");
+    const materialDay = contractDay ? new Date(contractDay.getTime() + 3 * DAY) : null;
+    const materialSent = materialDay !== null && today >= materialDay;
+    steps.push({
+      id: "company-emcee", title: materialSent ? "사회자료 발송" : "사회자료 발송예정",
+      status: materialSent ? "done" : materialDay ? "scheduled" : "pending",
+      dateLabel: materialDay ? `${shortWeddingDate(materialDay)} · 계약 후 3일` : "계약 등록일 확인 후 안내",
+      description: materialSent
+        ? "계약 후 3일이 지나 사회자료 발송으로 표시됩니다."
+        : "계약 후 3일이 지나면 사회자료 발송으로 표시됩니다.",
+      note: materialSent ? "혹시 자료를 못받으셨다면 연락주세요." : undefined,
+    });
+  }
   steps.push({
     id: "company-call", title: "회사에서 연락드려요",
     dateLabel: reservation.companyFinalCallDone ? undefined

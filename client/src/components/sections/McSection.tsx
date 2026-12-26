@@ -954,7 +954,7 @@ export default function McSection() {
                     {mc.tags.slice(0, 2).map((tag, j) => (
                       <div key={j} className="t7 flex items-center gap-2 text-[rgba(240,239,233,0.80)]">
                         <span className="w-0.5 h-0.5 rounded-full bg-[#5BBCB4] flex-shrink-0" />
-                        {tag}
+                        <span>{tag.split(/(\d{1,3}(?:,\d{3})+회)/).map((s, k) => (k % 2 ? <span key={k} className="whitespace-nowrap">{s}</span> : s))}</span>
                       </div>
                     ))}
                   </div>

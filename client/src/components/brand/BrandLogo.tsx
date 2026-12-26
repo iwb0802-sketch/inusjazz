@@ -16,7 +16,7 @@ interface BrandLogoProps {
 export default function BrandLogo({ service, hideServiceOnMobile = false, stacked = false, onPhoto = false, className = "" }: BrandLogoProps) {
   const serviceCls = `uppercase ${hideServiceOnMobile ? "hidden sm:inline" : ""}`;
   const shadow = onPhoto ? "0 1px 8px rgba(0,0,0,0.6)" : undefined;
-  const serviceStyle = { textShadow: shadow, color: "#8A8B93", fontSize: "0.6875rem", letterSpacing: "0.2em", fontWeight: 500 } as const;
+  const serviceStyle = { textShadow: shadow, color: "#A9AAB2", fontSize: "0.8125rem", letterSpacing: "0.2em", fontWeight: 500 } as const;
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <img src="/images/inus-logo.png" alt="" aria-hidden="true" className="h-7 md:h-8 w-auto shrink-0" />

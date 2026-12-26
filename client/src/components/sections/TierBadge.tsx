@@ -11,7 +11,7 @@ export const TIER_STYLE: Record<string, { background: string; border: string; co
   SIGNATURE: { background: "#C9A96E", border: "none", color: "#0D0E12" },
   PREMIUM: { background: "rgba(13,14,18,0.75)", border: "1px solid #C9A96E", color: "#C9A96E" },
   BEST: { background: "rgba(13,14,18,0.75)", border: "1px solid rgba(240,239,233,0.6)", color: "#F0EFE9" },
-  STANDARD: { background: "rgba(13,14,18,0.75)", border: "none", color: "rgba(240,239,233,0.7)" },
+  STANDARD: { background: "rgba(13,14,18,0.75)", border: "none", color: "rgba(240,239,233, 0.8)" },
 };
 
 export default function TierBadge({ tier, className = "" }: { tier: McTier; className?: string }) {
@@ -23,7 +23,7 @@ export default function TierBadge({ tier, className = "" }: { tier: McTier; clas
         height: 26,
         borderRadius: 4,
         fontFamily: "var(--font-sans)",
-        fontSize: 12,
+        fontSize: 13,
         fontWeight: 600,
         lineHeight: 1,
         letterSpacing: "1px",

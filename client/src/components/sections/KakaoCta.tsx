@@ -18,7 +18,7 @@ export default function KakaoCta() {
           <br />
           <span className="text-[#5BBCB4]">상담</span> 받아보세요
         </h2>
-        <p className="t7 text-[rgba(240,239,233,0.70)] mb-10">
+        <p className="t7 text-[rgba(240,239,233,0.80)] mb-10">
           실제 본식 진행 영상과 전체 흐름을 확인해보신 후, 현재 예약 진행 상황도 함께 확인해보시기 바랍니다.
         </p>
         <a

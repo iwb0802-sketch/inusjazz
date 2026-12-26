@@ -12,8 +12,22 @@ export function initBottomBarSync() {
   const watched = new WeakSet<Element>();
   const attrObserver = new MutationObserver(() => schedule());
 
-  const gap = (el: HTMLElement) => Math.round(el.offsetHeight + (parseFloat(getComputedStyle(el).bottom) || 0));
-  const shown = (el: HTMLElement) => parseFloat(getComputedStyle(el).opacity || "1") >= 0.5;
+  const gap = (el: HTMLElement) => Math.round(el.offsetHeight + Math.max(0, parseFloat(getComputedStyle(el).bottom) || 0));
+  // 전환 중이면 "도착할 불투명도"를 기준으로 판단해, 챗봇이 바와 같은 타이밍에 비켜나도록 한다
+  const shown = (el: HTMLElement) => {
+    let o = parseFloat(getComputedStyle(el).opacity || "1");
+    try {
+      for (const a of el.getAnimations()) {
+        if ((a as CSSTransition).transitionProperty !== "opacity") continue;
+        const kf = (a.effect as KeyframeEffect).getKeyframes();
+        const last = kf[kf.length - 1] as { opacity?: string | number } | undefined;
+        if (last && last.opacity != null) o = parseFloat(String(last.opacity));
+      }
+    } catch {
+      /* getAnimations 미지원 환경: 계산된 값 사용 */
+    }
+    return o >= 0.5;
+  };
 
   function update() {
     raf = 0;
@@ -43,6 +57,8 @@ export function initBottomBarSync() {
     }
     root.style.setProperty("--inus-bar-h", full + "px");
     root.style.setProperty("--inus-bar-vis-h", vis + "px");
+    if (vis > 0) root.setAttribute("data-bar-up", "");
+    else root.removeAttribute("data-bar-up");
     if (full > 0) root.setAttribute("data-has-bar", "");
     else root.removeAttribute("data-has-bar");
     if (floatShown) root.setAttribute("data-has-float", "");

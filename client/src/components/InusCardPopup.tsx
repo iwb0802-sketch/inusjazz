@@ -28,15 +28,18 @@ export default function InusCardPopup() {
 
   useEffect(() => {
     const onScroll = () => {
-      const limit = window.innerHeight * 0.75;
-      setPastHero(window.scrollY > limit);
+      setPastHero(window.scrollY > window.innerHeight * 0.4);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
-  // 히어로를 지나면 펼쳐진 카드는 접어둔다
+  // 첫 화면을 벗어나면 펼쳐진 카드는 접어둔다
   useEffect(() => {
     if (pastHero && expanded) setExpanded(false);
   }, [pastHero, expanded]);
@@ -56,7 +59,7 @@ export default function InusCardPopup() {
   return (
     <div
       className={`inus-card-pop fixed top-20 left-4 sm:left-6 z-[100] transition-all duration-300 ${
-        pastHero ? "opacity-0 -translate-y-2 pointer-events-none" : "opacity-100 translate-y-0"
+        pastHero ? "opacity-0 -translate-y-2 pointer-events-none invisible" : "opacity-100 translate-y-0"
       }`}
       aria-hidden={pastHero}
       style={{ animation: "fadeInUp 0.4s cubic-bezier(0.23,1,0.32,1)" }}
@@ -71,14 +74,14 @@ export default function InusCardPopup() {
           <span className="lbl text-[#5BBCB4] uppercase">NEW</span>
           <span>모바일 청첩장</span>
           {expanded
-            ? <ChevronUp size={12} className="text-[#5BBCB4]/70" />
-            : <ChevronDown size={12} className="text-[#5BBCB4]/70" />
+            ? <ChevronUp size={12} className="text-[#5BBCB4]/85" />
+            : <ChevronDown size={12} className="text-[#5BBCB4]/85" />
           }
         </button>
         <button
           type="button"
           onClick={handleClose}
-          className="relative after:content-[''] after:absolute after:-inset-1 w-7 h-7 flex items-center justify-center rounded-full border border-[rgba(240,239,233,0.10)] bg-[#0D0E12]/80 text-[rgba(240,239,233,0.70)] hover:text-[#F0EFE9] transition-colors backdrop-blur"
+          className="relative after:content-[''] after:absolute after:-inset-1 w-7 h-7 flex items-center justify-center rounded-full border border-[rgba(240,239,233,0.10)] bg-[#0D0E12]/80 text-[rgba(240,239,233,0.80)] hover:text-[#F0EFE9] transition-colors backdrop-blur"
         >
           <X size={12} />
         </button>
@@ -100,7 +103,7 @@ export default function InusCardPopup() {
             <h3 className="t3 text-[#F0EFE9]">
               이너스뮤직 모바일 청첩장
             </h3>
-            <p className="t7 mt-1.5 text-[rgba(240,239,233,0.70)]">
+            <p className="t7 mt-1.5 text-[rgba(240,239,233,0.80)]">
               예약 고객님께 제작을 지원해 드립니다.
             </p>
           </div>
@@ -141,11 +144,11 @@ export default function InusCardPopup() {
           </div>
 
           {/* 하단 */}
-          <div className="t7 flex justify-between px-5 pb-4 text-[rgba(240,239,233,0.70)]">
-            <button type="button" onClick={handleCloseTodayOff} className="relative after:content-[''] after:absolute after:-inset-y-2.5 after:-inset-x-1 hover:text-[rgba(240,239,233,0.70)] transition-colors">
+          <div className="t7 flex justify-between px-5 pb-4 text-[rgba(240,239,233,0.80)]">
+            <button type="button" onClick={handleCloseTodayOff} className="relative after:content-[''] after:absolute after:-inset-y-2.5 after:-inset-x-1 hover:text-[#F0EFE9] transition-colors">
               오늘 하루 보지 않기
             </button>
-            <button type="button" onClick={handleClose} className="relative after:content-[''] after:absolute after:-inset-y-2.5 after:-inset-x-1 hover:text-[rgba(240,239,233,0.70)] transition-colors">
+            <button type="button" onClick={handleClose} className="relative after:content-[''] after:absolute after:-inset-y-2.5 after:-inset-x-1 hover:text-[#F0EFE9] transition-colors">
               닫기
             </button>
           </div>

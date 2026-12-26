@@ -115,7 +115,7 @@ export default function ProcessSection() {
                     {step.badge}
                   </span>
                 )}
-                <p className="t7 mt-2.5 text-[rgba(240,239,233,0.70)] break-keep">{step.desc}</p>
+                <p className="t7 mt-2.5 text-[rgba(240,239,233,0.80)] break-keep">{step.desc}</p>
               </div>
             );
           })}
@@ -183,7 +183,7 @@ export default function ProcessSection() {
                     >
                       {point.title}
                     </p>
-                    <p className="t7 mt-1.5 text-[rgba(240,239,233,0.70)] break-keep">
+                    <p className="t7 mt-1.5 text-[rgba(240,239,233,0.80)] break-keep">
                       {point.desc}
                     </p>
                   </div>

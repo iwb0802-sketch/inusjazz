@@ -68,8 +68,8 @@ strong { font-weight: 600; }
 .t4 { font-weight: 600; font-size: 17px; line-height: 1.5; letter-spacing: -0.01em; }
 .t5 { font-weight: 400; font-size: 16px; line-height: 1.75; letter-spacing: -0.01em; text-wrap: pretty; }
 .t6 { font-weight: 400; font-size: 15px; line-height: 1.75; letter-spacing: -0.005em; text-wrap: pretty; }
-.t7 { font-weight: 400; font-size: 13px; line-height: 1.6; letter-spacing: 0; }
-.t8 { font-weight: 600; font-size: 12px; line-height: 1; letter-spacing: 0.02em; }
+.t7 { font-weight: 400; font-size: 14px; line-height: 1.6; letter-spacing: 0; }
+.t8 { font-weight: 600; font-size: 13px; line-height: 1; letter-spacing: 0.02em; }
 .t8.caps { text-transform: uppercase; letter-spacing: 0.08em; }
 p.t6 + p.t6 { margin-top: 1em; }
 
@@ -77,7 +77,7 @@ p.t6 + p.t6 { margin-top: 1em; }
 .lbl {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.4;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -108,7 +108,7 @@ p.t6 + p.t6 { margin-top: 1em; }
 .n2 .won, .won {
   font-family: var(--font-serif-kr);
   font-weight: 500;
-  font-size: max(12px, 0.55em);
+  font-size: max(13px, 0.55em);
   letter-spacing: 0;
   margin-left: 0.15em;
 }
@@ -184,7 +184,7 @@ p.t6 + p.t6 { margin-top: 1em; }
 .stat .stat-unit {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: max(12px, 0.45em);
+  font-size: max(13px, 0.45em);
   letter-spacing: 0;
   margin-left: 0.14em;
   font-variant-numeric: normal;
@@ -200,7 +200,7 @@ p.t6 + p.t6 { margin-top: 1em; }
 .stat-lbl {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.4;
   letter-spacing: 0;
   font-style: normal;
@@ -233,7 +233,7 @@ p.t6 + p.t6 { margin-top: 1em; }
 .stat-since {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.4;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -244,8 +244,8 @@ p.t6 + p.t6 { margin-top: 1em; }
 /* ---------- 사회자 스페셜리스트 카드 '이런 예식에' ---------- */
 .mc-fit { display: flex; flex-direction: column; row-gap: 4px; }
 .mc-fit-l {
-  font-family: var(--font-sans); font-weight: 500; font-size: 12px; line-height: 1.5;
-  letter-spacing: 0; color: rgba(255,255,255,.6); font-style: normal;
+  font-family: var(--font-sans); font-weight: 500; font-size: 13px; line-height: 1.5;
+  letter-spacing: 0; color: rgba(255,255,255,.78); font-style: normal;
 }
 .mc-fit-d {
   font-family: var(--font-sans); font-weight: 600; font-size: 14px; line-height: 1.5;
@@ -303,6 +303,11 @@ p.t6 + p.t6 { margin-top: 1em; }
     bottom: calc(var(--inus-bar-vis-h, 0px) + 12px + env(safe-area-inset-bottom, 0px)) !important;
   }
   html[data-has-float] .ai-fab-btn { right: 28px !important; }
+  /* 바가 올라올 때는 즉시 비켜나고, 바가 사라질 때는 바가 거의 사라진 뒤에 내려간다 (스크롤 직후 겹침 방지) */
+  .ai-fab-btn { transition: bottom .35s ease-in-out .55s, right .3s ease-out, opacity .7s ease-out, transform .7s ease-out !important; }
+  html[data-bar-up] .ai-fab-btn { transition: bottom 0s linear 0s, right .3s ease-out, opacity .7s ease-out, transform .7s ease-out !important; }
+  /* 숨김 상태에서 아래로 내려가며 하단 바와 겹치는 현상 방지: 페이드만 사용 */
+  .ai-fab-btn.translate-y-4 { transform: none !important; translate: 0 0 !important; --tw-translate-y: 0px !important; }
   .ai-fab-btn .ai-fab-label { display: none !important; }
   .ai-fab-panel {
     bottom: calc(var(--inus-bar-vis-h, 0px) + 12px + 44px + 8px + env(safe-area-inset-bottom, 0px)) !important;

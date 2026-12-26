@@ -50,7 +50,7 @@ export default function HeartButton({ count, onHeart, size = "sm", active, locke
           ? "bg-[#5BBCB4]/15 text-[#5BBCB4] cursor-not-allowed opacity-80"
           : active
           ? "bg-[#5BBCB4]/15 text-[#5BBCB4]"
-          : "bg-black/30 text-[rgba(240,239,233,0.70)] hover:bg-black/45"
+          : "bg-black/30 text-[rgba(240,239,233,0.80)] hover:bg-black/45"
       }`}
       aria-label={locked ? "이미 응원했어요" : "하트 적립"}
     >

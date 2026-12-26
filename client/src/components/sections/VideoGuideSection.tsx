@@ -119,18 +119,18 @@ function TierRosterModal({ tier, onClose }: { tier: Tier; onClose: () => void })
             </div>
             <p
               className="lbl lbl-mb uppercase mb-1"
-              style={{ color: tier.signature ? "#8A8B93" : "#8A8B93" }}
+              style={{ color: tier.signature ? "#A9AAB2" : "#A9AAB2" }}
             >
               {tier.sub}
             </p>
             <h3 className="t3 text-[#F0EFE9]">
               {tier.name} 등급 사회자
             </h3>
-            <p className="t7 text-[rgba(240,239,233,0.70)] mt-1.5">아래 {tier.members.length}명이 {tier.name} 등급으로 진행합니다</p>
+            <p className="t7 text-[rgba(240,239,233,0.80)] mt-1.5">아래 {tier.members.length}명이 {tier.name} 등급으로 진행합니다</p>
             <p
               className="t8 mt-2 inline-block px-2.5 py-1 rounded-full"
               style={{
-                color: tier.signature ? "#8A8B93" : "#8A8B93",
+                color: tier.signature ? "#A9AAB2" : "#A9AAB2",
                 background: tier.signature ? "rgba(240,239,233,0.06)" : "rgba(240,239,233,0.06)",
                 border: tier.signature ? "1px solid rgba(240,239,233,0.10)" : "1px solid rgba(240,239,233,0.10)",
               }}
@@ -213,7 +213,7 @@ export default function VideoGuideSection() {
             </span>{" "}
             <span className="whitespace-nowrap">등급별로 보기</span>
           </h2>
-          <p className="t7 mt-2 text-[rgba(240,239,233,0.70)]">등급을 누르면 해당 사회자 명단부터 확인할 수 있어요</p>
+          <p className="t7 mt-2 text-[rgba(240,239,233,0.80)]">등급을 누르면 해당 사회자 명단부터 확인할 수 있어요</p>
         </div>
 
         {/* Tier Rows */}
@@ -243,7 +243,7 @@ export default function VideoGuideSection() {
 
                 <div className="min-w-0 flex-1 sm:flex-none text-left sm:text-center">
                   <p
-                    className={`lbl uppercase ${tier.signature ? "text-[#5BBCB4]/70" : "text-[#5BBCB4]/55"}`}
+                    className={`lbl uppercase ${tier.signature ? "text-[#5BBCB4]/85" : "text-[#5BBCB4]/85"}`}
                   >
                     {tier.sub}
                   </p>
@@ -271,7 +271,7 @@ export default function VideoGuideSection() {
           <span className="whitespace-nowrap">오래 진행할수록, 더 다양한 예식을</span>{" "}
           <span className="whitespace-nowrap">겪어본 경험이 쌓이니까요.</span>
           <br />
-          <span className="t7 mt-2 inline-block text-[rgba(240,239,233,0.70)]">
+          <span className="t7 mt-2 inline-block text-[rgba(240,239,233,0.80)]">
             <span className="whitespace-nowrap">단, 시그니처 등급은 경력과 함께</span>{" "}
             <span className="text-[#5BBCB4] whitespace-nowrap">대중적 인지도</span>까지{" "}
             <span className="whitespace-nowrap">갖춘 사회자만 해당됩니다.</span>
@@ -281,7 +281,7 @@ export default function VideoGuideSection() {
         {/* 더 많은 영상 - 인스타/유튜브 */}
         <div className="mt-10 pt-9 sm:pt-10 relative text-center">
           <div className="absolute top-0 left-0 right-0 h-px     bg-[rgba(240,239,233,0.10)]" />
-          <p className="t7 text-[rgba(240,239,233,0.70)] break-keep">
+          <p className="t7 text-[rgba(240,239,233,0.80)] break-keep">
             더 다양한 예식 영상은 <span className="text-[#C9A96E]">인스타그램·유튜브</span>에서 볼 수 있어요
           </p>
           <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4 max-w-md sm:max-w-xl mx-auto">
@@ -305,7 +305,7 @@ export default function VideoGuideSection() {
                   </div>
                   <div className="relative min-w-0 flex-1">
                     <p
-                      className="lbl uppercase text-[#5BBCB4]/60"
+                      className="lbl uppercase text-[#5BBCB4]/85"
                     >
                       {item.sub}
                     </p>
@@ -317,7 +317,7 @@ export default function VideoGuideSection() {
                   </div>
                   <ArrowUpRight
                     size={16}
-                    className="relative flex-shrink-0 text-[#5BBCB4]/60 transition-all duration-300 group-hover:text-[#5BBCB4] motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                    className="relative flex-shrink-0 text-[#5BBCB4]/85 transition-all duration-300 group-hover:text-[#5BBCB4] motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
                   />
                 </a>
               );

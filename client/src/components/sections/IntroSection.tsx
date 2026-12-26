@@ -92,7 +92,7 @@ export default function IntroSection() {
                 <p className="t7 mt-3 text-[#F0EFE9] break-keep">
                   {title}
                 </p>
-                <p className="t7 mt-1.5 text-[rgba(240,239,233,0.70)] break-keep">
+                <p className="t7 mt-1.5 text-[rgba(240,239,233,0.80)] break-keep">
                   {desc}
                 </p>
               </div>
@@ -138,7 +138,7 @@ export default function IntroSection() {
               >
                 {s.value}
               </p>
-              <p className="lbl text-[rgba(240,239,233,0.70)] uppercase mt-2">
+              <p className="lbl text-[rgba(240,239,233,0.80)] uppercase mt-2">
                 {s.en}
               </p>
               <p className="t7 text-[#F0EFE9] mt-1 break-keep">

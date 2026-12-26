@@ -81,7 +81,7 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
       <div className="relative aspect-[4/5] overflow-hidden">
         {blind ? (
           <div className="w-full h-full flex items-center justify-center    bg-[#16171C]">
-            <HelpCircle size={44} className="text-[#8A8B93]" strokeWidth={1.4} />
+            <HelpCircle size={44} className="text-[#A9AAB2]" strokeWidth={1.4} />
           </div>
         ) : (
           <img src={contestant.image} alt={contestant.name} className="w-full h-full object-cover object-top" />
@@ -101,7 +101,7 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
           </span>
         )}
         {blind && (
-          <span className="t8 absolute top-3 left-3 px-2 py-1 rounded-full bg-white/10 text-[rgba(240,239,233,0.70)]">
+          <span className="t8 absolute top-3 left-3 px-2 py-1 rounded-full bg-white/10 text-[rgba(240,239,233,0.80)]">
             BLIND
           </span>
         )}
@@ -168,12 +168,12 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
           </button>
         )}
         {loading && (
-          <span className="t8 absolute bottom-16 left-1/2 -translate-x-1/2 text-[rgba(240,239,233,0.70)] bg-black/40 px-2 py-0.5 rounded-full">
+          <span className="t8 absolute bottom-16 left-1/2 -translate-x-1/2 text-[rgba(240,239,233,0.80)] bg-black/40 px-2 py-0.5 rounded-full">
             불러오는 중...
           </span>
         )}
         {playing && !loading && (
-          <span className="t8 absolute bottom-16 left-1/2 -translate-x-1/2 text-[rgba(240,239,233,0.70)] bg-black/40 px-2 py-0.5 rounded-full">
+          <span className="t8 absolute bottom-16 left-1/2 -translate-x-1/2 text-[rgba(240,239,233,0.80)] bg-black/40 px-2 py-0.5 rounded-full">
             목소리 재생중...
           </span>
         )}
@@ -193,7 +193,7 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
                 >
                   {contestant.name}
                 </h3>
-                <p className="t7 text-[rgba(240,239,233,0.70)] mt-0.5 truncate">{contestant.desc}</p>
+                <p className="t7 text-[rgba(240,239,233,0.80)] mt-0.5 truncate">{contestant.desc}</p>
               </div>
               <button
                 onClick={togglePlay}
@@ -224,7 +224,7 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
 
       <div className="p-4 flex flex-col gap-3 flex-1">
         {!blind && (
-          <p className="t7 text-[rgba(240,239,233,0.70)] line-clamp-2">
+          <p className="t7 text-[rgba(240,239,233,0.80)] line-clamp-2">
             {contestant.highlight}
           </p>
         )}
@@ -243,7 +243,7 @@ export default function MatchCard({ contestant, hearts, side, onSelectWinner, on
                 e.stopPropagation();
                 setShowProfile(true);
               }}
-              className="p-2.5 rounded-full border border-[rgba(240,239,233,0.10)] text-[rgba(240,239,233,0.70)] hover:text-[#F0EFE9] hover:border-white/40 transition-colors"
+              className="p-2.5 rounded-full border border-[rgba(240,239,233,0.10)] text-[rgba(240,239,233,0.80)] hover:text-[#F0EFE9] hover:border-white/40 transition-colors"
               aria-label="프로필 보기"
             >
               <ExternalLink size={14} />

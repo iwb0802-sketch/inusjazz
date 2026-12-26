@@ -88,7 +88,7 @@ export default function VoteOnVoiceSection() {
           <ChevronRight size={18} className="shrink-0" />
         </a>
 
-        <p className="t7 text-[rgba(240,239,233,0.70)] mt-3">
+        <p className="t7 text-[rgba(240,239,233,0.80)] mt-3">
           소요시간 2~3분
         </p>
       </div>

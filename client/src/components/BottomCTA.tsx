@@ -57,7 +57,7 @@ export default function BottomCTA() {
             <p className="t7 text-[#F0EFE9]">
               웨딩 사회자 상담
             </p>
-            <p className="t7 text-[rgba(240,239,233,0.70)] mt-0.5">
+            <p className="t7 text-[rgba(240,239,233,0.80)] mt-0.5">
               카카오톡으로 편하게 문의하세요
             </p>
           </div>

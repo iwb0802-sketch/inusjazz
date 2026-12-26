@@ -201,7 +201,7 @@ export default function PricingSection() {
               >
                 이 가격에 담긴 <span className="text-[#5BBCB4]">약속</span>
               </p>
-              <p className="t7 mt-3 text-white/65 break-keep">
+              <p className="t7 mt-3 text-white/80 break-keep">
                 계약부터 예식 당일까지, 이너스뮤직이 책임으로 약속드립니다
               </p>
               <div className="mx-auto mt-5 h-px w-10 bg-[rgba(240,239,233,0.10)]" />
@@ -226,11 +226,11 @@ export default function PricingSection() {
                         </span>
                       )}
                     </p>
-                    <p className="t7 mt-2.5 text-white/65 break-keep">{p.cap}</p>
+                    <p className="t7 mt-2.5 text-white/80 break-keep">{p.cap}</p>
                   </div>
                   <div className="min-w-0 flex-1 md:mt-7">
                     <p className="t4 text-white break-keep">{p.t}</p>
-                    <p className="t7 mt-2 text-white/65 break-keep"><NB>{p.d}</NB></p>
+                    <p className="t7 mt-2 text-white/80 break-keep"><NB>{p.d}</NB></p>
                     {p.note && <p className="t7 mt-2.5 text-[#C9A96E]/85 break-keep">{p.note}</p>}
                   </div>
                 </div>

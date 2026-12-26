@@ -40,7 +40,7 @@ export default function ProfileModal({ url, onClose }: ProfileModalProps) {
         </span>
         <button
           onClick={onClose}
-          className="w-9 h-9 flex items-center justify-center rounded-full text-[rgba(240,239,233,0.70)] hover:text-[#F0EFE9] transition-colors"
+          className="w-9 h-9 flex items-center justify-center rounded-full text-[rgba(240,239,233,0.80)] hover:text-[#F0EFE9] transition-colors"
           style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)" }}
           aria-label="닫기"
         >
@@ -63,7 +63,7 @@ export default function ProfileModal({ url, onClose }: ProfileModalProps) {
                   margin: "0 auto 16px",
                 }}
               />
-              <p className="t7" style={{ color: "#8A8B93" }}>
+              <p className="t7" style={{ color: "#A9AAB2" }}>
                 LOADING
               </p>
             </div>

@@ -133,7 +133,7 @@ function IframeModal({ url, onClose }: { url: string; onClose: () => void }) {
         </span>
         <button
           onClick={onClose}
-          className="w-8 h-8 flex items-center justify-center rounded-full text-[rgba(240,239,233,0.70)] hover:text-[#F0EFE9] transition-colors"
+          className="w-8 h-8 flex items-center justify-center rounded-full text-[rgba(240,239,233,0.80)] hover:text-[#F0EFE9] transition-colors"
           style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)" }}
         >
           <X size={15} />
@@ -153,7 +153,7 @@ function IframeModal({ url, onClose }: { url: string; onClose: () => void }) {
                 margin: "0 auto 16px",
               }}
             />
-            <p className="t7" style={{ color: "#8A8B93" }}>LOADING</p>
+            <p className="t7" style={{ color: "#A9AAB2" }}>LOADING</p>
           </div>
         </div>
       )}
@@ -235,7 +235,7 @@ export default function HiddenGemsSection() {
               </span>
             </h3>
 
-            <p className="t7 text-[rgba(240,239,233,0.70)] break-keep max-w-[19rem] sm:max-w-xl mx-auto">
+            <p className="t7 text-[rgba(240,239,233,0.80)] break-keep max-w-[19rem] sm:max-w-xl mx-auto">
               <span className="whitespace-nowrap">검증 기준은 위 TOP 사회자와 똑같습니다.</span>
               <br className="sm:hidden" />{" "}
               <span className="whitespace-nowrap">
@@ -310,7 +310,7 @@ export default function HiddenGemsSection() {
                     ))}
                   </div>
 
-                  <p className="t7 text-[rgba(240,239,233,0.70)] break-keep">{mc.highlight}</p>
+                  <p className="t7 text-[rgba(240,239,233,0.80)] break-keep">{mc.highlight}</p>
 
                   {/* 이런 예식에 잘 맞아요 */}
                   <div className="mc-fit mt-auto pt-2 mb-2.5">

@@ -101,7 +101,7 @@ function VideoCard({ video }: { video: (typeof VIDEOS)[0] }) {
             {/* 하단 영상 제목 */}
             <div className="absolute bottom-0 left-0 right-0 px-4 py-3 z-10">
               <p
-                className="lbl text-[rgba(240,239,233,0.70)] uppercase"
+                className="lbl text-[rgba(240,239,233,0.80)] uppercase"
               >
                 {video.title}
               </p>

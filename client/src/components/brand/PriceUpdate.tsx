@@ -42,7 +42,7 @@ function Lines({ lines }: { lines: readonly (readonly string[])[] }) {
 export function PriceNotice({
   accent,
   text = "#F0EFE9",
-  sub = "rgba(240,239,233,0.70)",
+  sub = "rgba(240,239,233,0.80)",
   serif = SERIF,
   className = "",
   noteColor,
@@ -60,7 +60,7 @@ export function PriceNotice({
     );
   }
   const btn =
-    "inline-flex items-center justify-center rounded-full px-5 py-2.5 text-[13px] font-medium tracking-wide transition-colors duration-300";
+    "inline-flex items-center justify-center rounded-full px-5 py-2.5 text-[14px] font-medium tracking-wide transition-colors duration-300";
   return (
     <div className={`mx-auto w-full max-w-[640px] ${className}`} data-price-update="notice">
       <div
@@ -112,7 +112,7 @@ export function PriceNotice({
             전화 {COPY.tel}
           </a>
         </div>
-        <p className="t7 mt-6" style={{ color: sub, opacity: 0.8, wordBreak: "keep-all" }}>
+        <p className="t7 mt-6" style={{ color: sub, opacity: 1, wordBreak: "keep-all" }}>
           {COPY.footnote}
         </p>
       </div>
@@ -132,7 +132,7 @@ export function PriceDelta({
   next,
   accent,
   text = "#F0EFE9",
-  sub = "rgba(240,239,233,0.70)",
+  sub = "rgba(240,239,233,0.80)",
   display = DISPLAY,
   variant = "stack",
   unit = "won",
@@ -201,7 +201,7 @@ export function PriceDelta({
 export function PriceDeltaPending({
   accent,
   text = "#F0EFE9",
-  sub = "rgba(240,239,233,0.70)",
+  sub = "rgba(240,239,233,0.80)",
   display = DISPLAY,
   variant = "stack",
   className = "",
@@ -249,7 +249,7 @@ export function PriceRangeDelta({
   max,
   accent,
   text = "#F0EFE9",
-  sub = "rgba(240,239,233,0.70)",
+  sub = "rgba(240,239,233,0.80)",
   align = "center",
   className = "",
 }: PUTheme & { min: number; max: number; align?: "center" | "left"; className?: string }) {

@@ -21,7 +21,7 @@ type Tab = "month" | "grandprix" | "archive";
 function RankChangeBadge({ change }: { change: number | null | undefined }) {
   if (change === null || change === undefined || change === 0) {
     return (
-      <span className="t7 flex items-center gap-0.5 text-[rgba(240,239,233,0.70)]">
+      <span className="t7 flex items-center gap-0.5 text-[rgba(240,239,233,0.80)]">
         <Minus size={10} /> -
       </span>
     );
@@ -83,7 +83,7 @@ export default function RankingModal({ monthHearts, monthLabel, rankChange, onCl
       >
         <div className="flex items-center justify-between mb-4">
           <p className="t7 text-[#F0EFE9]">VOV 전체 순위</p>
-          <button type="button" onClick={onClose} aria-label="닫기" className="text-[rgba(240,239,233,0.70)] hover:text-[#F0EFE9]">
+          <button type="button" onClick={onClose} aria-label="닫기" className="text-[rgba(240,239,233,0.80)] hover:text-[#F0EFE9]">
             <X size={18} />
           </button>
         </div>
@@ -115,7 +115,7 @@ export default function RankingModal({ monthHearts, monthLabel, rankChange, onCl
                 <div key={row.name} className="flex items-center gap-3 px-3 py-2 rounded-xl bg-white/[0.03]">
                   <span
                     className={`t8 w-6 h-6 flex items-center justify-center rounded-full shrink-0 ${
-                      i === 0 ? "bg-[#5BBCB4] text-black" : "bg-white/10 text-white/65"
+                      i === 0 ? "bg-[#5BBCB4] text-black" : "bg-white/10 text-white/80"
                     }`}
                   >
                     {i + 1}
@@ -127,22 +127,22 @@ export default function RankingModal({ monthHearts, monthLabel, rankChange, onCl
                   )}
                   <span className="t7 flex-1 text-[#F0EFE9] truncate">{row.name}</span>
                   <RankChangeBadge change={rankChange?.[row.name]} />
-                  <span className="t7 text-[rgba(240,239,233,0.70)] tabular-nums shrink-0 w-14 text-right">
+                  <span className="t7 text-[rgba(240,239,233,0.80)] tabular-nums shrink-0 w-14 text-right">
                     {row.hearts.toLocaleString()}♥
                   </span>
                 </div>
               );
             })}
-            <p className="t7 text-[rgba(240,239,233,0.70)] text-center pt-2">전일 대비(자정 기준) 순위 변동입니다.</p>
+            <p className="t7 text-[rgba(240,239,233,0.80)] text-center pt-2">전일 대비(자정 기준) 순위 변동입니다.</p>
           </div>
         )}
 
         {tab === "grandprix" && (
           <div className="space-y-1.5">
-            {loading && !grandprix && <p className="t7 text-center text-[rgba(240,239,233,0.70)] py-8">불러오는 중...</p>}
+            {loading && !grandprix && <p className="t7 text-center text-[rgba(240,239,233,0.80)] py-8">불러오는 중...</p>}
             {grandprix && (
               <>
-                <p className="t7 text-[rgba(240,239,233,0.70)] flex items-center gap-1 mb-2">
+                <p className="t7 text-[rgba(240,239,233,0.80)] flex items-center gap-1 mb-2">
                   <Trophy size={11} className="text-[#C9A96E]" /> {grandprix.year}년 연간 누적 하트
                 </p>
                 {grandprix.ranking.map((row, i) => {
@@ -151,7 +151,7 @@ export default function RankingModal({ monthHearts, monthLabel, rankChange, onCl
                     <div key={row.name} className="flex items-center gap-3 px-3 py-2 rounded-xl bg-white/[0.03]">
                       <span
                         className={`t8 w-6 h-6 flex items-center justify-center rounded-full shrink-0 ${
-                          i === 0 ? "bg-[#C9A96E] text-black" : "bg-white/10 text-white/65"
+                          i === 0 ? "bg-[#C9A96E] text-black" : "bg-white/10 text-white/80"
                         }`}
                       >
                         {i + 1}
@@ -162,7 +162,7 @@ export default function RankingModal({ monthHearts, monthLabel, rankChange, onCl
                         </div>
                       )}
                       <span className="t7 flex-1 text-[#F0EFE9] truncate">{row.name}</span>
-                      <span className="t7 text-[rgba(240,239,233,0.70)] tabular-nums shrink-0">
+                      <span className="t7 text-[rgba(240,239,233,0.80)] tabular-nums shrink-0">
                         {row.hearts.toLocaleString()}♥
                       </span>
                     </div>
@@ -175,19 +175,19 @@ export default function RankingModal({ monthHearts, monthLabel, rankChange, onCl
 
         {tab === "archive" && (
           <div className="space-y-1.5">
-            {loading && !archive && <p className="t7 text-center text-[rgba(240,239,233,0.70)] py-8">불러오는 중...</p>}
+            {loading && !archive && <p className="t7 text-center text-[rgba(240,239,233,0.80)] py-8">불러오는 중...</p>}
             {archive && archive.length === 0 && (
-              <p className="t7 text-center text-[rgba(240,239,233,0.70)] py-8">아직 확정된 지난 달 챔피언이 없어요.</p>
+              <p className="t7 text-center text-[rgba(240,239,233,0.80)] py-8">아직 확정된 지난 달 챔피언이 없어요.</p>
             )}
             {archive?.map((row) => (
               <div key={row.monthStamp} className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/[0.03]">
                 <Crown size={14} className="text-[#C9A96E] shrink-0" />
-                <span className="t7 text-[rgba(240,239,233,0.70)] w-16 shrink-0">{row.monthLabel}</span>
+                <span className="t7 text-[rgba(240,239,233,0.80)] w-16 shrink-0">{row.monthLabel}</span>
                 <span className="t7 flex-1 text-[#F0EFE9] truncate">{row.name}</span>
-                <span className="t7 text-[rgba(240,239,233,0.70)] tabular-nums shrink-0">{row.hearts.toLocaleString()}♥</span>
+                <span className="t7 text-[rgba(240,239,233,0.80)] tabular-nums shrink-0">{row.hearts.toLocaleString()}♥</span>
               </div>
             ))}
-            <p className="t7 text-[rgba(240,239,233,0.70)] text-center pt-2 flex items-center justify-center gap-1">
+            <p className="t7 text-[rgba(240,239,233,0.80)] text-center pt-2 flex items-center justify-center gap-1">
               <History size={10} /> 매월 확정된 VOTE ON VOICE 기록입니다.
             </p>
           </div>

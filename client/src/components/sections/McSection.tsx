@@ -288,7 +288,7 @@ function IframeModal({ url, onClose }: { url: string; onClose: () => void }) {
         </span>
         <button
           onClick={onClose}
-          className="w-8 h-8 flex items-center justify-center rounded-full text-[rgba(240,239,233,0.70)] hover:text-[#F0EFE9] transition-colors"
+          className="w-8 h-8 flex items-center justify-center rounded-full text-[rgba(240,239,233,0.80)] hover:text-[#F0EFE9] transition-colors"
           style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)" }}
         >
           <X size={15} />
@@ -308,7 +308,7 @@ function IframeModal({ url, onClose }: { url: string; onClose: () => void }) {
                 margin: "0 auto 16px",
               }}
             />
-            <p className="t7" style={{ color: "#8A8B93" }}>LOADING</p>
+            <p className="t7" style={{ color: "#A9AAB2" }}>LOADING</p>
           </div>
         </div>
       )}
@@ -679,7 +679,7 @@ export default function McSection() {
 
             {/* 필터 결과 인원 */}
             <p
-              className="mc-filter-count mt-3 text-center text-[13px] leading-[1.5] text-[#8A8B93]"
+              className="mc-filter-count mt-3 text-center text-[14px] leading-[1.5] text-[#A9AAB2]"
               aria-live="polite"
             >
               {activeFilter === "전체" ? "전체" : activeFilter} 사회자 {filteredMcs.length}명
@@ -693,7 +693,7 @@ export default function McSection() {
               }`}
             >
               <p
-                className="t7 text-[rgba(240,239,233,0.70)] max-w-md px-5 py-2.5 rounded-2xl text-center break-keep"
+                className="t7 text-[rgba(240,239,233,0.80)] max-w-md px-5 py-2.5 rounded-2xl text-center break-keep"
                 style={{
                   background: "rgba(255,255,255,0.05)", border: "1px solid rgba(240,239,233,0.10)",
                 }}
@@ -739,7 +739,7 @@ export default function McSection() {
             </div>
 
             {/* 등급 안내 */}
-            <div className="mc-grade-note flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-x-3 gap-y-1.5 mt-6 sm:mt-7 text-center text-[13px] leading-[1.6] text-[#8A8B93]">
+            <div className="mc-grade-note flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-x-3 gap-y-1.5 mt-6 sm:mt-7 text-center text-[14px] leading-[1.6] text-[#A9AAB2]">
               <span className="break-keep">등급은 진행 실력이 아닌 경력 연차 기준입니다.</span>
               <span aria-hidden="true" className="hidden sm:inline text-[rgba(240,239,233,0.25)]">·</span>
               <span className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
@@ -824,11 +824,11 @@ export default function McSection() {
                           className="w-20 h-20 rounded-full flex items-center justify-center mb-3"
                           style={{ background: "rgba(240,239,233,0.06)", border: "1px solid rgba(240,239,233,0.10)" }}
                         >
-                          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#8A8B93" strokeWidth="1.5">
+                          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#A9AAB2" strokeWidth="1.5">
                             <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
                           </svg>
                         </div>
-                        <span className="t7" style={{ color: "#8A8B93" }}>PROFILE</span>
+                        <span className="t7" style={{ color: "#A9AAB2" }}>PROFILE</span>
                       </div>
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#16171C] via-[#16171C]/30 to-transparent" />
@@ -911,7 +911,7 @@ export default function McSection() {
                           ))}
                         </div>
                       ) : (
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" className="text-[rgba(240,239,233,0.70)] ml-0.5">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" className="text-[rgba(240,239,233,0.80)] ml-0.5">
                           <polygon points="5 3 19 12 5 21 5 3" />
                         </svg>
                       )}
@@ -928,7 +928,7 @@ export default function McSection() {
                           key={style}
                           className="mc-style-tag inline-flex items-center flex-shrink-0"
                           style={{
-                            background: "rgba(13,14,18,0.6)", border: "none", color: "#F0EFE9", fontSize: 12, fontWeight: 500, lineHeight: 1.4, padding: "2px 7px", borderRadius: 2, whiteSpace: "nowrap",
+                            background: "rgba(13,14,18,0.6)", border: "none", color: "#F0EFE9", fontSize: 13, fontWeight: 500, lineHeight: 1.4, padding: "2px 7px", borderRadius: 2, whiteSpace: "nowrap",
                           }}
                         >
                           {style}
@@ -940,19 +940,19 @@ export default function McSection() {
                     >
                       {mc.name}
                     </h3>
-                    <p className="t7 text-[rgba(240,239,233,0.70)] mt-0.5">{mc.desc}</p>
+                    <p className="t7 text-[rgba(240,239,233,0.80)] mt-0.5">{mc.desc}</p>
                   </div>
                 </div>
 
                 {/* Info */}
                 <div className="p-3 sm:p-4 flex flex-col flex-1">
-                  <p className="t7 text-[rgba(240,239,233,0.70)] mb-3">
+                  <p className="t7 text-[rgba(240,239,233,0.80)] mb-3">
                     {mc.highlight}
                   </p>
 
                   <div className="space-y-1.5 mb-4 flex-1">
                     {mc.tags.slice(0, 2).map((tag, j) => (
-                      <div key={j} className="t7 flex items-center gap-2 text-[rgba(240,239,233,0.70)]">
+                      <div key={j} className="t7 flex items-center gap-2 text-[rgba(240,239,233,0.80)]">
                         <span className="w-0.5 h-0.5 rounded-full bg-[#5BBCB4] flex-shrink-0" />
                         {tag}
                       </div>
@@ -1092,7 +1092,7 @@ export default function McSection() {
         }
         .mc-sched-cta:active { transform: translateY(0); }
         @media (max-width: 400px) {
-          .mc-sched-cta { padding: 13px 20px; font-size: 13px; gap: 7px; }
+          .mc-sched-cta { padding: 13px 20px; font-size: 14px; gap: 7px; }
         }
 
         @keyframes vovCrownBob {

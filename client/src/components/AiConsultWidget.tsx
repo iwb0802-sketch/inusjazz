@@ -13,7 +13,7 @@ const C = {
   mint: "#5BBCB4",
   gold: "#C9A96E",
   textMain: "#F0EFE9",
-  textSub: "#8A8B93",
+  textSub: "#A9AAB2",
 };
 
 type ChatMessage = { role: "user" | "assistant"; content: string };

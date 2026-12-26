@@ -251,7 +251,7 @@ const QNA_DATA: QnaItem[] = [
           </div>
           <div className="hidden sm:flex flex-col items-center">
             <span className="t3 en text-[#C9A96E]">0%</span>
-            <span className="t7 text-[rgba(240,239,233,0.70)] mt-1">펑크율</span>
+            <span className="t7 text-[rgba(240,239,233,0.80)] mt-1">펑크율</span>
           </div>
         </div>
       </div>

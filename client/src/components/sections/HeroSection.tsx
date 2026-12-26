@@ -108,11 +108,11 @@ export default function HeroSection() {
                   <span className="t6 ml-0.5">{p.unit}</span>
                 </span>
                 <span className="t7 mt-1.5 text-[#F0EFE9] whitespace-nowrap">{p.label}</span>
-                <span className="t7 mt-0.5 text-[rgba(240,239,233,0.70)] break-keep text-center whitespace-pre-line sm:whitespace-normal">{p.sub}</span>
+                <span className="t7 mt-0.5 text-[rgba(240,239,233,0.80)] break-keep text-center whitespace-pre-line sm:whitespace-normal">{p.sub}</span>
               </a>
             ))}
           </div>
-          <p className="t7 mt-2 text-[rgba(240,239,233,0.70)]">
+          <p className="t7 mt-2 text-[rgba(240,239,233,0.80)]">
             후기 {PROOF_AS_OF} 기준 6개 채널 합산
           </p>
         </div>
@@ -174,7 +174,7 @@ export default function HeroSection() {
           <span className="flex items-baseline gap-1">
             <span className="t3 en" style={{ color: "#C9A96E" }}>223</span>
             <span className="t4" style={{ color: "#5BBCB4" }}>+</span>
-            <span className="t7 ml-1 whitespace-nowrap" style={{ color: "rgba(255,255,255,0.7)" }}>
+            <span className="t7 ml-1 whitespace-nowrap" style={{ color: "rgba(255,255,255, 0.8)" }}>
               진행 웨딩홀 · 호텔
             </span>
           </span>
@@ -192,7 +192,7 @@ export default function HeroSection() {
           `}</style>
           <div className="hero-venue-track">
             {[...VENUE_NAMES, ...VENUE_NAMES].map((v, i) => (
-              <span key={i} className="t7 flex items-center gap-3 px-4 whitespace-nowrap" style={{ color: "rgba(255,255,255,0.42)" }}>
+              <span key={i} className="t7 flex items-center gap-3 px-4 whitespace-nowrap" style={{ color: "rgba(255,255,255, 0.8)" }}>
                 {v}
                 <span style={{ color: i % 2 === 0 ? "#C9A96E" : "#5BBCB4", opacity: 0.4 }}>✦</span>
               </span>

@@ -204,21 +204,21 @@ export default function QuoteCalculator() {
         {/* 결과 */}
         <div className="mt-6 rounded-lg px-4 py-5 sm:px-6" style={{ background: "#181512" }} aria-live="polite">
           <div className="t7 space-y-1.5">
-            <div className="flex items-center justify-between gap-3 text-[rgba(240,239,233,0.70)]">
+            <div className="flex items-center justify-between gap-3 text-[rgba(240,239,233,0.80)]">
               <span>{tier.name} 정가</span>
               <span className="whitespace-nowrap">{won(tier.list)}</span>
             </div>
             {applied.map((b) => (
-              <div key={b.id} className="flex items-center justify-between gap-3 text-[rgba(240,239,233,0.70)]">
+              <div key={b.id} className="flex items-center justify-between gap-3 text-[rgba(240,239,233,0.80)]">
                 <span className="break-keep">{b.label}</span>
                 <span className="whitespace-nowrap text-[#C9A96E]">-{won(amountFor(b, tier))}</span>
               </div>
             ))}
             {applied.length === 0 && (
-              <div className="t7 text-[rgba(240,239,233,0.70)]">적용된 혜택이 없습니다</div>
+              <div className="t7 text-[rgba(240,239,233,0.80)]">적용된 혜택이 없습니다</div>
             )}
             {travelFee > 0 && (
-              <div className="flex items-center justify-between gap-3 text-[rgba(240,239,233,0.70)]">
+              <div className="flex items-center justify-between gap-3 text-[rgba(240,239,233,0.80)]">
                 <span className="break-keep">출장비 ({area.label})</span>
                 <span className="whitespace-nowrap">+{won(travelFee)}</span>
               </div>
@@ -226,7 +226,7 @@ export default function QuoteCalculator() {
           </div>
           <div className="my-3.5 h-px bg-white/10" />
           <div className="flex items-end justify-between gap-3">
-            <span className="t7 text-[rgba(240,239,233,0.70)] pb-1">최종 예상 금액</span>
+            <span className="t7 text-[rgba(240,239,233,0.80)] pb-1">최종 예상 금액</span>
             <span
               className="n2 text-[#5BBCB4] whitespace-nowrap"
             >
@@ -235,10 +235,10 @@ export default function QuoteCalculator() {
             </span>
           </div>
           {discount > 0 && (
-            <p className="t7 mt-2 text-right text-[rgba(240,239,233,0.70)]">총 {won(discount)} 절약</p>
+            <p className="t7 mt-2 text-right text-[rgba(240,239,233,0.80)]">총 {won(discount)} 절약</p>
           )}
           {area.fee === null && (
-            <p className="t7 mt-2 text-right text-[rgba(240,239,233,0.70)]">출장비는 상담 시 안내</p>
+            <p className="t7 mt-2 text-right text-[rgba(240,239,233,0.80)]">출장비는 상담 시 안내</p>
           )}
         </div>
 

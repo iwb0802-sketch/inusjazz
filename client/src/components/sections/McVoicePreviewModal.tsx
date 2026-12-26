@@ -182,10 +182,10 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
           }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <div>
-                <div style={{ fontFamily: "var(--font-display-en)", fontSize: "11px", letterSpacing: "0.4em", color: "#C9A96E", textTransform: "uppercase", marginBottom: "6px" }}>INUS MUSIC</div>
+                <div style={{ fontFamily: "var(--font-display-en)", fontSize: "13px", letterSpacing: "0.34em", color: "#C9A96E", textTransform: "uppercase", marginBottom: "6px" }}>INUS MUSIC</div>
                 <h2 className="t3" style={{ color: "#fff", margin: 0 }}>내 결혼식 입장 멘트 미리듣기</h2>
               </div>
-              <button className="b1" onClick={handleClose} style={{ background: "none", border: "none", color: "rgba(255,255,255,0.4)", cursor: "pointer", padding: "4px" }}>✕</button>
+              <button className="b1" onClick={handleClose} style={{ background: "none", border: "none", color: "rgba(255,255,255, 0.8)", cursor: "pointer", padding: "4px" }}>✕</button>
             </div>
             {/* 스텝 인디케이터 */}
             <div style={{ display: "flex", gap: "8px", marginTop: "16px", alignItems: "center" }}>
@@ -200,7 +200,7 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
                     }}>
                       {done ? "✓" : i + 1}
                     </div>
-                    <span className="t7" style={{ color: active ? "#C9A96E" : done ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.25)", whiteSpace: "nowrap" }}>{label}</span>
+                    <span className="t7" style={{ color: active ? "#C9A96E" : done ? "rgba(255,255,255,0.8)" : "rgba(255,255,255,0.62)", whiteSpace: "nowrap" }}>{label}</span>
                     {i < 2 && <div style={{ width: "20px", height: "1px", background: "rgba(240,239,233,0.06)", flexShrink: 0 }} />}
                   </div>
                 );
@@ -214,7 +214,7 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
             {/* STEP 1: 이름 입력 */}
             {step === "form" && (
               <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25 }}>
-                <p className="t7" style={{ color: "rgba(255,255,255,0.5)", marginBottom: "24px" }}>
+                <p className="t7" style={{ color: "rgba(255,255,255, 0.8)", marginBottom: "24px" }}>
                   신랑, 신부 이름을 입력하시면 선택한 사회자의 목소리로<br />실제 입장 멘트를 생성해드립니다.
                 </p>
                 <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
@@ -268,7 +268,7 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
             {/* STEP 2: 사회자 선택 */}
             {step === "mc" && (
               <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25 }}>
-                <p className="t7" style={{ color: "rgba(255,255,255,0.5)", marginBottom: "20px" }}>
+                <p className="t7" style={{ color: "rgba(255,255,255, 0.8)", marginBottom: "20px" }}>
                   ▶ 버튼으로 목소리를 미리 들어보고 원하는 사회자를 선택하세요.
                 </p>
                 {error && (
@@ -296,7 +296,7 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
                         </div>
                         <div style={{ display: "flex", gap: "4px", flexWrap: "wrap" }}>
                           {mc.styles.map(s => (
-                            <span className="t7" key={s} style={{ color: "rgba(255,255,255,0.3)", padding: "1px 6px", border: "1px solid rgba(255,255,255,0.08)" }}>{s}</span>
+                            <span className="t7" key={s} style={{ color: "rgba(255,255,255,0.7)", padding: "1px 6px", border: "1px solid rgba(255,255,255,0.08)" }}>{s}</span>
                           ))}
                         </div>
                       </div>
@@ -331,7 +331,7 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
                   ))}
                 </div>
                 <div style={{ display: "flex", gap: "10px", marginTop: "24px" }}>
-                  <button className="t8" onClick={() => setStep("form")} style={{ flex: 1, padding: "14px", background: "transparent", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.4)", cursor: "pointer" }}>← 이전</button>
+                  <button className="t8" onClick={() => setStep("form")} style={{ flex: 1, padding: "14px", background: "transparent", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255, 0.8)", cursor: "pointer" }}>← 이전</button>
                   <button className="b1"
                     onClick={handleGenerate}
                     disabled={!selectedMc}
@@ -355,7 +355,7 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
                   <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
                 </div>
                 <p className="t5" style={{ color: "#fff", marginBottom: "8px" }}>멘트를 생성하고 있습니다</p>
-                <p className="t7" style={{ color: "rgba(255,255,255,0.4)" }}>
+                <p className="t7" style={{ color: "rgba(255,255,255, 0.8)" }}>
                   {selectedMc} 사회자의 목소리로<br />
                   {groomName} 님, {brideName} 님의<br />
                   입장 멘트를 만들고 있어요...
@@ -372,14 +372,14 @@ export default function McVoicePreviewModal({ isOpen, onClose }: McVoicePreviewM
                   <div>
                     <div className="t7" style={{ color: "#C9A96E", marginBottom: "4px" }}>선택하신 사회자</div>
                     <div className="t3" style={{ color: "#fff" }}>{selectedMcData.name} 사회자</div>
-                    <div className="t7" style={{ color: "rgba(255,255,255,0.4)", marginTop: "2px" }}>{selectedStyle} · {selectedMcData.tier}</div>
+                    <div className="t7" style={{ color: "rgba(255,255,255, 0.8)", marginTop: "2px" }}>{selectedStyle} · {selectedMcData.tier}</div>
                   </div>
                 </div>
 
                 {/* 멘트 미리보기 */}
                 <div style={{ padding: "16px", background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", marginBottom: "20px" }}>
                   <div className="t7" style={{ color: "#C9A96E", marginBottom: "10px" }}>입장 멘트 미리보기</div>
-                  <p className="t7" style={{ color: "rgba(255,255,255,0.5)", margin: 0 }}>
+                  <p className="t7" style={{ color: "rgba(255,255,255, 0.8)", margin: 0 }}>
                     {selectedStyle === "감성형"
                       ? `지금부터 두 분의 아름다운 예식을 시작하겠습니다.\n\n신랑 ${groomName} 님 입장입니다.\n\n신부 ${brideName} 님 입장입니다.`
                       : selectedStyle === "유쾌형"

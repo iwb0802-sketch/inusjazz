@@ -173,7 +173,7 @@ export default function PackageSection() {
                             next={PACKAGE[r.p].sale[1]}
                             accent={tier.featured ? "#C9A96E" : "#8A6F3E"}
                             text={tier.featured ? "#F0EFE9" : "#1C1B19"}
-                            sub={tier.featured ? "rgba(240,239,233,0.70)" : "#5E5D59"}
+                            sub={tier.featured ? "rgba(240,239,233,0.80)" : "#5E5D59"}
                           />
                         </div>
                       </div>

@@ -194,7 +194,7 @@ export default function EventSection() {
               <br className="hidden sm:block" />{" "}
               <span className="whitespace-nowrap">함께 준비됩니다</span>
             </p>
-            <p className="t7 mt-3 text-white/65 break-keep">
+            <p className="t7 mt-3 text-white/80 break-keep">
               항목별 상당 금액의 합 · 총 {ALL_ITEMS.length}가지
             </p>
           </div>
@@ -211,13 +211,13 @@ export default function EventSection() {
               >
                 {it.t === SCRIPT_TITLE && (
                   <div className="relative -mx-1 mb-4 flex-1 overflow-hidden rounded-lg bg-[#16130e] px-4 py-4 sm:px-5 sm:py-5">
-                    <span className="t8 absolute right-2.5 top-2.5 rounded-full bg-white/10 px-2 py-[3px] text-[rgba(240,239,233,0.70)]">
+                    <span className="t8 absolute right-2.5 top-2.5 rounded-full bg-white/10 px-2 py-[3px] text-[rgba(240,239,233,0.80)]">
                       실제 대본 발췌
                     </span>
                     <p className="t8 text-[#C9A96E]/80">
                       신부 입장
                     </p>
-                    <p className="t7 mt-0.5 text-[rgba(240,239,233,0.70)]">♪ 음원 재생 · 0~45초 사이 낭독</p>
+                    <p className="t7 mt-0.5 text-[rgba(240,239,233,0.80)]">♪ 음원 재생 · 0~45초 사이 낭독</p>
                     <div
                       className="t7 mt-3 space-y-1 text-[#C9A96E] break-keep"
                     >
@@ -225,10 +225,10 @@ export default function EventSection() {
                         <p key={line}>{line}</p>
                       ))}
                     </div>
-                    <p className="t7 mt-3 text-[rgba(240,239,233,0.70)] break-keep">
+                    <p className="t7 mt-3 text-[rgba(240,239,233,0.80)] break-keep">
                       신부 ○○○ 양의 입장을 따뜻한 박수로 맞이해 주시기 바랍니다!
                     </p>
-                    <p className="t7 mt-3 border-t border-[rgba(240,239,233,0.10)] pt-2.5 text-[rgba(240,239,233,0.70)]">
+                    <p className="t7 mt-3 border-t border-[rgba(240,239,233,0.10)] pt-2.5 text-[rgba(240,239,233,0.80)]">
                       실제 제작 대본 · 신랑신부 이름 비공개 처리
                     </p>
                   </div>
@@ -424,7 +424,7 @@ export default function EventSection() {
               <p className="t7 text-[#F0EFE9] break-keep">
                 모든 혜택은 중복 적용됩니다
               </p>
-              <p className="t7 mt-1 text-[rgba(240,239,233,0.70)] break-keep">
+              <p className="t7 mt-1 text-[rgba(240,239,233,0.80)] break-keep">
                 SNS 혜택은 잔금에서 차감 · 글 링크는 카톡 또는 블로그 댓글로 전달 · 시그니처 등급은 VOV 제외
               </p>
             </div>

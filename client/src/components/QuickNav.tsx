@@ -112,7 +112,7 @@ export default function QuickNav() {
               className={`t8 w-full text-left px-4 py-2.5 transition-all duration-200 whitespace-nowrap ${
                   activeId === item.id
                     ? "text-[#5BBCB4] bg-[#5BBCB4]/10 border-l-2 border-[#5BBCB4]"
-                    : "text-[rgba(240,239,233,0.70)] hover:text-[#5BBCB4] hover:bg-[#5BBCB4]/10"
+                    : "text-[rgba(240,239,233,0.80)] hover:text-[#5BBCB4] hover:bg-[#5BBCB4]/10"
                 }`}
             >
               {item.label}
@@ -133,12 +133,12 @@ export default function QuickNav() {
         aria-label="퀵 메뉴"
       >
         {open ? (
-          <ChevronRight className="w-3 h-3 text-[#5BBCB4]/70 group-hover:text-[#5BBCB4] transition-colors" strokeWidth={1.5} />
+          <ChevronRight className="w-3 h-3 text-[#5BBCB4]/85 group-hover:text-[#5BBCB4] transition-colors" strokeWidth={1.5} />
         ) : (
           <>
-            <ChevronLeft className="w-3 h-3 text-[#5BBCB4]/70 group-hover:text-[#5BBCB4] transition-colors" strokeWidth={1.5} />
+            <ChevronLeft className="w-3 h-3 text-[#5BBCB4]/85 group-hover:text-[#5BBCB4] transition-colors" strokeWidth={1.5} />
             <span
-              className="t7 text-[#5BBCB4]/60 group-hover:text-[#5BBCB4]/90 transition-colors"
+              className="t7 text-[#5BBCB4]/85 group-hover:text-[#5BBCB4]/90 transition-colors"
               style={{
                 writingMode: "vertical-rl", textOrientation: "mixed",
               }}

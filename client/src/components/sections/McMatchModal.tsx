@@ -467,7 +467,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
         ctx.arc(cx, cy, 14, 0, Math.PI * 2);
         ctx.fillStyle = isFirst ? "#C9A96E" : "rgba(255,255,255,0.08)";
         ctx.fill();
-        ctx.fillStyle = isFirst ? "#0D0E12" : "rgba(255,255,255,0.4)";
+        ctx.fillStyle = isFirst ? "#0D0E12" : "rgba(255,255,255,0.7)";
         ctx.font = "bold 13px Arial";
         ctx.textAlign = "center";
         ctx.fillText(String(i + 1), cx, cy + 5);
@@ -601,7 +601,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-full text-[rgba(240,239,233,0.70)] hover:text-[#F0EFE9] transition-colors"
+            className="w-8 h-8 flex items-center justify-center rounded-full text-[rgba(240,239,233,0.80)] hover:text-[#F0EFE9] transition-colors"
             style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)" }}
           >
             <X size={15} />
@@ -632,7 +632,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
             {/* 단계 표시 */}
             <p
               className="t7 mb-3"
-              style={{ color: "#8A8B93" }}
+              style={{ color: "#A9AAB2" }}
             >
               {step + 1} / {totalSteps}
             </p>
@@ -643,7 +643,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
               {QUESTIONS[step].question}
             </h4>
             <p
-              className="t7 text-[rgba(240,239,233,0.70)] mb-7"
+              className="t7 text-[rgba(240,239,233,0.80)] mb-7"
             >
               {QUESTIONS[step].sub}
             </p>
@@ -680,7 +680,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                   <span
                     className="t7"
                     style={{
-                      color: selected === i ? "#fff" : "rgba(255,255,255,0.65)",
+                      color: selected === i ? "#fff" : "rgba(255,255,255,0.8)",
                     }}
                   >
                     {opt.label}
@@ -734,7 +734,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                   <p
                     className="t7 mt-3 mx-auto px-4 py-3 rounded-lg"
                     style={{
-                      color: "#8A8B93", background: "rgba(240,239,233,0.06)", border: "1px solid rgba(240,239,233,0.10)", maxWidth: "360px",
+                      color: "#A9AAB2", background: "rgba(240,239,233,0.06)", border: "1px solid rgba(240,239,233,0.10)", maxWidth: "360px",
                     }}
                   >
                     {reason}
@@ -763,7 +763,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                       style={{
                         background: i === 0
                           ? "#C9A96E"
-                          : "rgba(255,255,255,0.08)", color: i === 0 ? "#0D0E12" : "rgba(255,255,255,0.4)",
+                          : "rgba(255,255,255,0.08)", color: i === 0 ? "#0D0E12" : "rgba(255,255,255,0.7)",
                       }}
                     >
                       {i + 1}
@@ -807,7 +807,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                         )}
                       </div>
                       <p
-                        className="t7 text-[rgba(240,239,233,0.70)] truncate"
+                        className="t7 text-[rgba(240,239,233,0.80)] truncate"
                       >
                         {mc.highlight}
                       </p>
@@ -850,7 +850,7 @@ export default function McMatchModal({ isOpen, onClose, onOpenProfile }: Props) 
                 onClick={handleReset}
                 className="b1 flex items-center justify-center gap-2 flex-1 py-3 rounded-lg transition-all duration-200 hover:opacity-80"
                 style={{
-                  background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.5)",
+                  background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255, 0.8)",
                 }}
               >
                 <RotateCcw size={13} />

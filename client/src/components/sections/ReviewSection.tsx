@@ -151,7 +151,7 @@ export default function ReviewSection() {
             </span>
             <span className="t5 text-[#F0EFE9]">건</span>
           </div>
-          <p className="t7 mt-2 text-[rgba(240,239,233,0.70)] break-keep">
+          <p className="t7 mt-2 text-[rgba(240,239,233,0.80)] break-keep">
             {PROOF_AS_OF} 기준 · 6개 채널 합산 · 채널별 원본 링크 공개
           </p>
 
@@ -165,7 +165,7 @@ export default function ReviewSection() {
                 rel="noopener noreferrer"
                 className="group flex items-center gap-3 py-1.5"
               >
-                <span className="t7 w-[6.2rem] sm:w-36 shrink-0 text-[rgba(240,239,233,0.70)] group-hover:text-[#F0EFE9] transition-colors break-keep">
+                <span className="t7 w-[6.2rem] sm:w-36 shrink-0 text-[rgba(240,239,233,0.80)] group-hover:text-[#F0EFE9] transition-colors break-keep">
                   {img.source}
                 </span>
                 <span className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.07)" }}>
@@ -177,7 +177,7 @@ export default function ReviewSection() {
                 <span className="t7 w-12 shrink-0 text-right tabular-nums" style={{ color: GOLD }}>
                   {img.count.toLocaleString()}
                 </span>
-                <ExternalLink size={12} className="shrink-0 text-[#8A8B93] group-hover:text-[#5BBCB4] transition-colors" />
+                <ExternalLink size={12} className="shrink-0 text-[#A9AAB2] group-hover:text-[#5BBCB4] transition-colors" />
               </a>
             ))}
           </div>
@@ -206,7 +206,7 @@ export default function ReviewSection() {
                 style={{
                   background: "rgba(255,255,255,0.05)",
                   border: "1px solid rgba(255,255,255,0.12)",
-                  color: "rgba(255,255,255,0.55)",
+                  color: "rgba(255,255,255, 0.8)",
                 }}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLButtonElement).style.background = "rgba(240,239,233,0.06)";
@@ -217,7 +217,7 @@ export default function ReviewSection() {
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.05)";
                   (e.currentTarget as HTMLButtonElement).style.border = "1px solid rgba(255,255,255,0.12)";
-                  (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,0.55)";
+                  (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,0.8)";
                   (e.currentTarget as HTMLButtonElement).style.boxShadow = "none";
                 }}
               >
@@ -339,7 +339,7 @@ export default function ReviewSection() {
                 style={{
                   background: "rgba(255,255,255,0.05)",
                   border: "1px solid rgba(255,255,255,0.12)",
-                  color: "rgba(255,255,255,0.55)",
+                  color: "rgba(255,255,255, 0.8)",
                 }}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLButtonElement).style.background = "rgba(240,239,233,0.06)";
@@ -350,7 +350,7 @@ export default function ReviewSection() {
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.05)";
                   (e.currentTarget as HTMLButtonElement).style.border = "1px solid rgba(255,255,255,0.12)";
-                  (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,0.55)";
+                  (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,0.8)";
                   (e.currentTarget as HTMLButtonElement).style.boxShadow = "none";
                 }}
               >
@@ -381,7 +381,7 @@ export default function ReviewSection() {
             {/* Counter */}
             <p
               className="t7 text-center mt-3"
-              style={{ color: "rgba(255,255,255,0.25)" }}
+              style={{ color: "rgba(255,255,255,0.65)" }}
             >
               {String(current + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
             </p>
@@ -389,7 +389,7 @@ export default function ReviewSection() {
 
           {/* 후기 출처 안내 */}
           <div className="mt-8 flex flex-col items-center gap-3">
-            <p className="t7 text-[rgba(240,239,233,0.70)]">
+            <p className="t7 text-[rgba(240,239,233,0.80)]">
               카카오톡, 문자로 직접 받은 후기만 게재합니다
             </p>
           </div>
@@ -407,7 +407,7 @@ export default function ReviewSection() {
               >
                 신랑신부님이 직접 남긴 <span style={{ color: "#5BBCB4" }}>블로그 후기</span>
               </h3>
-              <p className="t7 mt-3 text-[rgba(240,239,233,0.70)] text-center max-w-md break-keep">
+              <p className="t7 mt-3 text-[rgba(240,239,233,0.80)] text-center max-w-md break-keep">
                 본문 일부만 발췌했습니다. 전체 내용은 원문에서 직접 확인하실 수 있습니다
               </p>
             </div>
@@ -433,18 +433,18 @@ export default function ReviewSection() {
                     >
                       {r.tag}
                     </span>
-                    <span className="t7 text-[rgba(240,239,233,0.70)]">
+                    <span className="t7 text-[rgba(240,239,233,0.80)]">
                       {r.date}
                     </span>
                   </div>
 
-                  <p className="t7 text-[rgba(240,239,233,0.70)] break-keep flex-1">
+                  <p className="t7 text-[rgba(240,239,233,0.80)] break-keep flex-1">
                     "{r.excerpt}"
                   </p>
 
                   <div className="flex items-center justify-between mt-4 pt-4" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
-                    <span className="t7 text-[rgba(240,239,233,0.70)]">
-                      네이버 블로그 · <span style={{ color: "#8A8B93" }}>{r.nickname}</span>
+                    <span className="t7 text-[rgba(240,239,233,0.80)]">
+                      네이버 블로그 · <span style={{ color: "#A9AAB2" }}>{r.nickname}</span>
                     </span>
                     <a
                       href={r.url}
@@ -461,7 +461,7 @@ export default function ReviewSection() {
               ))}
             </div>
 
-            <p className="t7 mt-6 text-center text-[rgba(240,239,233,0.70)] break-keep">
+            <p className="t7 mt-6 text-center text-[rgba(240,239,233,0.80)] break-keep">
               ※ 개인정보 보호를 위해 아이디는 일부 마스킹 처리했습니다. 본문은 원문 그대로이며 편집·가공하지 않았습니다.
             </p>
           </div>
@@ -499,13 +499,13 @@ export default function ReviewSection() {
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-end justify-center pb-1.5">
-                    <span className="t7 text-[rgba(240,239,233,0.70)] group-hover:text-[#F0EFE9] transition-colors duration-300">
+                    <span className="t7 text-[rgba(240,239,233,0.80)] group-hover:text-[#F0EFE9] transition-colors duration-300">
                       크게보기
                     </span>
                   </div>
                 </button>
                 <div className="flex flex-col items-center gap-1">
-                  <span className="t7 min-h-[30px] sm:min-h-0 flex items-center justify-center text-[rgba(240,239,233,0.70)] break-keep text-center">
+                  <span className="t7 min-h-[30px] sm:min-h-0 flex items-center justify-center text-[rgba(240,239,233,0.80)] break-keep text-center">
                     {img.label}
                   </span>
                   <span
@@ -513,7 +513,7 @@ export default function ReviewSection() {
                     style={{ color: GOLD }}
                   >
                     {img.count.toLocaleString()}
-                    <span className="t8 text-[rgba(240,239,233,0.70)] ml-0.5">건</span>
+                    <span className="t8 text-[rgba(240,239,233,0.80)] ml-0.5">건</span>
                   </span>
                   <a
                     href={img.url}
@@ -548,11 +548,11 @@ export default function ReviewSection() {
             style={{ background: "rgba(240,239,233,0.06)", border: "1px dashed rgba(240,239,233,0.10)" }}
           >
             {/* 합산식 */}
-            <p className="t7 text-[rgba(240,239,233,0.70)] break-keep text-center">
+            <p className="t7 text-[rgba(240,239,233,0.80)] break-keep text-center">
               {PROOF_IMAGES.map((p, i) => (
                 <span key={p.source}>
                   {i > 0 && " + "}
-                  <span className="text-[rgba(240,239,233,0.70)]">{p.count.toLocaleString()}</span>
+                  <span className="text-[rgba(240,239,233,0.80)]">{p.count.toLocaleString()}</span>
                 </span>
               ))}{" = "}
               <span className="font-semibold" style={{ color: GOLD, fontFamily: "var(--font-sans)" }}>
@@ -568,7 +568,7 @@ export default function ReviewSection() {
                 <span
                   key={chip}
                   className="t8 px-2.5 py-1 rounded-full whitespace-nowrap"
-                  style={{ background: "rgba(240,239,233,0.06)", color: "#8A8B93" }}
+                  style={{ background: "rgba(240,239,233,0.06)", color: "#A9AAB2" }}
                 >
                   {chip}
                 </span>
@@ -576,7 +576,7 @@ export default function ReviewSection() {
             </div>
 
             {/* CTA: 실시간 업데이트 안내 */}
-            <p className="t7 mt-3.5 text-[rgba(240,239,233,0.70)] break-keep text-center">
+            <p className="t7 mt-3.5 text-[rgba(240,239,233,0.80)] break-keep text-center">
               후기는 계속 쌓이고 있어 <span className="font-semibold text-[#F0EFE9]">지금은 더 많습니다.</span>
               <br />
               <span className="font-semibold" style={{ color: GOLD }}>직접 확인</span>에서 실시간으로 보실 수 있습니다.
@@ -585,13 +585,13 @@ export default function ReviewSection() {
 
           {/* 네이버 고객 게시물 안내 — 블로그/카페도 집계에 포함 (엄격 기준) */}
           <div className="mt-5 flex flex-col items-center">
-            <p className="t7 text-[rgba(240,239,233,0.70)] break-keep text-center max-w-[21rem] sm:max-w-md mx-auto">
+            <p className="t7 text-[rgba(240,239,233,0.80)] break-keep text-center max-w-[21rem] sm:max-w-md mx-auto">
               고객님이 직접 작성한 블로그·카페 후기글 중<br />
               <span className="font-semibold" style={{ color: GOLD }}>"이너스뮤직"</span>이 정확히 언급된 글만
               <br className="sm:hidden" />{" "}
               엄격하게 집계했습니다.
             </p>
-            <p className="t7 mt-2.5 text-[rgba(240,239,233,0.70)] break-keep text-center max-w-[21rem] sm:max-w-md mx-auto">
+            <p className="t7 mt-2.5 text-[rgba(240,239,233,0.80)] break-keep text-center max-w-[21rem] sm:max-w-md mx-auto">
               저희가 보여드리는 <span className="font-semibold" style={{ color: GOLD }}>{PROOF_TOTAL.toLocaleString()}건</span>은
               <br className="sm:hidden" />{" "}
               전부 플랫폼에서
@@ -617,7 +617,7 @@ export default function ReviewSection() {
             type="button"
             onClick={() => setLightbox(null)}
             aria-label="닫기"
-            className="absolute top-5 right-5 sm:top-8 sm:right-8 w-10 h-10 rounded-full flex items-center justify-center text-[rgba(240,239,233,0.70)] hover:text-[#F0EFE9] transition-colors"
+            className="absolute top-5 right-5 sm:top-8 sm:right-8 w-10 h-10 rounded-full flex items-center justify-center text-[rgba(240,239,233,0.80)] hover:text-[#F0EFE9] transition-colors"
             style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.2)" }}
           >
             ✕

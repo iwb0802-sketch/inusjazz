@@ -111,7 +111,7 @@ export default function FloatingKakao() {
         {/* Scroll to top */}
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="flex items-center justify-center w-11 h-11 bg-[#16171C] border border-[#333] rounded-full text-[rgba(240,239,233,0.70)] hover:bg-[#2a2a2a] hover:text-[#F0EFE9]  transition-all duration-300"
+          className="flex items-center justify-center w-11 h-11 bg-[#16171C] border border-[#333] rounded-full text-[rgba(240,239,233,0.80)] hover:bg-[#2a2a2a] hover:text-[#F0EFE9]  transition-all duration-300"
         >
           <ChevronUp size={18} />
         </button>

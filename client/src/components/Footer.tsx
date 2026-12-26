@@ -11,7 +11,7 @@ export default function Footer() {
             >
               INUS MUSIC
             </span>
-            <p className="t7 mt-3 text-[rgba(240,239,233,0.70)]">
+            <p className="t7 mt-3 text-[rgba(240,239,233,0.80)]">
               이너스뮤직 | 웨딩 전문 브랜드
               <br />
               사회자를 비교하고, 직접 선택하실 수 있습니다.
@@ -20,7 +20,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="t8 caps text-[rgba(240,239,233,0.70)] uppercase mb-4">Quick Links</h4>
+            <h4 className="t8 caps text-[rgba(240,239,233,0.80)] uppercase mb-4">Quick Links</h4>
             <div className="space-y-2">
               {[
                 { label: "메인", href: "#hero" },
@@ -57,8 +57,8 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="t8 caps text-[rgba(240,239,233,0.70)] uppercase mb-4">Contact</h4>
-            <div className="t7 space-y-2 text-[rgba(240,239,233,0.70)]">
+            <h4 className="t8 caps text-[rgba(240,239,233,0.80)] uppercase mb-4">Contact</h4>
+            <div className="t7 space-y-2 text-[rgba(240,239,233,0.80)]">
               <p>이메일: inusmusics@naver.com</p>
               <p>TEL: 02-423-2772</p>
               <a
@@ -80,7 +80,7 @@ export default function Footer() {
                     href={l.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[rgba(240,239,233,0.70)] hover:text-[#5BBCB4] transition-colors"
+                    className="text-[rgba(240,239,233,0.80)] hover:text-[#5BBCB4] transition-colors"
                   >
                     {l.label}
                   </a>
@@ -92,7 +92,7 @@ export default function Footer() {
 
         {/* 사업자 정보 */}
         <div className="mt-10 pt-8 border-t border-[rgba(240,239,233,0.10)]">
-          <div className="t7 text-[rgba(240,239,233,0.70)] space-y-1">
+          <div className="t7 text-[rgba(240,239,233,0.80)] space-y-1">
             <p>대표자: 신유진 | 사업자등록번호: 299-90-00178</p>
             <p>사무실 주소: 서울 광진구 자양로 165 4층</p>
             <p>TEL: 02-423-2772</p>
@@ -101,10 +101,10 @@ export default function Footer() {
 
         {/* Bottom */}
         <div className="mt-8 pt-8 border-t border-[rgba(240,239,233,0.10)] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="t7 text-[rgba(240,239,233,0.70)]">
+          <p className="t7 text-[rgba(240,239,233,0.80)]">
             © 2015-2026 INUS MUSIC. All rights reserved.
           </p>
-          <p className="t7 text-[rgba(240,239,233,0.70)]">
+          <p className="t7 text-[rgba(240,239,233,0.80)]">
             Premium Wedding Host Brand
           </p>
         </div>

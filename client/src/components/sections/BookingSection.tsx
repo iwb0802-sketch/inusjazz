@@ -36,14 +36,14 @@ export default function BookingSection() {
                   <CalendarDays size={18} className="text-[#5BBCB4]" />
                   <span className="t7 text-[#F0EFE9]">주말 예식 / 인기 사회자</span>
                 </div>
-                <p className="t7 text-[rgba(240,239,233,0.70)]">평균 6개월~1년 전 마감</p>
+                <p className="t7 text-[rgba(240,239,233,0.80)]">평균 6개월~1년 전 마감</p>
               </div>
               <div className="bg-white/5  border border-[rgba(240,239,233,0.10)] rounded-sm p-6">
                 <div className="flex items-center gap-3 mb-3">
                   <Clock size={18} className="text-[#5BBCB4]" />
                   <span className="t7 text-[#F0EFE9]">11시~2시 주요 시간대</span>
                 </div>
-                <p className="t7 text-[rgba(240,239,233,0.70)]">조기 마감 빈도 높음</p>
+                <p className="t7 text-[rgba(240,239,233,0.80)]">조기 마감 빈도 높음</p>
               </div>
             </div>
 

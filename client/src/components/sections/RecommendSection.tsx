@@ -85,7 +85,7 @@ export default function RecommendSection() {
                       style={{ background: "rgba(240,239,233,0.06)", border: "1px solid rgba(240,239,233,0.10)" }}>
                       <item.icon size={19} className="text-[#5BBCB4]" />
                     </div>
-                    <span className="t7 text-[#C9A96E]/60">
+                    <span className="t7 text-[#C9A96E]/85">
                       0{i + 1}
                     </span>
                   </div>
@@ -95,7 +95,7 @@ export default function RecommendSection() {
                     >
                       {item.title}
                     </h3>
-                    <p className="t7 text-[rgba(240,239,233,0.70)] mt-2">
+                    <p className="t7 text-[rgba(240,239,233,0.80)] mt-2">
                       {item.sub}
                     </p>
                   </div>

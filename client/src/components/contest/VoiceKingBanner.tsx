@@ -26,7 +26,7 @@ interface VoiceKingBannerProps {
 
 function RankArrow({ change }: { change: number | null | undefined }) {
   if (change === null || change === undefined || change === 0) {
-    return <Minus size={10} className="text-[#8A8B93]" />;
+    return <Minus size={10} className="text-[#A9AAB2]" />;
   }
   if (change > 0) {
     return (
@@ -110,7 +110,7 @@ export default function VoiceKingBanner({ monthHearts, monthLabel, lastMonthCham
             )}
           </>
         ) : (
-          <p className="t7 text-[rgba(240,239,233,0.70)]">지난달 VOTE ON VOICE 집계 중입니다.</p>
+          <p className="t7 text-[rgba(240,239,233,0.80)]">지난달 VOTE ON VOICE 집계 중입니다.</p>
         )}
       </div>
       {showProfile && lastChampion && (
@@ -137,17 +137,17 @@ export default function VoiceKingBanner({ monthHearts, monthLabel, lastMonthCham
               trackEvent("full_ranking_view");
               setShowRankingModal(true);
             }}
-            className="t8 flex items-center gap-1 text-[rgba(240,239,233,0.70)] border border-[rgba(240,239,233,0.10)] rounded-full px-2.5 py-1 hover:text-[#F0EFE9] hover:border-white/35 transition-colors shrink-0"
+            className="t8 flex items-center gap-1 text-[rgba(240,239,233,0.80)] border border-[rgba(240,239,233,0.10)] rounded-full px-2.5 py-1 hover:text-[#F0EFE9] hover:border-white/35 transition-colors shrink-0"
           >
             <ListOrdered size={11} /> 전체 순위
           </button>
         </div>
-        <p className="t7 flex items-center gap-1 text-[rgba(240,239,233,0.70)] mb-2.5">
+        <p className="t7 flex items-center gap-1 text-[rgba(240,239,233,0.80)] mb-2.5">
           <Clock size={10} />
           {updatedAt ? `${formatUpdatedAt(updatedAt)} 기준 업데이트` : "실시간 업데이트"} · {deadlineLabel()}
         </p>
         {ranking.length === 0 ? (
-          <p className="t7 text-[rgba(240,239,233,0.70)]">아직 하트가 없어요. 지금 투표에 참여해 보세요!</p>
+          <p className="t7 text-[rgba(240,239,233,0.80)]">아직 하트가 없어요. 지금 투표에 참여해 보세요!</p>
         ) : (
           <div className="space-y-1.5">
             {ranking.map(([name, hearts], i) => {
@@ -163,7 +163,7 @@ export default function VoiceKingBanner({ monthHearts, monthLabel, lastMonthCham
                 <span className="flex items-center gap-2 text-[#F0EFE9] min-w-0">
                   <span
                     className={`t8 w-5 h-5 flex items-center justify-center rounded-full shrink-0 ${
-                      rank === 1 ? "bg-[#5BBCB4] text-black" : "bg-white/10 text-white/65"
+                      rank === 1 ? "bg-[#5BBCB4] text-black" : "bg-white/10 text-white/80"
                     }`}
                   >
                     {rank}
@@ -173,7 +173,7 @@ export default function VoiceKingBanner({ monthHearts, monthLabel, lastMonthCham
                     <span className="t7 text-[#5BBCB4] shrink-0">{isTied ? "공동 1위" : "현재 1위"}</span>
                   )}
                   {rank !== 1 && isTied && (
-                    <span className="t7 text-[rgba(240,239,233,0.70)] shrink-0">공동 {rank}위</span>
+                    <span className="t7 text-[rgba(240,239,233,0.80)] shrink-0">공동 {rank}위</span>
                   )}
                   <RankArrow change={rankChange?.[name]} />
                 </span>

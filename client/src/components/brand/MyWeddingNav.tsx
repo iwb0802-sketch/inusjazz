@@ -1,17 +1,20 @@
 import { CalendarCheck } from "lucide-react";
 import "./mywedding.css";
+import { useMyWeddingClick } from "./MyWeddingModal";
 
-/** 예약 고객 전용 "나의 예식 준비 현황" 연결 (새 탭). 6개 사이트 공통. */
+/** 예약 고객 전용 "나의 예식 준비 현황" 연결 (모달 팝업, 수정키 클릭 시 새 탭). 6개 사이트 공통. */
 export const MYWEDDING_URL = "https://www.inusmc.co.kr/mywedding";
-const LABEL = "나의 예식 준비 현황 (예약 고객 전용, 새 창)";
+const LABEL = "나의 예식 준비 현황 (예약 고객 전용, 팝업)";
 
 type Variant = "dark" | "light";
 
 /** PC 헤더 아웃라인 pill (≥1024px 에서만 노출) */
 export function MyWeddingButton({ variant = "dark", className = "" }: { variant?: Variant; className?: string }) {
+  const onClick = useMyWeddingClick();
   return (
     <a
       href={MYWEDDING_URL}
+      onClick={onClick}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={LABEL}
@@ -26,9 +29,11 @@ export function MyWeddingButton({ variant = "dark", className = "" }: { variant?
 
 /** 모바일(≤1023px) 메뉴 최상단 카드 */
 export function MyWeddingCard({ variant = "dark", className = "" }: { variant?: Variant; className?: string }) {
+  const onClick = useMyWeddingClick();
   return (
     <a
       href={MYWEDDING_URL}
+      onClick={onClick}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={LABEL}

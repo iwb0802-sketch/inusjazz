@@ -14,6 +14,10 @@ const STATUS_LABEL: Record<WeddingStep["status"], string> = {
   done: "완료", scheduled: "예정", "needs-check": "확인 필요", pending: "확인 전", elapsed: "예정일 경과",
 };
 
+/** 이너스뮤직 사이트의 모달(iframe)에서 열렸는지. 다른 사이트에 임베드되면 SameSite=Strict 세션 쿠키가 쓰이지 않는다. */
+const EMBED = typeof window !== "undefined" && window.self !== window.top && new URLSearchParams(window.location.search).get("embed") === "1";
+const CROSS_SITE_EMBED = EMBED && (() => { try { return !window.top!.location.href; } catch { return true; } })();
+
 export default function MyWedding() {
   const [name, setName] = useState("");
   const [pin, setPin] = useState("");
@@ -119,7 +123,7 @@ export default function MyWedding() {
 
   return <div className="wedding-portal">
     <header className="wedding-header">
-      <a href="https://www.inusmusic.com" className="wedding-brand" aria-label="이너스뮤직 메인으로">INUS MUSIC<span>이너스뮤직</span></a>
+      {EMBED ? <span className="wedding-brand">INUS MUSIC<span>이너스뮤직</span></span> : <a href="https://www.inusmusic.com" className="wedding-brand" aria-label="이너스뮤직 메인으로">INUS MUSIC<span>이너스뮤직</span></a>}
       {reservation && <button type="button" className="wedding-text-button" onClick={() => void logout()} disabled={busy}><LogOut size={16} />로그아웃</button>}
     </header>
     <main className="wedding-main">
@@ -153,7 +157,7 @@ export default function MyWedding() {
           <p><MapPin size={20} /><span>{reservation.venue || "장소 확인 중"}</span></p>
           <p><Music2 size={20} /><span><small>계약 편성</small>{reservation.arrangement || "편성 확인 중"}</span></p>
         </section>
-        <div className="wedding-section-heading"><h2>한눈에 보는 준비 일정</h2><button className="wedding-text-button" type="button" onClick={() => void loadReservation()} disabled={busy} aria-label="진행사항 새로고침"><RefreshCw size={16} className={busy ? "wedding-spinning" : ""} />새로고침</button></div>
+        <div className="wedding-section-heading"><h2>한눈에 보는 준비 일정</h2>{!CROSS_SITE_EMBED && <button className="wedding-text-button" type="button" onClick={() => void loadReservation()} disabled={busy} aria-label="진행사항 새로고침"><RefreshCw size={16} className={busy ? "wedding-spinning" : ""} />새로고침</button>}</div>
         {error && <p className="wedding-error" role="alert">{error}</p>}
         <ol className="wedding-timeline">
           {(result?.timeline || []).map(step => <li key={step.id} className={`wedding-step wedding-step-${step.status}`}>

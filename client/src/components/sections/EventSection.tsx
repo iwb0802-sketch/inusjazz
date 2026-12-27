@@ -285,7 +285,7 @@ export default function EventSection() {
                     href={(it as { href?: string }).href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="b2 group inline-flex items-center gap-1 mt-2 text-[#2F6E68] hover:text-[#234F4A] transition-colors"
+                    className="tx-y b2 group inline-flex items-center gap-1 mt-2 text-[#2F6E68] hover:text-[#234F4A] transition-colors"
                   >
                     미리 사용해보기
                     <ExternalLink size={11} className="transition-transform duration-300 group-hover:translate-x-[2px]" />
@@ -331,7 +331,7 @@ export default function EventSection() {
                             href={(it as { href?: string }).href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="b2 inline-flex items-center gap-1 mt-1 text-[#2F6E68] hover:text-[#234F4A]"
+                            className="tx-y b2 inline-flex items-center gap-1 mt-1 text-[#2F6E68] hover:text-[#234F4A]"
                           >
                             미리 사용해보기 <ExternalLink size={11} />
                           </a>
@@ -349,7 +349,7 @@ export default function EventSection() {
               type="button"
               onClick={() => setShowDesc((v) => !v)}
               aria-expanded={showDesc}
-              className="t8 inline-flex items-center gap-1 px-4 py-2 text-[#7a5a2e] hover:text-[#5a3f1c] transition-colors"
+              className="tx-y t8 inline-flex items-center gap-1 px-4 py-2 text-[#7a5a2e] hover:text-[#5a3f1c] transition-colors"
             >
               {showDesc ? "항목 설명 접기" : "항목별 설명 보기"}
               <ChevronDown size={14} className={`transition-transform duration-300 ${showDesc ? "rotate-180" : ""}`} />

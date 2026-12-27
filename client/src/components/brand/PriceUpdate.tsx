@@ -60,7 +60,7 @@ export function PriceNotice({
     );
   }
   const btn =
-    "inline-flex items-center justify-center rounded-full px-5 py-2.5 text-[14px] font-medium tracking-wide transition-colors duration-300";
+    "inline-flex min-h-[44px] items-center justify-center rounded-full px-5 py-2.5 text-[14px] font-medium tracking-wide transition-colors duration-300";
   return (
     <div className={`mx-auto w-full max-w-[640px] ${className}`} data-price-update="notice">
       <div

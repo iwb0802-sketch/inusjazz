@@ -21,7 +21,7 @@ export default function Footer() {
           {/* Quick Links */}
           <div>
             <h4 className="t8 caps text-[rgba(240,239,233,0.80)] uppercase mb-4">Quick Links</h4>
-            <div className="space-y-2">
+            <div className="space-y-0 md:space-y-2">
               {[
                 { label: "메인", href: "#hero" },
                 { label: "사회자 소개", href: "#mc" },
@@ -32,7 +32,7 @@ export default function Footer() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="b2 block text-[#F0EFE9] hover:text-[#5BBCB4] transition-colors"
+                  className="b2 flex items-center min-h-[44px] md:min-h-0 text-[#F0EFE9] hover:text-[#5BBCB4] transition-colors"
                 >
                   {link.label}
                 </a>
@@ -47,7 +47,7 @@ export default function Footer() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="b2 block text-[#F0EFE9] hover:text-[#5BBCB4] transition-colors"
+                  className="b2 flex items-center min-h-[44px] md:min-h-0 text-[#F0EFE9] hover:text-[#5BBCB4] transition-colors"
                 >
                   {link.label}
                 </a>
@@ -65,7 +65,7 @@ export default function Footer() {
                 href="https://pf.kakao.com/_wxovaM/chat"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block mt-3 text-[#5BBCB4] hover:text-[#4da393] transition-colors"
+                className="tx-y inline-block mt-3 text-[#5BBCB4] hover:text-[#4da393] transition-colors"
               >
                 카카오톡 상담 →
               </a>
@@ -80,7 +80,7 @@ export default function Footer() {
                     href={l.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[rgba(240,239,233,0.80)] hover:text-[#5BBCB4] transition-colors"
+                    className="tx text-[rgba(240,239,233,0.80)] hover:text-[#5BBCB4] transition-colors"
                   >
                     {l.label}
                   </a>

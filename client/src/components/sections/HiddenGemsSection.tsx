@@ -324,7 +324,7 @@ export default function HiddenGemsSection() {
                       type="button"
                       onClick={() => togglePlay(mc.name, mc.audioFile)}
                       aria-label={`${mc.name} 사회자 목소리 미리듣기`}
-                      className="t8 flex items-center justify-center gap-1 flex-1 basis-0 min-w-0 rounded-md py-[9px] sm:py-[10px] transition-all duration-300"
+                      className="tx-y t8 flex items-center justify-center gap-1 flex-1 basis-0 min-w-0 rounded-md py-[9px] sm:py-[10px] transition-all duration-300"
                       style={
                         playing === mc.name
                           ? { background: "#5BBCB4", color: "#0D0E12", border: "1px solid #5BBCB4" }
@@ -344,7 +344,7 @@ export default function HiddenGemsSection() {
                         setPlaying(null);
                         if (GEM_PROFILE_MAP[mc.name]) setIframeUrl(GEM_PROFILE_MAP[mc.name]);
                       }}
-                      className="t8 mc-gem-profile flex items-center justify-center gap-0.5 flex-1 basis-0 min-w-0 rounded-md py-[9px] sm:py-[10px] transition-all duration-300"
+                      className="tx-y t8 mc-gem-profile flex items-center justify-center gap-0.5 flex-1 basis-0 min-w-0 rounded-md py-[9px] sm:py-[10px] transition-all duration-300"
                       style={{
                         background: "rgba(240,239,233,0.06)",
                         color: "#5BBCB4",

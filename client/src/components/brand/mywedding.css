@@ -82,3 +82,8 @@
 .mw-text-link a:hover { text-decoration: underline; }
 .mw-text-link a:focus-visible { outline: 2px solid #5BBCB4; outline-offset: 3px; border-radius: 2px; }
 @media (max-width: 639px) { .mw-text-link__lead { display: block; } }
+
+@media (max-width: 1023px) {
+  .mw-text-link a { position: relative; }
+  .mw-text-link a::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+}

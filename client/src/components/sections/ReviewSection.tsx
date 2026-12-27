@@ -163,7 +163,7 @@ export default function ReviewSection() {
                 href={img.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-3 py-1.5"
+                className="group flex items-center gap-3 py-3"
               >
                 <span className="t7 w-[6.2rem] sm:w-36 shrink-0 text-[rgba(240,239,233,0.80)] group-hover:text-[#F0EFE9] transition-colors break-keep">
                   {img.source}
@@ -359,22 +359,26 @@ export default function ReviewSection() {
             </div>
 
             {/* Dots indicator — gold active */}
-            <div className="flex items-center justify-center gap-2 mt-10">
+            <div className="flex items-center justify-center mt-10">
               {REVIEW_IMAGES.map((_, i) => (
                 <button
                   key={i}
                   onClick={() => goTo(i)}
                   aria-label={`후기 ${i + 1}번으로 이동`}
-                  className="rounded-full transition-all duration-400"
-                  style={{
-                    width: i === current ? "28px" : "8px",
-                    height: "8px",
-                    background: i === current
-                      ? "linear-gradient(90deg, #C9A96E, #C9A96E)"
-                      : "rgba(255,255,255,0.18)",
-                    boxShadow: i === current ? "none" : "none",
-                  }}
-                />
+                  className="h-11 px-2 flex items-center justify-center"
+                >
+                  <span
+                    className="block rounded-full transition-all duration-400"
+                    style={{
+                      width: i === current ? "28px" : "8px",
+                      height: "8px",
+                      background: i === current
+                        ? "linear-gradient(90deg, #C9A96E, #C9A96E)"
+                        : "rgba(255,255,255,0.18)",
+                      boxShadow: i === current ? "none" : "none",
+                    }}
+                  />
+                </button>
               ))}
             </div>
 
@@ -450,7 +454,7 @@ export default function ReviewSection() {
                       href={r.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="b2 inline-flex items-center gap-1 transition-colors duration-300"
+                      className="tx-y b2 inline-flex items-center gap-1 transition-colors duration-300"
                       style={{ color: GOLD }}
                     >
                       원문 보기

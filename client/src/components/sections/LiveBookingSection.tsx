@@ -22,7 +22,7 @@ export default function LiveBookingSection() {
           href={BOOKING_STATUS_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="b2 inline-flex items-center gap-1.5 text-[#5BBCB4] hover:text-[#5BBCB4] transition-colors"
+          className="tx-y b2 inline-flex items-center gap-1.5 text-[#5BBCB4] hover:text-[#5BBCB4] transition-colors"
         >
           예식 일정 보기
           <ExternalLink size={13} />

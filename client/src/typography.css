@@ -381,3 +381,14 @@ p, li, dd, blockquote,
   word-break: keep-all;
   text-wrap: balance;
 }
+
+/* ── 모바일 터치 영역 확장 (시각 크기는 유지, 터치 영역만 44px 확보) ── */
+@media (max-width: 1023px) {
+  .tx:not(.absolute):not(.fixed):not(.sticky),
+  .tx-y:not(.absolute):not(.fixed):not(.sticky),
+  .tx-x:not(.absolute):not(.fixed):not(.sticky) { position: relative; }
+  .tx::after, .tx-y::after, .tx-x::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .tx::after { width: max(100%, 44px); height: max(100%, 44px); }
+  .tx-y::after { width: 100%; height: max(100%, 44px); }
+  .tx-x::after { height: 100%; width: max(100%, 44px); }
+}

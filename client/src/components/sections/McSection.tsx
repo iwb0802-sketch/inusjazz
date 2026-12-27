@@ -754,7 +754,7 @@ export default function McSection() {
               <a
                 href="#pricing"
                 onClick={scrollToPricing}
-                className="whitespace-nowrap text-[#5BBCB4] hover:underline underline-offset-4"
+                className="tx-y whitespace-nowrap text-[#5BBCB4] hover:underline underline-offset-4"
               >
                 등급별 가격 보기 →
               </a>
@@ -847,7 +847,7 @@ export default function McSection() {
                         e.stopPropagation();
                         toggleAudio(mc);
                       }}
-                      className="mc-play absolute top-3 right-3 z-20 flex items-center justify-center w-9 h-9 rounded-full transition-all duration-300"
+                      className="tx mc-play absolute top-3 right-3 z-20 flex items-center justify-center w-9 h-9 rounded-full transition-all duration-300"
                       style={{
                         overflow: "visible",
                         background: playingAudio === mc.name ? "rgba(91,188,180,0.9)" : "rgba(11,11,11,0.75)",
@@ -980,7 +980,7 @@ export default function McSection() {
                       if (profileMap[mc.name]) setIframeUrl(profileMap[mc.name]);
                       else setSelectedMc(mc);
                     }}
-                    className="t8 mt-auto relative flex items-center justify-center gap-2 w-full py-3 overflow-hidden group transition-all duration-300 hover:-translate-y-0.5"
+                    className="t8 mt-auto relative flex min-h-[44px] items-center justify-center gap-2 w-full py-3 overflow-hidden group transition-all duration-300 hover:-translate-y-0.5"
                     style={{
                       background: "none", border: "1px solid rgba(240,239,233,0.10)", color: "#5BBCB4",
                     }}

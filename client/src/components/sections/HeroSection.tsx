@@ -115,6 +115,7 @@ export default function HeroSection() {
           <p className="t7 mt-2 text-[rgba(240,239,233,0.80)]">
             후기 {PROOF_AS_OF} 기준 6개 채널 합산
           </p>
+          <p className="stat-basis mt-0.5">2015년부터 이너스뮤직이 진행한 예식 기준</p>
         </div>
 
         <div

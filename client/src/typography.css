@@ -369,3 +369,15 @@ p, li, dd, blockquote,
 .n2, .stat, .pk-price, .mc-tier {
   text-wrap: nowrap;
 }
+
+/* 누적 진행 실적 산정 근거 문구 (13px 고정, 보조 텍스트 색) */
+.stat-basis {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: rgba(240, 239, 233, 0.80);
+  word-break: keep-all;
+  text-wrap: balance;
+}

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import BrandLogo from "@/components/brand/BrandLogo";
+import { MyWeddingButton, MyWeddingCard } from "@/components/brand/MyWeddingNav";
 
 const NAV_LINKS = [
   { label: "사회자", href: "#mc" },
@@ -74,7 +75,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-8">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -129,6 +130,8 @@ export default function Navbar() {
               </div>
             </div>
 
+            <MyWeddingButton />
+
             <a
               href="https://pf.kakao.com/_wxovaM/chat"
               target="_blank"
@@ -161,6 +164,7 @@ export default function Navbar() {
         }`}
       >
         <div className="bg-[#0D0E12] px-4 pb-6 pt-2 space-y-1">
+          <MyWeddingCard />
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}

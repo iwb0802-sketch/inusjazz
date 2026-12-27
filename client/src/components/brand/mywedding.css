@@ -1,0 +1,84 @@
+/* 나의 예식 준비 현황 연결 — PC 헤더 pill / 모바일 메뉴 카드 */
+.mw-btn {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid rgba(91, 188, 180, 0.5);
+  border-radius: 9999px;
+  background: transparent;
+  color: #F0EFE9;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  word-break: keep-all;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.mw-btn svg { flex: none; color: #5BBCB4; }
+.mw-btn:hover { background: rgba(91, 188, 180, 0.1); border-color: #5BBCB4; }
+.mw-btn:focus-visible, .mw-card:focus-visible { outline: 2px solid #5BBCB4; outline-offset: 2px; }
+@media (min-width: 1024px) { .mw-btn { display: inline-flex; } }
+
+/* 라이트 헤더(흰 배경) 변형 */
+.mw-btn--light { color: #1C1B19; border-color: rgba(47, 110, 104, 0.5); }
+.mw-btn--light svg { color: #2F6E68; }
+.mw-btn--light:hover { background: rgba(47, 110, 104, 0.10); border-color: #2F6E68; }
+.mw-btn--light:focus-visible, .mw-card--light:focus-visible { outline-color: #2F6E68; }
+
+/* 모바일 카드 */
+.mw-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 64px;
+  margin: 0 0 16px;
+  padding: 16px;
+  border: 1px solid rgba(91, 188, 180, 0.3);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  text-align: left;
+  text-decoration: none;
+  word-break: keep-all;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.mw-card:hover, .mw-card:active { background: rgba(91, 188, 180, 0.08); border-color: rgba(91, 188, 180, 0.55); }
+.mw-card__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mw-card__eyebrow { font-size: 13px; font-weight: 600; line-height: 1.2; letter-spacing: 0.16em; text-transform: uppercase; color: #5BBCB4; }
+.mw-card__title { font-size: 16px; font-weight: 600; line-height: 1.35; letter-spacing: 0; color: #F0EFE9; }
+.mw-card__sub { font-size: 13px; font-weight: 400; line-height: 1.5; letter-spacing: 0; color: #A9AAB2; text-wrap: balance; }
+.mw-nb { white-space: nowrap; }
+.mw-card__arrow { flex: none; font-size: 18px; line-height: 1; color: #5BBCB4; }
+@media (min-width: 1024px) { .mw-card { display: none; } }
+
+.mw-card--light { border-color: rgba(47, 110, 104, 0.35); background: rgba(28, 27, 25, 0.04); }
+.mw-card--light:hover, .mw-card--light:active { background: rgba(47, 110, 104, 0.08); border-color: rgba(47, 110, 104, 0.6); }
+.mw-card--light .mw-card__eyebrow, .mw-card--light .mw-card__arrow { color: #2F6E68; }
+.mw-card--light .mw-card__title { color: #1C1B19; }
+.mw-card--light .mw-card__sub { color: #5B5A57; }
+
+/* 헤더 바가 없는 사이트(클래식): 스크롤 시 콘텐츠 위에서 읽히도록 햄버거와 같은 반투명 배경 */
+.mw-btn--scrolled { background: rgba(22, 23, 28, 0.8); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.mw-btn--scrolled:hover { background-color: rgba(22, 23, 28, 0.8); background-image: linear-gradient(rgba(91, 188, 180, 0.1), rgba(91, 188, 180, 0.1)); }
+
+/* 헤더 메뉴가 768px부터 노출되고 햄버거가 없는 사이트(싱어)용: md 이상에서 pill 노출 */
+@media (min-width: 768px) { .mw-btn--md { display: inline-flex; } }
+
+/* 허브 홈 TRUSTED EXPERIENCE 텍스트 링크 */
+.mw-text-link { margin: 24px 0 0; font-size: 14px; line-height: 1.7; letter-spacing: 0; color: #A9AAB2; word-break: keep-all; text-wrap: balance; }
+.mw-text-link__lead, .mw-text-link a { white-space: nowrap; }
+.mw-text-link a { color: #5BBCB4; font-weight: 600; text-decoration: none; text-underline-offset: 3px; }
+.mw-text-link a:hover { text-decoration: underline; }
+.mw-text-link a:focus-visible { outline: 2px solid #5BBCB4; outline-offset: 3px; border-radius: 2px; }
+@media (max-width: 639px) { .mw-text-link__lead { display: block; } }

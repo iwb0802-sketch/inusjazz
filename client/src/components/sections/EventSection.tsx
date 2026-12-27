@@ -111,6 +111,7 @@ const HIGHLIGHT_TITLES = [
   "프리미엄 식전영상 제작 지원",
 ];
 // 대본·사전 통화 카드의 시각 패널 (실제 대본 발췌 · 이름 비공개 / 사회자 프로필)
+const VIDEO_TITLE = "프리미엄 식전영상 제작 지원"; // 모바일 줄바꿈은 의미 단위(식전영상 / 제작 지원)에서만
 const SCRIPT_TITLE = "두 사람만의 스토리를 담은 감성 맞춤 대본 제작";
 const CALL_TITLE = "지정 사회자와 사전 통화 & 식순 협의";
 const SCRIPT_EXCERPT = [
@@ -267,9 +268,16 @@ export default function EventSection() {
                   {it.w}
                 </span>
                 <p
-                  className="t3 en rf-t mt-1.5 text-[#1C1B19] break-keep"
+                  className={`t3 en rf-t mt-1.5 text-[#1C1B19] break-keep${it.t === VIDEO_TITLE ? " lg:whitespace-nowrap lg:-mr-[12px] lg:tracking-[-0.035em]!" : ""}`}
                 >
-                  {it.t}
+                  {it.t === VIDEO_TITLE ? (
+                    <>
+                      <span className="whitespace-nowrap">프리미엄 식전영상</span>{" "}
+                      <span className="whitespace-nowrap">제작 지원</span>
+                    </>
+                  ) : (
+                    it.t
+                  )}
                 </p>
                 <p className="t7 mt-1.5 text-[#5E5D59] break-keep">{it.d}</p>
                 {(it as { href?: string }).href && (

@@ -3,8 +3,9 @@ import { randomBytes } from "node:crypto";
 import { buildWeddingTimeline, koreanToday, parseWeddingDate, type WeddingReservation } from "../shared/weddingTimeline.js";
 import {
   weddingKey, sealMessage, openMessage, clientFingerprint, createSession, readSession,
-  sessionCookie, WEDDING_SESSION_COOKIE, WEDDING_SESSION_SECONDS,
+  sessionCookie, WEDDING_SESSION_COOKIE, WEDDING_SESSION_SECONDS, nameFingerprint, maskName, maskPhone,
 } from "./_weddingSecurity.js";
+import { reserveAttempt, settleAttempt, LIMIT_MESSAGE, type Reservation } from "./_weddingRateLimit.js";
 
 const ORIGINS = new Set(["https://www.inusmc.co.kr", "https://inusmc.co.kr"]);
 const UPSTREAM = "http://bnsmusics.godohosting.com/bns/admin/customer_wedding_api.php";
@@ -17,12 +18,13 @@ function safeReservation(value: unknown): WeddingReservation {
   if (!r || !/^\d{4}-\d{2}-\d{2}$/.test(r.date) || typeof r.hasEmcee !== "boolean"
     || typeof r.companyEmceeChecked !== "boolean" || typeof r.companyFinalCallDone !== "boolean") throw new Error("WEDDING_RESPONSE");
   // 허용 항목만 반환하며 PHP 응답의 추가 항목도 그대로 공개하지 않습니다.
+  // 이름은 김○수 형식, 본문 속 전화번호는 010-****-5678 형식으로 서버에서 가린 뒤에만 응답합니다(원본은 응답에 나가지 않음).
   return {
     date: r.date,
     contractDate: typeof r.contractDate === "string" && parseWeddingDate(r.contractDate) ? r.contractDate : "",
-    time: cleanText(r.time, 40), venue: cleanText(r.venue, 200),
-    arrangement: cleanText(r.arrangement, 300), groomName: cleanText(r.groomName, 80),
-    brideName: cleanText(r.brideName, 80), hasEmcee: r.hasEmcee,
+    time: maskPhone(cleanText(r.time, 40)), venue: maskPhone(cleanText(r.venue, 200)),
+    arrangement: maskPhone(cleanText(r.arrangement, 300)), groomName: maskName(cleanText(r.groomName, 80)),
+    brideName: maskName(cleanText(r.brideName, 80)), hasEmcee: r.hasEmcee,
     companyEmceeChecked: r.companyEmceeChecked, companyFinalCallDone: r.companyFinalCallDone,
   };
 }
@@ -52,6 +54,7 @@ export default async function handler(req: Request, res: Response) {
   }
   const request: Record<string, unknown> = { action, timestamp: Math.floor(Date.now() / 1000), nonce: randomBytes(16).toString("hex") };
   let expiresAt = 0;
+  let attempt: Reservation | undefined;
   if (action === "login") {
     const name = typeof req.body?.name === "string" ? req.body.name.trim() : "";
     const pin = typeof req.body?.pin === "string" ? req.body.pin : "";
@@ -62,6 +65,13 @@ export default async function handler(req: Request, res: Response) {
     const ipHeader = req.headers["x-vercel-forwarded-for"];
     const ip = typeof ipHeader === "string" ? ipHeader.split(",")[0].trim() : req.socket?.remoteAddress || "unknown";
     Object.assign(request, { name, pin, date, clientKey: clientFingerprint(ip, key) });
+    // 같은 기기 또는 같은 이름 기준 실패 5회 초과 시 10분 제한(서버 측). 업스트림 호출 전에 한 칸을 선점합니다.
+    const guard = await reserveAttempt([`d:${clientFingerprint(ip, key)}`, `n:${nameFingerprint(name, key)}`]);
+    if (guard?.blocked) {
+      res.setHeader("Retry-After", String(guard.retryAfter));
+      return res.status(429).json({ code: "LIMIT", message: LIMIT_MESSAGE });
+    }
+    attempt = guard?.reservation;
   } else {
     const cookie = (req.headers.cookie || "").split(";").map(v => v.trim()).find(v => v.startsWith(`${WEDDING_SESSION_COOKIE}=`));
     const session = readSession(cookie?.slice(WEDDING_SESSION_COOKIE.length + 1) || "", key);
@@ -81,13 +91,16 @@ export default async function handler(req: Request, res: Response) {
     });
     const data = openMessage(await upstream.json(), key, "response");
     if (data.requestNonce !== request.nonce) throw new Error("WEDDING_RESPONSE");
+    // 이름·PIN 불일치(AUTH)만 실패로 세고, 성공·날짜 요구·동명이인 확인·서버 오류는 선점한 칸을 반납합니다.
+    await settleAttempt(attempt, data.code === "AUTH");
+    attempt = undefined;
     if (data.code !== "OK") {
       const code = typeof data.code === "string" ? data.code : "SERVER";
       const errors: Record<string, [number, string]> = {
         AUTH: [401, "이름 또는 휴대폰 번호 뒷자리가 일치하지 않습니다."],
         DATE_REQUIRED: [409, "추가 본인 확인을 위해 예식 날짜를 입력해주세요."],
         COLLISION: [409, "동일한 조회 정보가 있어 회사의 확인이 필요합니다. 회사에 문의해주세요."],
-        LIMIT: [429, "조회 시도가 많습니다. 15분 후 다시 시도해주세요."],
+        LIMIT: [429, LIMIT_MESSAGE],
         LOGIN: [401, "로그인 시간이 만료되었거나 예약정보가 변경되었습니다. 다시 로그인해주세요."],
       };
       const [status, message] = errors[code] || [503, "예약 조회 서버를 준비 중입니다. 잠시 후 다시 확인해주세요."];
@@ -104,6 +117,7 @@ export default async function handler(req: Request, res: Response) {
     }
     return res.json({ code: "OK", reservation, timeline, today, expiresAt });
   } catch {
+    await settleAttempt(attempt, false);
     // 이름, PIN, 계약정보, 상위 서버 응답을 로그에 남기지 않습니다.
     return res.status(502).json({ code: "SERVER", message: "예약 조회 서버 연결에 실패했습니다. 잠시 후 다시 확인해주세요." });
   }

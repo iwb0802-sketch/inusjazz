@@ -59,3 +59,22 @@ export function readSession(token: string, key: Buffer, now = Date.now()): Weddi
 export function sessionCookie(token: string, maxAge = WEDDING_SESSION_SECONDS): string {
   return `${WEDDING_SESSION_COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAge}`;
 }
+
+/** 이름 기준 조회 제한 키. 공백 제거·NFC 정규화·소문자화 후 HMAC 해시만 저장하며 평문 이름은 저장하지 않습니다. */
+export function nameFingerprint(name: string, key: Buffer): string {
+  const normalized = name.normalize("NFC").replace(/\s+/g, "").toLowerCase();
+  return createHmac("sha256", derive(key, "name-key")).update(normalized).digest("hex");
+}
+
+/** 김○수 형식. 공백 제거 후 첫 글자와 끝 글자만 남기고 가운데를 ○로 가립니다. */
+export function maskName(value: string): string {
+  const chars = Array.from(value.normalize("NFC").replace(/\s+/g, ""));
+  if (chars.length === 0) return "";
+  if (chars.length === 1) return "○";
+  return chars[0] + "○".repeat(chars.length - 2 || 1) + (chars.length > 2 ? chars[chars.length - 1] : "");
+}
+
+/** 자유 텍스트 안의 휴대전화·전화번호를 010-****-5678 형식으로 가립니다. */
+export function maskPhone(value: string): string {
+  return value.replace(/(?<![\d])(01[016789]|02|0[3-6]\d|070)[-.\s]?(\d{3,4})[-.\s]?(\d{4})(?![\d])/g, "$1-****-$3");
+}

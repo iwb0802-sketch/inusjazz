@@ -1,5 +1,6 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { Music, Mic, Theater, MicVocal, Smartphone, AudioWaveform, Clapperboard, Crown, Sparkles, Music4, Gem, ExternalLink, ArrowRight } from "lucide-react";
+import { VatNotice } from "@/components/brand/VatNotice";
 import { NB } from "@/components/NB";
 import { PACKAGE, pick, won } from "@/data/priceTable";
 import { PriceDelta } from "@/components/brand/PriceUpdate";
@@ -183,6 +184,8 @@ export default function PackageSection() {
               </div>
             ))}
           </div>
+
+          <VatNotice className="mt-6" />
 
           <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
             <a

@@ -5,6 +5,7 @@
  */
 import { useMemo, useState } from "react";
 import { Check, Copy, MessageCircle, CalendarCheck } from "lucide-react";
+import { VAT_CALC_NOTE, vatOf } from "@/data/vat";
 import { BENEFIT_OPTIONS, TRAVEL_AREAS, amountFor, usePriceTiers, won, type BenefitOption, type TierId } from "@/data/pricing";
 
 const KAKAO_LINK = "https://pf.kakao.com/_wxovaM/chat";
@@ -26,7 +27,10 @@ export default function QuoteCalculator() {
   const discount = applied.reduce((n, b) => n + amountFor(b, tier), 0);
   const area = TRAVEL_AREAS.find((a) => a.id === areaId)!;
   const travelFee = area.fee ?? 0;
+  // 서비스 금액 = 정가 - 혜택 + 출장비 (출장비는 여기에 한 번만 포함, 부가세는 이 금액에 한 번만 계산)
   const total = tier.list - discount + travelFee;
+  const vat = vatOf(total);
+  const finalPay = total + vat;
 
   const summary = [
     "[이너스뮤직 사회자 견적 문의]",
@@ -37,7 +41,10 @@ export default function QuoteCalculator() {
       : area.fee === 0
         ? `예식 지역: ${area.label}`
         : `예식 지역: ${area.label} (출장비 +${won(area.fee)})`,
-    area.fee === null ? `예상 금액: ${won(total)} (출장비 별도)` : `예상 금액: ${won(total)}`,
+    area.fee === null ? `서비스 금액: ${won(total)} (출장비 별도)` : `서비스 금액: ${won(total)}`,
+    `부가세(10%): ${won(vat)}`,
+    area.fee === null ? `최종 결제 금액: ${won(finalPay)} (출장비 별도)` : `최종 결제 금액: ${won(finalPay)}`,
+    "※ 스마트스토어 결제 기준",
     "예식일 / 예식장: ",
   ].join("\n");
 
@@ -225,12 +232,24 @@ export default function QuoteCalculator() {
             )}
           </div>
           <div className="my-3.5 h-px bg-white/10" />
+          <div className="t7 space-y-1.5">
+            <div className="flex items-center justify-between gap-3 text-[rgba(240,239,233,0.80)]">
+              <span>서비스 금액</span>
+              <span className="whitespace-nowrap" data-calc="service">{won(total)}</span>
+            </div>
+            <div className="flex items-center justify-between gap-3 text-[rgba(240,239,233,0.80)]">
+              <span>부가세 (10%)</span>
+              <span className="whitespace-nowrap" data-calc="vat">+{won(vat)}</span>
+            </div>
+          </div>
+          <div className="my-3.5 h-px bg-white/10" />
           <div className="flex items-end justify-between gap-3">
-            <span className="t7 text-[rgba(240,239,233,0.80)] pb-1">최종 예상 금액</span>
+            <span className="b1 pb-1 font-semibold text-[#F0EFE9] break-keep">최종 결제 금액</span>
             <span
-              className="n2 text-[#5BBCB4] whitespace-nowrap"
+              className="n2 text-[#5BBCB4] whitespace-nowrap font-bold"
+              data-calc="final"
             >
-              {total.toLocaleString("ko-KR")}
+              {finalPay.toLocaleString("ko-KR")}
               <span className="ml-0.5 text-[#F0EFE9]"><span className="won">원</span></span>
             </span>
           </div>
@@ -243,7 +262,7 @@ export default function QuoteCalculator() {
         </div>
 
         <p className="t7 mt-3 text-center text-[#5E5D59] break-keep">
-          부가세 포함 · 출장비 포함 금액
+          {VAT_CALC_NOTE}
         </p>
 
         {/* 행동 */}

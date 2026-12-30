@@ -3,6 +3,8 @@
  * Design: Light background, two-column pricing cards + service icons grid
  * 지정 배정 vs 랜덤 배정 (포함 서비스 항목은 EventSection으로 통합)
  */
+import { VatNotice } from "@/components/brand/VatNotice";
+import { VAT_ALL_PRICE_LINE } from "@/data/vat";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import {
   Diamond,
@@ -238,9 +240,10 @@ export default function PricingSection() {
             </div>
           </div>
 
-          <p className="t7 text-center text-[#5E5D59] mt-8">
-            ※ 모든 가격은 부가세 포함 금액입니다. 자세한 내용은 카카오톡 상담을 통해 확인해주세요.
+          <p className="t7 text-center text-[#5E5D59] mt-8 break-keep">
+            {VAT_ALL_PRICE_LINE} 자세한 내용은 카카오톡 상담을 통해 확인해주세요.
           </p>
+          <VatNotice className="mt-3" />
         </div>
 
         {/* 안내 문구 (Included Service 항목은 이벤트 섹션 '사회자 예약 시 혜택'으로 통합) */}
@@ -258,7 +261,7 @@ export default function PricingSection() {
               <MapPin size={15} className="text-[#8A6F3E] flex-shrink-0" />
               출장비 안내
             </div>
-            <p className="t7 mt-1.5 text-center text-[#5E5D59]">사회자 1인 기준 · 부가세 포함</p>
+            <p className="t7 mt-1.5 text-center text-[#5E5D59]">사회자 1인 기준 · 부가세 별도</p>
             <ul className="mt-4 rounded-lg bg-white border border-[#DED9CE] divide-y divide-[#DED9CE]">
               {TRAVEL_AREAS.filter((a) => a.fee !== null).map((a) => (
                 <li key={a.id} className="n3 flex items-center justify-between gap-4 px-4 sm:px-5 py-3">

@@ -79,7 +79,7 @@ export function usePriceTiers(): PriceTier[] {
 export const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 
 /**
- * 지역별 출장비 (사회자 1인 기준, 부가세 포함)
+ * 지역별 출장비 (사회자 1인 기준, 부가세 별도)
  * fee === null 은 "그 외 지역(상담 후 안내)". 가격표와 견적 계산기가 공용으로 사용합니다.
  */
 export interface TravelArea {

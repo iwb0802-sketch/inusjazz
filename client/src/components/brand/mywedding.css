@@ -22,6 +22,7 @@
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
+.mw-btn:not(.fixed):not(.absolute) { position: relative; }
 .mw-btn svg { flex: none; color: #5BBCB4; }
 .mw-btn:hover { background: rgba(91, 188, 180, 0.1); border-color: #5BBCB4; }
 .mw-btn:focus-visible, .mw-card:focus-visible { outline: 2px solid #5BBCB4; outline-offset: 2px; }
@@ -55,7 +56,7 @@
 }
 .mw-card:hover, .mw-card:active { background: rgba(91, 188, 180, 0.08); border-color: rgba(91, 188, 180, 0.55); }
 .mw-card__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.mw-card__eyebrow { font-size: 13px; font-weight: 600; line-height: 1.2; letter-spacing: 0.16em; text-transform: uppercase; color: #5BBCB4; }
+.mw-card__eyebrow { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; line-height: 1.2; letter-spacing: 0.16em; text-transform: uppercase; color: #5BBCB4; }
 .mw-card__title { font-size: 16px; font-weight: 600; line-height: 1.35; letter-spacing: 0; color: #F0EFE9; }
 .mw-card__sub { font-size: 13px; font-weight: 400; line-height: 1.5; letter-spacing: 0; color: #A9AAB2; text-wrap: balance; }
 .mw-nb { white-space: nowrap; }
@@ -109,3 +110,27 @@
   @keyframes mwm-sheet { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 }
 @media (prefers-reduced-motion: reduce) { .mwm-overlay, .mwm-dialog { animation: none; } }
+
+/* NEW 배지 (한시 노출) — 브랜드 민트 배경 + 검정 Bold 글자, 정적(애니메이션·글로우 없음) */
+.mw-new {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  height: 15px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: #5BBCB4;
+  color: #000;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  white-space: nowrap;
+  pointer-events: none;
+}
+/* PC 헤더 버튼: 문구 오른쪽 상단(pill 모서리)에 겹쳐 올림 — 버튼 크기·정렬 불변 */
+.mw-btn > .mw-new { position: absolute; top: -6px; right: -5px; }

@@ -1,6 +1,14 @@
 import { CalendarCheck } from "lucide-react";
 import "./mywedding.css";
 import { useMyWeddingClick } from "./MyWeddingModal";
+import { useNewBadge } from "@/lib/newBadge";
+
+/** 신규 기능 안내용 한시 NEW 배지 (노출 종료: 2027-02-01 00:00 KST, 서버 시간 기준 자동 숨김 — lib/newBadge.ts) */
+function NewBadge() {
+  const show = useNewBadge();
+  if (!show) return null;
+  return <span className="mw-new" data-mw-new="" aria-hidden="true">NEW</span>;
+}
 
 /** 예약 고객 전용 "나의 예식 준비 현황" 연결 (모달 팝업, 수정키 클릭 시 새 탭). 6개 사이트 공통. */
 export const MYWEDDING_URL = "https://www.inusmc.co.kr/mywedding";
@@ -23,6 +31,7 @@ export function MyWeddingButton({ variant = "dark", className = "" }: { variant?
     >
       <CalendarCheck size={14} strokeWidth={2} aria-hidden="true" />
       <span>나의 예식 준비</span>
+      <NewBadge />
     </a>
   );
 }
@@ -41,7 +50,7 @@ export function MyWeddingCard({ variant = "dark", className = "" }: { variant?: 
       className={`mw-card${variant === "light" ? " mw-card--light" : ""}${className ? " " + className : ""}`}
     >
       <span className="mw-card__body">
-        <span className="mw-card__eyebrow">MY WEDDING</span>
+        <span className="mw-card__eyebrow">MY WEDDING<NewBadge /></span>
         <span className="mw-card__title">나의 예식 준비 현황</span>
         <span className="mw-card__sub">
           <span className="mw-nb">예약 고객 전용</span> · <span className="mw-nb">이름과 휴대폰 번호로 조회</span>

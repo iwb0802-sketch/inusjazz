@@ -93,6 +93,11 @@ export default function MyWedding() {
   }, [activeMenu, Boolean(result?.reservation)]);
 
   useEffect(() => {
+    // 처음 고객 화면에 들어왔을 때만 모바일 메뉴를 보여줍니다. 메뉴 선택·새로고침 후에는 다시 펼치지 않습니다.
+    setMenuOpen(Boolean(result?.reservation) && window.matchMedia("(max-width: 700px)").matches);
+  }, [Boolean(result?.reservation)]);
+
+  useEffect(() => {
     if (!menuOpen) return;
     const sidebar = document.getElementById("wedding-sidebar");
     const previousFocus = document.activeElement as HTMLElement | null;

@@ -72,3 +72,40 @@
 .wedding-spinning{animation:wedding-spin 1s linear infinite}
 @media(max-width:380px){.wedding-header{padding:21px 19px 17px}.wedding-main{padding:30px 18px 12px}.wedding-login-card{padding:26px 20px}.wedding-login-card h2{font-size:22px}.wedding-step{gap:10px;grid-template-columns:23px minmax(0,1fr)}.wedding-step-node{width:23px;height:23px}.wedding-step:not(:last-child):before{left:10px}.wedding-step-card{padding:17px 15px}.wedding-step-heading h3{font-size:17px}.wedding-summary{padding:22px}.wedding-section-heading{gap:6px}.wedding-text-button{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.wedding-spinning{animation:none}.wedding-primary{transition:none}}
+
+/* 예약 로그인 후: 진행사항을 기본으로 두는 고객 작업 공간 */
+.wedding-portal-dashboard .wedding-header{max-width:1440px;padding:22px 32px}
+.wedding-workspace{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;padding:28px 32px 32px;align-items:start}
+.wedding-sidebar{position:sticky;top:24px;min-width:0;background:#fff;border:1px solid #e5e8df;border-radius:20px;padding:24px 14px;box-shadow:0 4px 18px #243d2705}
+.wedding-sidebar-title{padding:0 12px 20px;font-weight:750;font-size:16px;color:#17452e}
+.wedding-sidebar-title button{display:none}
+.wedding-sidebar nav{display:grid;gap:7px}
+.wedding-sidebar nav button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:14px 13px;border:0;background:transparent;text-align:left;border-radius:12px;color:#536153;font-size:15px;font-weight:650;transition:background .15s}
+.wedding-sidebar nav button svg{flex-shrink:0;color:#71836a}
+.wedding-sidebar nav button:hover{background:#f4f6ef}
+.wedding-sidebar nav button.wedding-menu-active{background:#174b32;color:#fff;box-shadow:0 3px 9px #174b3218}
+.wedding-sidebar nav button.wedding-menu-active svg{color:#fff}
+.wedding-sidebar-note{display:flex;align-items:flex-start;gap:9px;margin:27px 11px 0;padding-top:21px;border-top:1px solid #e9ece3;color:#65735f;font-size:12px}
+.wedding-sidebar-note svg{flex-shrink:0;margin-top:3px}
+.wedding-sidebar-note p{margin:0;font-weight:650}
+.wedding-sidebar-note small{display:block;font-weight:400;font-size:11px;line-height:1.8;margin-top:5px;color:#7b8474}
+.wedding-workarea{min-width:0}
+.wedding-progress{max-width:900px;margin:0 auto}
+.wedding-progress .wedding-summary{margin-bottom:30px}
+.wedding-tool-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.wedding-tool-heading h1{font-size:28px;letter-spacing:-.04em;line-height:1.4;margin:0;font-weight:750;color:#17452e}
+.wedding-tool-heading .wedding-eyebrow{margin-bottom:5px}
+.wedding-tool-heading a{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:9px 12px;font-size:12px;border:1px solid #d8ded1;border-radius:9px;background:white}
+.wedding-tool-frame{display:block;width:100%;height:calc(100dvh - 185px);min-height:680px;border:1px solid #e2e6dc;border-radius:17px;background:white}
+.wedding-portal [hidden]{display:none!important}
+.wedding-mobile-menu,.wedding-menu-backdrop{display:none}
+.wedding-portal-dashboard .wedding-footer{max-width:1440px;margin-top:0}
+@media(max-width:900px){.wedding-workspace{grid-template-columns:210px minmax(0,1fr);gap:20px;padding:24px 22px}.wedding-sidebar{padding:22px 10px}.wedding-sidebar nav button{font-size:14px;gap:9px;padding:13px 11px}.wedding-tool-frame{min-height:650px}.wedding-progress .wedding-summary{padding:22px}.wedding-progress .wedding-step-card{padding:19px 16px}}
+@media(max-width:700px){.wedding-portal-dashboard .wedding-header{padding:20px}.wedding-workspace{display:block;padding:0 18px 25px}.wedding-mobile-menu{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -18px 26px;padding:12px 18px;border-bottom:1px solid #e5e8df;background:#faf8f3;position:sticky;top:0;z-index:10}.wedding-mobile-menu button{display:inline-flex;align-items:center;gap:9px;background:white;border:1px solid #d8ded1;border-radius:9px;padding:9px 12px;font-size:14px;font-weight:700;color:#174b32}.wedding-mobile-menu>span{font-size:12px;color:#707b67}.wedding-sidebar{display:none;position:fixed;left:0;top:0;bottom:0;width:270px;z-index:51;border-radius:0;padding:26px 15px;overflow:auto}.wedding-sidebar-open{display:block}.wedding-sidebar-title{display:flex;align-items:center;justify-content:space-between}.wedding-sidebar-title button{display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:5px;color:#536153}.wedding-menu-backdrop{display:block;position:fixed;inset:0;z-index:50;border:0;background:#14271b55}.wedding-dashboard-heading h1{font-size:29px}.wedding-tool-heading h1{font-size:23px}.wedding-tool-frame{height:calc(100dvh - 200px);min-height:620px;border-radius:12px}.wedding-tool-heading{margin-bottom:15px}.wedding-tool-heading a{padding:8px 9px;font-size:11px}.wedding-section-heading{gap:8px}.wedding-section-heading h2{font-size:20px}}
+
+.wedding-video-password{display:flex;align-items:flex-start;gap:12px;margin:0 0 18px;padding:17px 20px;border:1px solid #d4e3ca;border-radius:13px;background:#edf4e8;color:#245134}
+.wedding-video-password>svg{flex-shrink:0;margin-top:3px}
+.wedding-video-password strong{display:block;font-size:14px;font-weight:750}
+.wedding-video-password p{margin:4px 0 0;font-size:14px;line-height:1.7}
+.wedding-video-password b{display:inline-block;margin:0 4px;padding:1px 10px;background:#174b32;color:#fff;border-radius:6px;font-size:18px;letter-spacing:.12em;white-space:nowrap}
+@media(max-width:700px){.wedding-video-password{padding:14px;gap:9px}.wedding-video-password p{font-size:13px}}

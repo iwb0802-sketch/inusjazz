@@ -6,6 +6,7 @@ import {
   sessionCookie, WEDDING_SESSION_COOKIE, WEDDING_SESSION_SECONDS, nameFingerprint, maskName, maskPhone,
 } from "./_weddingSecurity.js";
 import { reserveAttempt, settleAttempt, LIMIT_MESSAGE, type Reservation } from "./_weddingRateLimit.js";
+import { createToolTicket, readToolTicket } from "./_weddingTools.js";
 
 const ORIGINS = new Set(["https://www.inusmc.co.kr", "https://inusmc.co.kr"]);
 const UPSTREAM = "http://bnsmusics.godohosting.com/bns/admin/customer_wedding_api.php";
@@ -39,11 +40,13 @@ export default async function handler(req: Request, res: Response) {
   const origin = typeof req.headers.origin === "string" ? req.headers.origin : "";
   const isDevelopment = !process.env.VERCEL && process.env.NODE_ENV !== "production";
   const localOrigin = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin);
-  if (!ORIGINS.has(origin) && !(isDevelopment && localOrigin)) return res.status(403).json({ code: "ORIGIN", message: "홈페이지에서 다시 접속해주세요." });
+  const toolVerification = req.body?.action === "verify-tool";
+  const toolOrigin = toolVerification && origin === "https://www.inusmusic.com";
+  if (!ORIGINS.has(origin) && !toolOrigin && !(isDevelopment && localOrigin)) return res.status(403).json({ code: "ORIGIN", message: "홈페이지에서 다시 접속해주세요." });
   if (!(req.headers["content-type"] || "").startsWith("application/json")) return res.status(415).json({ code: "FORMAT", message: "올바르지 않은 요청입니다." });
-  if (Number(req.headers["content-length"] || 0) > 2048) return res.status(413).json({ code: "FORMAT", message: "올바르지 않은 요청입니다." });
+  if (Number(req.headers["content-length"] || 0) > 16000) return res.status(413).json({ code: "FORMAT", message: "올바르지 않은 요청입니다." });
   const action = req.body?.action;
-  if (!["login", "read", "logout"].includes(action)) return res.status(400).json({ code: "FORMAT", message: "올바르지 않은 요청입니다." });
+  if (!["login", "read", "logout", "verify-tool"].includes(action)) return res.status(400).json({ code: "FORMAT", message: "올바르지 않은 요청입니다." });
   if (action === "logout") {
     res.setHeader("Set-Cookie", sessionCookie("", 0));
     return res.json({ code: "OK" });
@@ -52,8 +55,9 @@ export default async function handler(req: Request, res: Response) {
   try { key = weddingKey(); } catch {
     return res.status(503).json({ code: "SETUP", message: "고객 조회 페이지를 준비하고 있습니다. 예약 확인은 회사에 문의해주세요." });
   }
-  const request: Record<string, unknown> = { action, timestamp: Math.floor(Date.now() / 1000), nonce: randomBytes(16).toString("hex") };
+  const request: Record<string, unknown> = { action: toolVerification ? "read" : action, timestamp: Math.floor(Date.now() / 1000), nonce: randomBytes(16).toString("hex") };
   let expiresAt = 0;
+  let sessionProof = "";
   let attempt: Reservation | undefined;
   if (action === "login") {
     const name = typeof req.body?.name === "string" ? req.body.name.trim() : "";
@@ -74,12 +78,18 @@ export default async function handler(req: Request, res: Response) {
     attempt = guard?.reservation;
   } else {
     const cookie = (req.headers.cookie || "").split(";").map(v => v.trim()).find(v => v.startsWith(`${WEDDING_SESSION_COOKIE}=`));
-    const session = readSession(cookie?.slice(WEDDING_SESSION_COOKIE.length + 1) || "", key);
+    // 타 사이트 모달은 Strict 쿠키 대신 이 프레임 메모리의 암호화 세션을 사용합니다.
+    // 외부 도구는 별도 키·대상 범위의 인증표만 검증하며 예약 응답을 받지 않습니다.
+    const memoryToken = typeof req.body?.sessionToken === "string" ? req.body.sessionToken : "";
+    const session = toolVerification
+      ? readToolTicket(typeof req.body?.ticket === "string" ? req.body.ticket : "", req.body?.tool, key)
+      : readSession(memoryToken || cookie?.slice(WEDDING_SESSION_COOKIE.length + 1) || "", key);
     if (!session) {
-      res.setHeader("Set-Cookie", sessionCookie("", 0));
+      if (!toolVerification) res.setHeader("Set-Cookie", sessionCookie("", 0));
       return res.status(401).json({ code: "LOGIN", message: "본인 확인 후 조회해주세요." });
     }
     request.proof = session.proof;
+    sessionProof = session.proof;
     expiresAt = session.expires;
   }
   try {
@@ -107,15 +117,22 @@ export default async function handler(req: Request, res: Response) {
       if (action === "read" && status === 401) res.setHeader("Set-Cookie", sessionCookie("", 0));
       return res.status(status).json({ code, message });
     }
+    if (toolVerification) return res.json({ code: "OK", tool: req.body.tool, expiresAt });
     const reservation = safeReservation(data.reservation);
     const today = koreanToday();
     const timeline = buildWeddingTimeline(reservation, today);
     if (action === "login") {
       if (typeof data.proof !== "string" || data.proof.length > 3000) throw new Error("WEDDING_RESPONSE");
+      sessionProof = data.proof;
       expiresAt = Date.now() + WEDDING_SESSION_SECONDS * 1000;
       res.setHeader("Set-Cookie", sessionCookie(createSession({ proof: data.proof, expires: expiresAt }, key)));
     }
-    return res.json({ code: "OK", reservation, timeline, today, expiresAt });
+    const session = { proof: sessionProof, expires: expiresAt };
+    return res.json({ code: "OK", reservation, timeline, today, expiresAt,
+      ...(req.body?.embedded === true ? { sessionToken: createSession(session, key) } : {}),
+      tools: { audio: createToolTicket(session, "audio", key) },
+      videoPassword: "3425",
+    });
   } catch {
     await settleAttempt(attempt, false);
     // 이름, PIN, 계약정보, 상위 서버 응답을 로그에 남기지 않습니다.

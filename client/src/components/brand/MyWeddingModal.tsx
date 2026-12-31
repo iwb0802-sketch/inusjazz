@@ -9,6 +9,8 @@ const TITLE = "나의 예식 준비 현황";
 
 function MyWeddingModal({ onClose }: { onClose: () => void }) {
   const [loaded, setLoaded] = useState(false);
+  const [dashboard, setDashboard] = useState(false);
+  const frameRef = useRef<HTMLIFrameElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
 
@@ -39,9 +41,18 @@ function MyWeddingModal({ onClose }: { onClose: () => void }) {
     };
   }, [onClose]);
 
+  useEffect(() => {
+    const receive = (event: MessageEvent) => {
+      if (event.origin !== "https://www.inusmc.co.kr" || event.source !== frameRef.current?.contentWindow || event.data?.type !== "inus-wedding-layout" || typeof event.data.dashboard !== "boolean") return;
+      setDashboard(event.data.dashboard);
+    };
+    window.addEventListener("message", receive);
+    return () => window.removeEventListener("message", receive);
+  }, []);
+
   return (
     <div className="mwm-overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="mwm-dialog" role="dialog" aria-modal="true" aria-label={TITLE} ref={dialogRef}>
+      <div className={`mwm-dialog${dashboard ? " mwm-dialog-dashboard" : ""}`} role="dialog" aria-modal="true" aria-label={TITLE} ref={dialogRef}>
         <div className="mwm-bar">
           <span className="mwm-title">{TITLE}</span>
           <a className="mwm-newtab" href={PAGE_URL} target="_blank" rel="noopener noreferrer" aria-label="새 창에서 열기">
@@ -54,6 +65,7 @@ function MyWeddingModal({ onClose }: { onClose: () => void }) {
         <div className="mwm-body">
           {!loaded && <div className="mwm-loading" role="status">불러오는 중입니다…</div>}
           <iframe
+            ref={frameRef}
             className="mwm-frame"
             title={TITLE}
             src={`${PAGE_URL}?embed=1`}

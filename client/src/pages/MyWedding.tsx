@@ -11,6 +11,7 @@ type WeddingResponse = {
   expiresAt?: number;
   sessionToken?: string;
   tools?: { audio: string };
+  audioPassword?: string;
   videoPassword?: string;
 };
 const STATUS_LABEL: Record<WeddingStep["status"], string> = {
@@ -262,6 +263,7 @@ export default function MyWedding() {
         </article>
         {TOOLS.filter(tool => visitedTools.includes(tool.id)).map(tool => <section key={tool.id} className="wedding-tool-panel" hidden={activeMenu !== tool.id} aria-label={tool.label}>
           <div className="wedding-tool-heading"><div><p className="wedding-eyebrow">WEDDING TOOLS</p><h1>{tool.label}</h1></div><a href={tool.url} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} />새 창</a></div>
+          {tool.id === "audio" && result?.audioPassword && <div className="wedding-video-password" role="note"><LockKeyhole size={20} /><div><strong>예약 고객 음원 저장 안내</strong><p>음원 저장 시 비밀번호 <b>{result.audioPassword}</b>를 입력해주세요.</p></div></div>}
           {tool.id === "video" && result?.videoPassword && <div className="wedding-video-password" role="note"><LockKeyhole size={20} /><div><strong>예약 고객 영상 저장 안내</strong><p>영상 저장 시 비밀번호 <b>{result.videoPassword}</b>를 입력해주세요.</p></div></div>}
           <iframe ref={frame => { toolFrames.current[tool.id] = frame; }} src={tool.url} title={tool.label} className="wedding-tool-frame" allow="clipboard-write; fullscreen; autoplay; web-share" referrerPolicy="no-referrer" />
         </section>)}

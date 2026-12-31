@@ -131,6 +131,7 @@ export default async function handler(req: Request, res: Response) {
     return res.json({ code: "OK", reservation, timeline, today, expiresAt,
       ...(req.body?.embedded === true ? { sessionToken: createSession(session, key) } : {}),
       tools: { audio: createToolTicket(session, "audio", key) },
+      audioPassword: "3425",
       videoPassword: "3425",
     });
   } catch {

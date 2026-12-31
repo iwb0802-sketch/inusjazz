@@ -71,7 +71,7 @@ function MyWeddingModal({ onClose }: { onClose: () => void }) {
             src={`${PAGE_URL}?embed=1`}
             onLoad={() => setLoaded(true)}
             referrerPolicy="no-referrer"
-            allow="clipboard-write"
+            allow="clipboard-write; fullscreen; autoplay; web-share"
           />
         </div>
       </div>

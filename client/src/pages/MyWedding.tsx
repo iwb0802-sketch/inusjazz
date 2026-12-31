@@ -86,6 +86,39 @@ export default function MyWedding() {
   }, [result]);
 
   useEffect(() => {
+    if (!result?.reservation) return;
+    const frame = window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    return () => window.cancelAnimationFrame(frame);
+  }, [activeMenu, Boolean(result?.reservation)]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const sidebar = document.getElementById("wedding-sidebar");
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    sidebar?.querySelector<HTMLButtonElement>("button")?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setMenuOpen(false); return; }
+      if (event.key !== "Tab") return;
+      const buttons = sidebar?.querySelectorAll<HTMLButtonElement>("button:not([disabled])");
+      if (!buttons?.length) return;
+      const first = buttons[0], last = buttons[buttons.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    const onResize = () => { if (window.innerWidth > 700) setMenuOpen(false); };
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+      previousFocus?.focus();
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
     if (!result?.expiresAt) return;
     const expire = () => {
       ++epoch.current;
@@ -193,7 +226,7 @@ export default function MyWedding() {
           <span>나의 예식 준비</span>
         </div>
         {menuOpen && <button className="wedding-menu-backdrop" type="button" aria-label="메뉴 닫기" onClick={() => setMenuOpen(false)} />}
-        <aside id="wedding-sidebar" className={`wedding-sidebar${menuOpen ? " wedding-sidebar-open" : ""}`}>
+        <aside id="wedding-sidebar" className={`wedding-sidebar${menuOpen ? " wedding-sidebar-open" : ""}`} role={menuOpen ? "dialog" : undefined} aria-modal={menuOpen ? true : undefined} aria-label={menuOpen ? "예식 준비 메뉴" : undefined}>
           <div className="wedding-sidebar-title"><span>나의 예식 준비</span><button type="button" aria-label="메뉴 닫기" onClick={() => setMenuOpen(false)}><X size={20} /></button></div>
           <nav aria-label="예식 준비 메뉴">
             <button type="button" className={activeMenu === "progress" ? "wedding-menu-active" : ""} aria-current={activeMenu === "progress" ? "page" : undefined} onClick={() => selectMenu("progress")}><CalendarDays size={21} /><span>진행사항</span></button>

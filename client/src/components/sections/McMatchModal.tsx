@@ -60,8 +60,8 @@ const MCS = [
   },
   {
     name: "김선혁",
-    tier: "BEST",
-    desc: "5년+ 경력",
+    tier: "PREMIUM",
+    desc: "9년+ 경력",
     image: "/images/host_sunhyuk_1ed704ab.jpg",
     highlight: "깔끔하고 안정감 있는 진행력과 탁월한 상황 대처 능력을 갖춘 사회자입니다.",
     profileUrl: "https://blog.naver.com/inusmusics/221025505211",

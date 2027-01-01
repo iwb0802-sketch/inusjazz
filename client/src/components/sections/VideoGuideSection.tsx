@@ -34,6 +34,7 @@ const TIERS = [
       { name: "고명준", image: "/images/mc-myeongjun.jpg" },
       { name: "민준호", image: "/images/mc-minjunho.jpg" },
       { name: "손진욱", image: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663604364385/szGhyZuWuLcNjQKb.webp" },
+      { name: "김선혁", image: "/images/host_sunhyuk_1ed704ab.jpg" },
     ],
   },
   {
@@ -44,7 +45,6 @@ const TIERS = [
     link: "https://blog.naver.com/PostList.naver?blogId=inusmusics&from=postList&categoryNo=69",
     members: [
       { name: "고승범", image: "/images/mc-profile-4_a9e52880.jpg" },
-      { name: "김선혁", image: "/images/host_sunhyuk_1ed704ab.jpg" },
       { name: "길상우", image: "https://storage.googleapis.com/runable-templates/cli-uploads%2FeblzJGDjOG2vKrak7NizAO4MJKnCG921%2FPcvLRqLzT-JnfPrulzmCo%2Fmc-gilsangwoo.jpg" },
       { name: "이상운", image: "/images/mc-sangwoon.jpg" },
       { name: "김태우", image: "/images/mc-kimtaewoo.jpg" },

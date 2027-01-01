@@ -100,8 +100,8 @@ const MCS = [
   },
   {
     name: "손진욱",
-    tier: "BEST",
-    desc: "5년+ 경력",
+    tier: "PREMIUM",
+    desc: "8년+ 경력",
     image: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663604364385/szGhyZuWuLcNjQKb.webp",
     highlight: "매력적인 중저음 보이스와 세련된 진행으로 예식의 흐름을 안정감 있게 이끌어가는 사회자입니다.",
     profileUrl: "https://blog.naver.com/inusmusics/224418630247",

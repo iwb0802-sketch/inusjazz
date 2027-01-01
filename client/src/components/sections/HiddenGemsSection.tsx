@@ -40,9 +40,9 @@ const HIDDEN_GEMS = [
   },
   {
     name: "이도건",
-    tier: "STANDARD",
+    tier: "BEST",
     badge: "호텔·예식장 음향감독 출신",
-    career: "경력 3년+ · 진행 350회 이상",
+    career: "경력 5년+ · 진행 400회 이상",
     highlight: "정확한 딕션과 세심한 준비로 예식을 안정감 있게 이끕니다.",
     fit: "전달력과 정확함이 중요한 예식",
     styles: ["아나운서형"],
